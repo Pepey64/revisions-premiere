@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les enzymes — Révisions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#FBFAF5; --grid:#D9E2EE; --ink:#1F2A44; --muted:#5B6781;
+  --red:#C8323C; --teal:#17909E; --gold:#C98A12; --card:#FFFFFF; --cell:#F3F6FB; --line:#C5D0E0;
+  --enz:#D6EFF2; --sub:#F8DADD; --prod:#FBEBC8;
+  --ok:#2E7D4F; --okbg:#E4F2E9; --ko:#B3303A; --kobg:#FBE6E8; --accent:#1F2A44; --onaccent:#FBFAF5;
+  --lugolN:#1E1B3A; --lugolJ:#E7B53C; --fehB:#3C7DD9; --fehR:#C2491D; --biuV:#7B4BB5;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141C27; --grid:#1F2B3B; --ink:#E8EDF5; --muted:#9AA8BE;
+    --red:#FF6B75; --teal:#4CC9D6; --gold:#F2B84B; --card:#1D2836; --cell:#192331; --line:#34445A;
+    --enz:#1C4148; --sub:#4A2229; --prod:#4A3A17;
+    --ok:#7BD39B; --okbg:#1B3527; --ko:#FF8A92; --kobg:#3A1F25; --accent:#E8EDF5; --onaccent:#141C27;
+    --lugolN:#0B0A18;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:16px;line-height:1.5;}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 56px;}
+a.back{color:var(--muted);font-size:14px;text-decoration:none;}
+h1{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(38px,9vw,52px);line-height:1;margin:6px 0 4px;}
+h1 .r{color:var(--red);} h1 .t{color:var(--teal);}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px;}
+h2{font-family:'Caveat',cursive;font-size:30px;font-weight:700;margin:0 0 6px;line-height:1.1;}
+h3{font-size:16px;margin:16px 0 4px;}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-bottom:8px;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px;}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--onaccent);}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:16px;}
+.card + .card{margin-top:12px;}
+.muted{color:var(--muted);}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;margin-bottom:12px;}
+.seg button{flex:1;border:0;background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 6px;cursor:pointer;min-height:44px;}
+.seg button.on{background:var(--accent);color:var(--onaccent);}
+.stepper{display:flex;gap:4px;margin-bottom:12px;}
+.stepper button{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:13px;font-weight:700;padding:9px 0;border-radius:8px;cursor:pointer;min-height:44px;}
+.stepper button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent);}
+.diagram{background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:6px;}
+.diagram svg{display:block;width:100%;height:auto;animation:appear .35s ease;}
+@keyframes appear{from{opacity:.2}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.diagram svg{animation:none}}
+svg text{font-family:'Atkinson Hyperlegible',sans-serif;fill:var(--ink);}
+svg .hand{font-family:'Caveat',cursive;font-weight:700;}
+.enz{fill:var(--enz);stroke:var(--teal);stroke-width:2.5;}
+.subs{fill:var(--sub);stroke:var(--red);stroke-width:2.5;}
+.prod{fill:var(--prod);stroke:var(--gold);stroke-width:2.5;}
+.ax{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.gridl{stroke:var(--line);stroke-width:1;}
+.stage-name{font-family:'Caveat',cursive;font-size:32px;font-weight:700;margin:12px 0 0;line-height:1.1;}
+.navrow{display:flex;gap:10px;margin-top:14px;}
+.btn{flex:1;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:11px 16px;border-radius:999px;cursor:pointer;min-height:44px;}
+.btn.primary{background:var(--accent);color:var(--onaccent);}
+.btn:disabled{opacity:.35;cursor:default;}
+.btn.sm{flex:0 0 auto;padding:8px 14px;font-size:14px;}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;}
+.pill{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px;}
+.pill.on{background:var(--accent);color:var(--onaccent);}
+.pill.used{opacity:.25;pointer-events:none;}
+.pill.shake{animation:shake .3s;border-color:var(--ko);color:var(--ko);}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lbl{font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:8px;}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px;font-size:15px;}
+.fb.ok{background:var(--okbg);} .fb.ko{background:var(--kobg);} .fb.info{background:var(--cell);border:1.5px solid var(--line);}
+input[type=range]{width:100%;accent-color:var(--teal);height:32px;}
+.val{font-weight:700;color:var(--teal);}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+th,td{border:1.5px solid var(--line);padding:7px;text-align:left;vertical-align:top;}
+th{background:var(--cell);}
+.tblwrap{overflow-x:auto;}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px;border:1px solid var(--line);}
+ul.f{margin:6px 0 0;padding-left:20px;} ul.f li{margin:4px 0;}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid currentColor;}
+.tag.r{color:var(--red);} .tag.t{color:var(--teal);}
+.box{border-left:4px solid var(--teal);background:var(--cell);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0;}
+.fc-count{color:var(--muted);font-size:14px;margin-bottom:10px;}
+.flip{perspective:1200px;height:250px;cursor:pointer;}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;}
+.flip.on .flip-in{transform:rotateY(180deg);}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.face.back{transform:rotateY(180deg);background:var(--cell);}
+.face small{position:absolute;top:10px;left:14px;color:var(--muted);font-size:12px;}
+.face p{margin:0;font-size:17px;}
+.face.front p{font-family:'Caveat',cursive;font-size:28px;font-weight:700;line-height:1.15;}
+.tip{text-align:center;color:var(--muted);font-size:13px;margin-top:8px;}
+.row2{display:flex;gap:10px;margin-top:12px;}
+.q{font-family:'Caveat',cursive;font-size:27px;font-weight:700;line-height:1.15;margin:4px 0 14px;}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;padding:11px 14px;border-radius:10px;margin-bottom:8px;cursor:pointer;min-height:44px;}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700;}
+.opt.ko{background:var(--kobg);border-color:var(--ko);color:var(--ko);font-weight:700;}
+.opt:disabled{cursor:default;}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px;}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .3s;}
+.score{font-family:'Caveat',cursive;font-size:72px;font-weight:700;line-height:1;margin:6px 0;color:var(--red);}
+.center{text-align:center;}
+.slots{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px;}
+.slot{border:1.5px dashed var(--line);border-radius:10px;padding:9px 12px;min-height:44px;display:flex;gap:10px;align-items:center;color:var(--muted);}
+.slot.fill{border-style:solid;border-color:var(--ok);background:var(--okbg);color:var(--ink);font-weight:700;}
+.slot em{font-style:normal;font-weight:700;width:1.4em;}
+.pool{display:flex;flex-wrap:wrap;gap:8px;}
+.tubebtn{background:none;border:0;padding:0;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Toutes les révisions</a>
+  <h1>Les <span class="r">enzy</span><span class="t">mes</span></h1>
+  <p class="sub">SVT — Chapitre 3 : catalyseurs biologiques, double spécificité, cinétique</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <main id="view"></main>
+</div>
+
+<script>
+/* =========================================================
+   Formes : enzyme (E) avec site actif, substrat (S)
+   type de site : 'v' (amylase/amidon), 'r' (pepsine/ovalbumine), 'c' (saccharase/saccharose)
+   ========================================================= */
+function notch(t,x,y,dir){ // dir=1 : enzyme (de gauche à droite, creux vers le bas)
+  if(t==='v') return dir>0?`L${x-15},${y} L${x},${y+24} L${x+15},${y}`:`L${x+15},${y} L${x},${y+24} L${x-15},${y}`;
+  if(t==='r') return dir>0?`L${x-15},${y} L${x-15},${y+22} L${x+15},${y+22} L${x+15},${y}`:`L${x+15},${y} L${x+15},${y+22} L${x-15},${y+22} L${x-15},${y}`;
+  return dir>0?`L${x-15},${y} A15 15 0 0 0 ${x+15},${y}`:`L${x+15},${y} A15 15 0 0 1 ${x-15},${y}`;
+}
+function enzyme(x,y,t,label='E',w=62){
+  return `<path class="enz" d="M${x-w},${y} ${notch(t,x,y,1)} L${x+w},${y} C${x+w},${y+72} ${x-w},${y+72} ${x-w},${y} Z"/>
+  <text x="${x}" y="${y+46}" text-anchor="middle" font-weight="700" font-size="15">${label}</text>`;
+}
+function substrate(x,y,t,label='S',cls='subs'){ // y = base (là où commence la pointe)
+  return `<path class="${cls}" d="M${x-38},${y-42} L${x+38},${y-42} L${x+38},${y} ${notch(t,x,y,-1)} L${x-38},${y} Z"/>
+  <text x="${x}" y="${y-16}" text-anchor="middle" font-weight="700" font-size="15">${label}</text>`;
+}
+const arrow=(x1,y1,x2,y2,col='var(--muted)')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="2" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+
+/* ---------- Schéma 1 : mécanisme de la catalyse ---------- */
+const HYD=[
+ {k:'1',name:'La rencontre',cap:"L'enzyme (E) et le substrat (S) se déplacent au hasard dans le milieu et entrent en contact.",
+  svg:()=>enzyme(150,120,'v')+substrate(150,52,'v')+arrow(150,62,150,104)},
+ {k:'2',name:'Reconnaissance et fixation',cap:"Le substrat s'insère dans le site actif grâce à une complémentarité de forme (comme une clé dans une serrure). Il se forme le complexe enzyme-substrat [E-S].",
+  svg:()=>enzyme(150,120,'v')+substrate(150,120,'v')+`<text x="150" y="200" text-anchor="middle" class="hand" font-size="24" fill="var(--teal)">complexe [E-S]</text>
+  <line x1="215" y1="128" x2="250" y2="100" stroke="var(--teal)" stroke-width="1.5"/><text x="252" y="96" font-size="13">site actif</text>`},
+ {k:'3',name:'La transformation',cap:"Le site catalytique agit : ici il casse une liaison du substrat grâce à une molécule d'eau. C'est une hydrolyse (= coupure par l'eau).",
+  svg:()=>enzyme(150,120,'v')+substrate(150,120,'v')+`<path d="M150,72 l-6,12 l10,8 l-8,12 l8,8 l-4,10" stroke="var(--red)" stroke-width="3" fill="none"/>
+  <text x="40" y="60" font-size="15" font-weight="700" fill="var(--teal)">H₂O</text>${arrow(72,62,118,84)}
+  <text x="150" y="200" text-anchor="middle" class="hand" font-size="24" fill="var(--red)">rupture de liaison</text>`},
+ {k:'4',name:'La libération',cap:"Les produits (P₁ et P₂) se détachent. L'enzyme est intacte : elle est régénérée et peut immédiatement recommencer avec un autre substrat.",
+  svg:()=>enzyme(150,120,'v','E intacte')+`<rect class="prod" x="40" y="30" width="56" height="38" rx="4"/><text x="68" y="54" text-anchor="middle" font-weight="700">P₁</text>
+  <rect class="prod" x="204" y="30" width="56" height="38" rx="4"/><text x="232" y="54" text-anchor="middle" font-weight="700">P₂</text>${arrow(130,80,100,62)}${arrow(170,80,200,62)}`}
+];
+function enzyme2(x,y){ // 2 sites pour la synthèse
+  const n=(cx)=>`L${cx-11},${y} L${cx},${y+20} L${cx+11},${y}`;
+  return `<path class="enz" d="M${x-70},${y} ${n(x-28)} ${n(x+28)} L${x+70},${y} C${x+70},${y+76} ${x-70},${y+76} ${x-70},${y} Z"/><text x="${x}" y="${y+48}" text-anchor="middle" font-weight="700">E</text>`;
+}
+function smallS(cx,y,label,cls='subs'){
+  return `<path class="${cls}" d="M${cx-22},${y-30} L${cx+22},${y-30} L${cx+22},${y} L${cx+11},${y} L${cx},${y+20} L${cx-11},${y} L${cx-22},${y} Z"/><text x="${cx}" y="${y-10}" text-anchor="middle" font-weight="700" font-size="13">${label}</text>`;
+}
+const SYN=[
+ {k:'1',name:'La rencontre',cap:"Deux substrats différents (S₁ et S₂) arrivent au contact de l'enzyme, qui possède une place pour chacun.",
+  svg:()=>enzyme2(150,120)+smallS(90,50,'S₁')+smallS(210,50,'S₂')+arrow(114,64,118,100)+arrow(186,64,182,100)},
+ {k:'2',name:'Fixation',cap:"Les deux substrats se fixent dans le site actif : complexe [E-S].",
+  svg:()=>enzyme2(150,120)+smallS(122,120,'S₁')+smallS(178,120,'S₂')+`<text x="150" y="205" text-anchor="middle" class="hand" font-size="24" fill="var(--teal)">complexe [E-S]</text>`},
+ {k:'3',name:'La transformation',cap:"Le site catalytique crée une liaison entre les deux substrats : c'est une synthèse.",
+  svg:()=>enzyme2(150,120)+smallS(122,120,'S₁')+smallS(178,120,'S₂')+`<line x1="140" y1="104" x2="160" y2="104" stroke="var(--gold)" stroke-width="6" stroke-linecap="round"/><text x="150" y="205" text-anchor="middle" class="hand" font-size="24" fill="var(--gold)">création d'une liaison</text>`},
+ {k:'4',name:'La libération',cap:"Le produit unique (P) est libéré, l'enzyme est intacte et recommence.",
+  svg:()=>enzyme2(150,130)+`<rect class="prod" x="100" y="20" width="100" height="40" rx="4"/><line x1="150" y1="20" x2="150" y2="60" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 3"/><text x="150" y="46" text-anchor="middle" font-weight="700">P</text>${arrow(150,112,150,66)}`}
+];
+let mode='hyd', si=0;
+function rSchema(){
+  const L=mode==='hyd'?HYD:SYN, s=L[si];
+  view.innerHTML=`
+   <div class="seg"><button class="${mode==='hyd'?'on':''}" data-m="hyd">Cas 1 : hydrolyse</button><button class="${mode==='syn'?'on':''}" data-m="syn">Cas 2 : synthèse</button></div>
+   <div class="stepper">${L.map((x,i)=>`<button class="${i===si?'on':''}" data-i="${i}">Étape ${x.k}</button>`).join('')}</div>
+   <div class="diagram"><svg viewBox="0 0 300 215" role="img" aria-label="${s.name}">${DEFS}${s.svg()}</svg></div>
+   <p class="stage-name">${s.k}. ${s.name}</p>
+   <p style="margin:0">${s.cap}</p>
+   <div class="box"><b>Bilan :</b> ${mode==='hyd'?'E + S → [E-S] → E + P₁ + P₂':'E + S₁ + S₂ → [E-S] → E + P'}</div>
+   <div class="navrow"><button class="btn" id="prev" ${si===0?'disabled':''}>Précédent</button><button class="btn primary" id="next" ${si===L.length-1?'disabled':''}>Suivant</button></div>`;
+  view.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;si=0;rSchema();});
+  view.querySelectorAll('.stepper button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;rSchema();});
+  prev.onclick=()=>{si--;rSchema();}; next.onclick=()=>{si++;rSchema();};
+}
+
+/* ---------- Spécificité : la machine à associer ---------- */
+const SUBS={amidon:{n:'Amidon',a:"l'amidon",t:'v'},ovalb:{n:'Ovalbumine',a:"l'ovalbumine",t:'r'},sacch:{n:'Saccharose',a:'le saccharose',t:'c'}};
+const ENZ={amylase:{n:'Amylase',a:"l'amylase",d:"de l'amylase",t:'v',p:'maltose'},pepsine:{n:'Pepsine',a:'la pepsine',d:'de la pepsine',t:'r',p:'peptides (petits morceaux de protéine)'}};
+let pS='amidon', pE='amylase';
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+function rSpec(){
+  const S=SUBS[pS], E=ENZ[pE], fit=S.t===E.t;
+  const svg=fit
+    ? enzyme(150,118,E.t,E.n)+substrate(150,118,S.t,S.n)+`<text x="150" y="205" text-anchor="middle" class="hand" font-size="26" fill="var(--ok)">ça s'emboîte → réaction</text>`
+    : enzyme(150,118,E.t,E.n)+substrate(150,62,S.t,S.n)+`<text x="150" y="205" text-anchor="middle" class="hand" font-size="26" fill="var(--ko)">formes non complémentaires</text>
+      <line x1="138" y1="80" x2="162" y2="104" stroke="var(--ko)" stroke-width="4"/><line x1="162" y1="80" x2="138" y2="104" stroke="var(--ko)" stroke-width="4"/>`;
+  view.innerHTML=`<div class="card"><h2>Spécificité de substrat</h2>
+   <p class="muted" style="margin:0 0 6px">Choisis un substrat et une enzyme : est-ce que la clé entre dans la serrure ?</p>
+   <div class="lbl">Substrat</div><div class="pickrow">${Object.entries(SUBS).map(([k,v])=>`<button class="pill ${k===pS?'on':''}" data-s="${k}">${v.n}</button>`).join('')}</div>
+   <div class="lbl">Enzyme</div><div class="pickrow">${Object.entries(ENZ).map(([k,v])=>`<button class="pill ${k===pE?'on':''}" data-e="${k}">${v.n}</button>`).join('')}</div>
+   <div class="diagram"><svg viewBox="0 0 300 215" role="img" aria-label="${S.n} et ${E.n}">${svg}</svg></div>
+   <div class="fb ${fit?'ok':'ko'}">${fit
+     ?`<b>Réaction !</b> ${cap(E.a)} reconnaît ${S.a} et l'hydrolyse en ${E.p}.`
+     :`<b>Aucune réaction.</b> ${cap(S.a)} ne rentre pas dans le site actif ${E.d}${pS==='sacch'&&pE==='amylase'?" : même si c'est aussi un glucide, l'amylase est incapable d'agir sur le saccharose.":" : l'enzyme ne le reconnaît pas."}`}</div></div>
+   <div class="card"><h2>Les deux spécificités</h2>
+   <ul class="f"><li><b>Spécificité de substrat :</b> une enzyme ne reconnaît qu'un seul substrat (ou une famille très proche). Ex. : l'amylase hydrolyse l'amidon mais pas le saccharose.</li>
+   <li><b>Spécificité d'action :</b> pour un même substrat, une enzyme ne catalyse qu'un seul type de transformation (hydrolyse <i>ou</i> synthèse).</li></ul>
+   <div class="box">Les deux s'expliquent par la <b>structure 3D</b> de la protéine enzyme, elle-même déterminée par sa <b>séquence d'acides aminés</b>.</div></div>`;
+  view.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{pS=b.dataset.s;rSpec();});
+  view.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{pE=b.dataset.e;rSpec();});
+}
+
+/* ---------- TP ---------- */
+function tube(x,label,liquid,top,sel){
+  return `<g>
+   <path d="M${x-16},40 L${x-16},170 A16 16 0 0 0 ${x+16},170 L${x+16},40" fill="var(--card)" stroke="${sel?'var(--teal)':'var(--ink)'}" stroke-width="${sel?4:2}"/>
+   <path d="M${x-14},95 L${x-14},170 A14 14 0 0 0 ${x+14},170 L${x+14},95 Z" fill="${liquid}"/>
+   <rect x="${x-22}" y="34" width="44" height="8" rx="3" fill="var(--ink)"/>
+   <text x="${x}" y="24" text-anchor="middle" font-weight="700" font-size="14">${top}</text>
+   <text x="${x}" y="208" text-anchor="middle" font-size="13">${label}</text></g>`;
+}
+const TP1=[
+ {n:1,t:'20 °C',c:'Eau + empois d\'amidon',l:'N',expl:"Tube témoin, sans enzyme : l'amidon reste. Il prouve que l'amidon ne disparaît pas tout seul."},
+ {n:2,t:'37 °C',c:'Empois d\'amidon + amylase',l:'J',expl:"Température du corps = température optimale. L'amylase a hydrolysé l'amidon en sucres plus petits (maltose) : plus d'amidon, le Lugol reste jaune."},
+ {n:3,t:'95 °C',c:'Empois d\'amidon + amylase',l:'N',expl:"La chaleur a dénaturé l'enzyme de manière IRRÉVERSIBLE : sa forme 3D est détruite, le site actif ne fonctionne plus."},
+ {n:4,t:'0 °C',c:'Empois d\'amidon + amylase',l:'N',expl:"Au froid, l'enzyme est inhibée mais pas détruite : c'est RÉVERSIBLE."}
+];
+let tpSel=-1, warmed={};
+function rTP(){
+  const lc=i=>{const t=TP1[i]; if(warmed[i]) return t.n===4?'var(--lugolJ)':'var(--lugolN)'; return tpSel===-2||tpSel>=0&&revealed[i]?(t.l==='N'?'var(--lugolN)':'var(--lugolJ)'):'#BFD7EA';};
+  view.innerHTML=`<div class="card"><h2>TP 1 — Digestion de l'amidon</h2>
+   <p class="muted" style="margin:0">On ajoute du <b>Lugol</b> (eau iodée) dans chaque tube. Touche un tube pour voir le résultat.</p>
+   <div class="diagram" style="margin-top:10px"><svg viewBox="0 0 300 220" role="img" aria-label="4 tubes à essai">
+   ${TP1.map((t,i)=>`<g class="tubebtn" data-i="${i}" style="cursor:pointer">${tube(45+i*70,'Tube '+t.n,lc(i),t.t,i===tpSel)}<rect x="${45+i*70-30}" y="10" width="60" height="205" fill="transparent"/></g>`).join('')}
+   </svg></div>
+   <p class="tip"><span class="dot" style="background:var(--lugolN)"></span>bleu-noir = amidon présent · <span class="dot" style="background:var(--lugolJ)"></span>jaune-orangé = pas d'amidon</p>
+   <div id="tpinfo">${tpSel>=0?tpInfo(tpSel):`<div class="fb info">Avant de toucher : à ton avis, dans quel tube l'amidon a-t-il disparu ?</div>`}</div>
+   <div class="navrow"><button class="btn sm" id="all">Tout révéler</button><button class="btn sm" id="rz">Recommencer</button></div></div>
+   <div class="card"><h2>TP 2 — Spécificité des enzymes</h2>
+   <p class="muted" style="margin:0 0 8px">Les réactifs : <b>Lugol</b> → amidon (noir) · <b>Liqueur de Fehling</b> chauffée → sucres réducteurs comme le maltose (bleu → rouge brique/orangé) · <b>Biuret</b> → protéines.</p>
+   <div class="tblwrap"><table><tr><th>Tube</th><th>Contenu</th><th>Lugol</th><th>Fehling</th></tr>
+   <tr><td>1</td><td>Ovalbumine + pepsine</td><td>jaune (−)</td><td>bleu (−)</td></tr>
+   <tr><td>2</td><td>Ovalbumine + amylase</td><td>jaune (−)</td><td>bleu (−)</td></tr>
+   <tr><td>3</td><td>Ovalbumine + eau</td><td>jaune (−)</td><td>bleu (−)</td></tr>
+   <tr><td>4</td><td>Amidon + pepsine</td><td><b>noir (+)</b></td><td>bleu (−)</td></tr>
+   <tr><td>5</td><td>Amidon + amylase</td><td><b>noir (+)</b></td><td><b>orange (+)</b></td></tr>
+   <tr><td>6</td><td>Amidon + eau</td><td><b>noir (+)</b></td><td>bleu (−)</td></tr></table></div>
+   <div class="box">Seul le tube 5 produit des sucres réducteurs : l'amylase agit sur l'amidon, pas la pepsine. Inversement, l'ovalbumine n'est digérée que par la pepsine.<br>→ Chaque enzyme a <b>son</b> substrat : c'est la <b>spécificité de substrat</b>.</div>
+   <p class="tip">Les tubes 3 et 6 (avec de l'eau) sont les témoins.</p></div>`;
+  view.querySelectorAll('.tubebtn').forEach(g=>g.onclick=()=>{tpSel=+g.dataset.i;revealed[tpSel]=true;rTP();});
+  all.onclick=()=>{TP1.forEach((_,i)=>revealed[i]=true);tpSel=1;rTP();};
+  rz.onclick=()=>{revealed={};warmed={};tpSel=-1;rTP();};
+  const w=document.getElementById('warm'); if(w)w.onclick=()=>{warmed[tpSel]=true;rTP();};
+}
+let revealed={};
+function tpInfo(i){
+  const t=TP1[i], N=t.l==='N';
+  let h=`<div class="fb ${N?'ko':'ok'}"><b>Tube ${t.n} (${t.t}) — ${t.c}</b><br>Lugol : <b>${N?'bleu-noir → amidon présent, pas de digestion':'jaune → amidon digéré'}</b>.<br>${t.expl}</div>`;
+  if(t.n===3||t.n===4){
+    h+= warmed[i]
+      ? `<div class="fb ${t.n===4?'ok':'ko'}"><b>On l'a ramené à 37 °C…</b> ${t.n===4?"Au bout d'un moment le Lugol devient jaune : l'enzyme refonctionne. L'inhibition par le froid est réversible.":"Toujours bleu-noir : l'enzyme dénaturée ne refonctionne jamais. C'est irréversible."}</div>`
+      : `<div class="navrow"><button class="btn primary" id="warm">Et si on ramène ce tube à 37 °C ?</button></div>`;
+  }
+  return h;
+}
+
+/* ---------- Cinétique : graphiques interactifs ---------- */
+function plot(fns,xmin,xmax,ymax,opts){
+  const W=300,H=190,l=40,r=12,t=14,b=36, pw=W-l-r, ph=H-t-b;
+  const X=x=>l+(x-xmin)/(xmax-xmin)*pw, Y=y=>t+ph-(y/ymax)*ph;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.aria}">`;
+  (opts.xt||[]).forEach(v=>s+=`<line class="gridl" x1="${X(v)}" y1="${t}" x2="${X(v)}" y2="${t+ph}"/><text x="${X(v)}" y="${t+ph+15}" text-anchor="middle" font-size="11">${v}</text>`);
+  s+=`<line class="ax" x1="${l}" y1="${t}" x2="${l}" y2="${t+ph}"/><line class="ax" x1="${l}" y1="${t+ph}" x2="${l+pw}" y2="${t+ph}"/>`;
+  s+=`<text x="${l+pw}" y="${H-4}" text-anchor="end" font-size="12" font-weight="700">${opts.xl}</text>`;
+  s+=`<text x="12" y="${t+ph/2}" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 12 ${t+ph/2})">${opts.yl}</text>`;
+  (opts.hl||[]).forEach(h=>s+=`<line x1="${l}" y1="${Y(h.y)}" x2="${l+pw}" y2="${Y(h.y)}" stroke="var(--red)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${l+pw-2}" y="${Y(h.y)-5}" text-anchor="end" font-size="12" fill="var(--red)" font-weight="700">${h.t}</text>`);
+  fns.forEach(f=>{let d='';for(let i=0;i<=120;i++){const x=xmin+(xmax-xmin)*i/120;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(f.f(x)).toFixed(1);}
+    s+=`<path d="${d}" fill="none" stroke="${f.c}" stroke-width="${f.w||3}" ${f.dash?'stroke-dasharray="6 4"':''}/>`;
+    if(f.lab) s+=`<text x="${X(f.lab[0])}" y="${Y(f.f(f.lab[0]))-8}" font-size="12" font-weight="700" fill="${f.c}" text-anchor="middle">${f.lab[1]}</text>`;});
+  (opts.pts||[]).forEach(p=>s+=`<line x1="${X(p.x)}" y1="${Y(p.y)}" x2="${X(p.x)}" y2="${t+ph}" stroke="${p.c}" stroke-dasharray="3 3"/><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="${p.c}" stroke="var(--card)" stroke-width="2"/>`);
+  return s+'</svg>';
+}
+const VMAX=100, KM=2;
+const vS=(s,e=1)=>VMAX*e*s/(KM+s);
+const actT=T=>T<=40?Math.exp((T-40)/13):Math.max(0,1-Math.pow((T-40)/16,2));
+const actpH=(p,o)=>Math.exp(-Math.pow((p-o)/1.3,2));
+let cS=2, cE=1, cT=37, cP=7, kin='s';
+function miniEnz(n,occ){ // n enzymes, occ occupées
+  let s='<svg viewBox="0 0 300 70" role="img" aria-label="'+occ+' sites actifs occupés sur '+n+'">';
+  for(let i=0;i<n;i++){const x=28+i*49,y=22;
+    s+=`<path class="enz" d="M${x-20},${y} L${x-7},${y} L${x},${y+11} L${x+7},${y} L${x+20},${y} C${x+20},${y+36} ${x-20},${y+36} ${x-20},${y} Z" stroke-width="2"/>`;
+    if(i<occ) s+=`<path class="subs" d="M${x-14},${y-16} L${x+14},${y-16} L${x+14},${y} L${x+7},${y} L${x},${y+11} L${x-7},${y} L${x-14},${y} Z" stroke-width="2"/>`;}
+  return s+'</svg>';
+}
+function rKin(){
+  let body='';
+  if(kin==='s'){
+    const v=vS(cS), occ=Math.round(6*cS/(KM+cS));
+    body=`<h2>a) Concentration du substrat</h2>
+    <div class="diagram">${plot([{f:x=>vS(x),c:'var(--teal)'}],0,20,110,{aria:'Vitesse en fonction de la concentration en substrat',xl:'[S]',yl:'vitesse',xt:[0,5,10,15,20],hl:[{y:VMAX,t:'Vmax'}],pts:[{x:cS,y:v,c:'var(--red)'}]})}</div>
+    <label class="lbl" for="rg">[Substrat] = <span class="val">${cS.toFixed(1)}</span></label><input id="rg" type="range" min="0" max="20" step="0.5" value="${cS}">
+    <div class="diagram" style="margin-top:6px">${miniEnz(6,occ)}</div>
+    <p class="tip">${occ}/6 sites actifs occupés · vitesse = ${Math.round(v)} % de Vmax</p>
+    <div class="fb info">Plus il y a de substrat, plus les rencontres E-S sont fréquentes : la vitesse augmente d'abord. Quand <b>tous les sites actifs sont occupés</b>, la vitesse ne peut plus augmenter : elle atteint <b>Vmax</b>. On dit que les enzymes sont <b>saturées</b>.</div>`;
+  }else if(kin==='e'){
+    body=`<h2>b) Concentration de l'enzyme</h2>
+    <div class="diagram">${plot([{f:x=>vS(x,1),c:'var(--muted)',w:2,dash:1,lab:[17,'[E] = 1']},{f:x=>vS(x,cE),c:'var(--teal)',lab:[12,'[E] = '+cE]}],0,20,330,{aria:"Effet de la quantité d'enzyme",xl:'[S]',yl:'vitesse',xt:[0,5,10,15,20],hl:[{y:VMAX*cE,t:'Vmax'}]})}</div>
+    <label class="lbl" for="rg">Quantité d'enzyme : <span class="val">×${cE}</span></label><input id="rg" type="range" min="1" max="3" step="1" value="${cE}">
+    <div class="fb info">Plus d'enzymes = plus de sites actifs disponibles : la vitesse (et Vmax) augmente, <b>à condition que le substrat soit en quantité suffisante</b>.</div>`;
+  }else if(kin==='t'){
+    const a=actT(cT), st=cT<15?['ko',"Activité très faible : l'enzyme est ralentie par le froid (inhibition réversible)."]:cT<=42&&cT>=32?['ok','Zone optimale : activité maximale (≈ 37 °C pour une enzyme humaine).']:cT>55?['ko',"Enzyme dénaturée : la structure 3D est détruite, le site actif n'a plus la bonne forme. C'est irréversible."]:cT>42?['ko',"L'enzyme commence à se dénaturer : l'activité chute vite."]:['info',"L'activité augmente avec la température : les molécules bougent plus, les rencontres E-S sont plus fréquentes."];
+    body=`<h2>c) La température</h2>
+    <div class="diagram">${plot([{f:actT,c:'var(--teal)'}],0,80,1.1,{aria:"Activité en fonction de la température",xl:'T (°C)',yl:'activité',xt:[0,20,37,60,80],pts:[{x:cT,y:a,c:'var(--red)'}]})}</div>
+    <label class="lbl" for="rg">Température : <span class="val">${cT} °C</span></label><input id="rg" type="range" min="0" max="80" step="1" value="${cT}">
+    <div class="fb ${st[0]}">${st[1]}</div>`;
+  }else{
+    const a1=actpH(cP,2), a2=actpH(cP,7);
+    body=`<h2>c) Le pH</h2>
+    <div class="diagram">${plot([{f:x=>actpH(x,2),c:'var(--red)',lab:[2,'pepsine']},{f:x=>actpH(x,7),c:'var(--teal)',lab:[7,'amylase']}],0,12,1.15,{aria:"Activité en fonction du pH",xl:'pH',yl:'activité',xt:[0,2,4,7,10,12],pts:[{x:cP,y:a1,c:'var(--red)'},{x:cP,y:a2,c:'var(--teal)'}]})}</div>
+    <label class="lbl" for="rg">pH : <span class="val">${cP}</span></label><input id="rg" type="range" min="0" max="12" step="0.5" value="${cP}">
+    <p class="tip">Pepsine : ${Math.round(a1*100)} % · Amylase : ${Math.round(a2*100)} %</p>
+    <div class="fb info">Chaque enzyme a son <b>pH optimal</b> : la pepsine agit dans l'estomac très acide (pH ≈ 2), l'amylase salivaire dans la bouche (pH ≈ 7). Loin de l'optimum, la forme de la protéine change et l'activité diminue.</div>`;
+  }
+  view.innerHTML=`<div class="seg"><button data-k="s" class="${kin==='s'?'on':''}">[S]</button><button data-k="e" class="${kin==='e'?'on':''}">[E]</button><button data-k="t" class="${kin==='t'?'on':''}">T°</button><button data-k="p" class="${kin==='p'?'on':''}">pH</button></div><div class="card">${body}</div>`;
+  view.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{kin=b.dataset.k;rKin();});
+  const rg=document.getElementById('rg');
+  rg.oninput=()=>{const v=+rg.value; if(kin==='s')cS=v; else if(kin==='e')cE=v; else if(kin==='t')cT=v; else cP=v; rKin(); document.getElementById('rg').focus();};
+}
+
+/* ---------- Fiche ---------- */
+function rFiche(){
+  view.innerHTML=`
+  <div class="card"><h2>Introduction</h2>
+   <ul class="f"><li>Le <b>métabolisme</b> d'une cellule = l'ensemble des réactions chimiques qui s'y déroulent.</li>
+   <li>À 37 °C, ces réactions seraient <b>trop lentes</b> pour maintenir la vie : il faut des <b>enzymes</b>.</li>
+   <li>Les enzymes sont des <b>protéines</b> qui jouent le rôle de <b>catalyseurs biologiques</b>.</li></ul>
+   <div class="box"><b>Catalyseur :</b> substance qui augmente la vitesse d'une réaction chimique en abaissant l'énergie nécessaire pour la démarrer, sans apparaître dans le bilan : il est régénéré intact en fin de réaction.</div></div>
+  <div class="card"><h2>1. Des catalyseurs à double spécificité</h2>
+   <h3>a) Rôle de catalyseur — TP 1</h3>
+   <ul class="f"><li>Lugol jaune → pas d'amidon ; Lugol noir → amidon.</li>
+   <li>Seul le tube à <b>37 °C</b> avec amylase montre une digestion de l'amidon.</li>
+   <li><b>0 °C</b> : enzymes inhibées, mais elles refonctionnent si la température remonte (réversible).</li>
+   <li><b>95 °C</b> : enzymes <b>dénaturées</b> de manière irréversible.</li>
+   <li>Exemple : l'amidon doit être découpé en petites molécules pour traverser la paroi intestinale. L'<b>amylase salivaire</b> catalyse l'<b>hydrolyse</b> (coupure par l'eau) de l'amidon en <b>maltose</b>.</li></ul>
+   <h3>b) Double spécificité — TP 2</h3>
+   <ul class="f"><li><span class="tag r">substrat</span> une enzyme ne reconnaît et ne transforme qu'une molécule cible précise, son <b>substrat</b>. L'amylase hydrolyse l'amidon, pas le saccharose ; la pepsine hydrolyse l'ovalbumine.</li>
+   <li><span class="tag t">action</span> pour un même substrat, une enzyme ne catalyse qu'<b>un seul type</b> de transformation : <b>hydrolyse</b> (rupture de liaison, E + S → [E-S] → E + P₁ + P₂) ou <b>synthèse</b> (liaison entre deux substrats, E + S₁ + S₂ → [E-S] → E + P).</li>
+   <li>Cette double spécificité s'explique par la <b>structure tridimensionnelle</b> de la protéine, déterminée par sa <b>séquence d'acides aminés</b>.</li></ul></div>
+  <div class="card"><h2>2. Mécanisme de la catalyse</h2>
+   <h3>a) Le complexe enzyme-substrat</h3>
+   <p style="margin:0">L'enzyme doit établir un contact physique avec son substrat au niveau du <b>site actif</b> : il se forme le <b>complexe [E-S]</b>. Les 4 étapes :</p>
+   <ol style="margin:6px 0 0;padding-left:22px"><li><b>Rencontre</b> de E et S.</li><li><b>Reconnaissance et fixation</b> : S s'insère dans le site actif par complémentarité de forme.</li><li><b>Transformation</b> : le site actif transforme S en produit(s).</li><li><b>Libération</b> : le produit se détache, l'enzyme intacte recommence.</li></ol>
+   <h3>b) Organisation du site actif</h3>
+   <ul class="f"><li>Petite partie de l'enzyme : quelques <b>acides aminés précis</b>, éloignés dans la chaîne mais <b>rapprochés dans l'espace</b> grâce au repliement 3D.</li>
+   <li>Deux fonctions : le <b>site de reconnaissance</b> (fixe et maintient le substrat) et le <b>site catalytique</b> (réalise la réaction).</li></ul></div>
+  <div class="card"><h2>3. Facteurs de la vitesse — TP 3</h2>
+   <ul class="f"><li><b>[Substrat] ↑</b> → vitesse ↑, puis plateau <b>Vmax</b> quand tous les sites actifs sont occupés (<b>saturation</b>).</li>
+   <li><b>[Enzyme] ↑</b> → plus de sites actifs → vitesse ↑ (si le substrat est suffisant).</li>
+   <li><b>Température et pH</b> : chaque enzyme a des conditions <b>optimales</b>. Loin de l'optimum, l'activité diminue ; dans certains cas la protéine change de forme et devient inactive (<b>dénaturation</b>).</li></ul></div>
+  <div class="card"><h2>Vocabulaire</h2>
+   <ul class="f"><li><b>Substrat :</b> molécule transformée par l'enzyme.</li><li><b>Produit :</b> molécule obtenue.</li><li><b>Site actif :</b> zone de l'enzyme où se fixe et se transforme le substrat.</li><li><b>Hydrolyse :</b> coupure d'une molécule grâce à l'eau.</li><li><b>Dénaturation :</b> perte de la forme 3D d'une protéine.</li><li><b>Témoin :</b> tube qui permet de comparer (une seule différence avec le tube testé).</li></ul></div>`;
+}
+
+/* ---------- Cartes ---------- */
+const CARDS=[
+ ["Qu'est-ce que le métabolisme ?","L'ensemble des réactions chimiques qui se déroulent dans une cellule."],
+ ["Pourquoi les cellules ont-elles besoin d'enzymes ?","À 37 °C, les réactions chimiques seraient trop lentes pour maintenir la vie. Les enzymes les accélèrent considérablement."],
+ ["Définition d'un catalyseur","Substance qui augmente la vitesse d'une réaction en abaissant l'énergie nécessaire pour la démarrer, et qui est régénérée intacte en fin de réaction."],
+ ["De quelle nature chimique sont les enzymes ?","Ce sont des protéines."],
+ ["Lugol jaune ? Lugol noir ?","Jaune : pas d'amidon. Bleu-noir : amidon présent."],
+ ["Que révèle la liqueur de Fehling ?","Les sucres réducteurs (ex. maltose) : elle passe du bleu au rouge brique / orangé à chaud."],
+ ["Effet de 0 °C sur une enzyme","Elle est inhibée, mais de façon réversible : elle refonctionne si la température remonte."],
+ ["Effet de 95 °C sur une enzyme","Elle est dénaturée de façon irréversible : sa forme 3D est détruite."],
+ ["Que fait l'amylase salivaire ?","Elle catalyse l'hydrolyse de l'amidon en maltose."],
+ ["Spécificité de substrat","Une enzyme ne reconnaît et ne transforme qu'une molécule précise : son substrat."],
+ ["Spécificité d'action","Pour un même substrat, une enzyme ne catalyse qu'un seul type de transformation (hydrolyse ou synthèse)."],
+ ["D'où vient la double spécificité ?","De la structure 3D de l'enzyme, déterminée par sa séquence d'acides aminés."],
+ ["Les 4 étapes de la catalyse","Rencontre → reconnaissance et fixation (complexe E-S) → transformation → libération."],
+ ["Qu'est-ce que le site actif ?","Petite zone de l'enzyme formée de quelques acides aminés rapprochés dans l'espace par le repliement de la protéine."],
+ ["Les 2 parties du site actif","Le site de reconnaissance (fixe le substrat) et le site catalytique (réalise la réaction)."],
+ ["Que se passe-t-il quand [S] devient très grande ?","Tous les sites actifs sont occupés : la vitesse atteint Vmax, les enzymes sont saturées."],
+ ["Effet d'une augmentation de [E]","Plus de sites actifs : la vitesse augmente, si le substrat est en quantité suffisante."],
+ ["pH optimal de la pepsine ? de l'amylase ?","Pepsine : très acide, pH ≈ 2 (estomac). Amylase salivaire : pH ≈ 7 (bouche)."]
+];
+let deck=[...CARDS.keys()], fi=0, flipped=false, known=0, missed=[];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function rCartes(){
+  if(fi>=deck.length){
+    view.innerHTML=`<div class="card center"><h2>Série terminée</h2><p>${known} sue${known>1?'s':''} · ${missed.length} à revoir</p>
+      ${missed.length?`<button class="btn primary" id="again">Revoir les ${missed.length} cartes</button><div style="height:10px"></div>`:''}<button class="btn" id="allc">Tout recommencer</button></div>`;
+    const a=document.getElementById('again'); if(a)a.onclick=()=>{deck=shuffle(missed);fi=0;flipped=false;known=0;missed=[];rCartes();};
+    allc.onclick=()=>{deck=shuffle([...CARDS.keys()]);fi=0;flipped=false;known=0;missed=[];rCartes();};
+    return;
+  }
+  const c=CARDS[deck[fi]];
+  view.innerHTML=`<div class="fc-count">Carte ${fi+1} sur ${deck.length}</div>
+   <div class="flip ${flipped?'on':''}" id="flip" tabindex="0" role="button" aria-label="Retourner la carte"><div class="flip-in">
+   <div class="face front"><small>Question</small><p>${c[0]}</p></div><div class="face back"><small>Réponse</small><p>${c[1]}</p></div></div></div>
+   <p class="tip">${flipped?'':'Touche la carte pour voir la réponse'}</p>
+   ${flipped?`<div class="row2"><button class="btn" id="miss">À revoir</button><button class="btn primary" id="know">Je sais</button></div>`:''}`;
+  const f=document.getElementById('flip'), tg=()=>{flipped=!flipped;rCartes();};
+  f.onclick=tg; f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}};
+  if(flipped){know.onclick=()=>{known++;fi++;flipped=false;rCartes();}; miss.onclick=()=>{missed.push(deck[fi]);fi++;flipped=false;rCartes();};}
+}
+
+/* ---------- Quiz ---------- */
+const QUIZ=[
+ {q:"Une enzyme est…",o:["un glucide","une protéine","un lipide","un sucre réducteur"],c:1,e:"Les enzymes sont des protéines qui jouent le rôle de catalyseurs biologiques."},
+ {q:"À la fin de la réaction, le catalyseur est…",o:["détruit","transformé en produit","régénéré intact","fixé au produit"],c:2,e:"Un catalyseur n'apparaît pas dans le bilan : il est régénéré intact et peut resservir."},
+ {q:"Dans le TP 1, dans quel tube l'amidon a-t-il été digéré ?",o:["Tube à 0 °C","Tube à 20 °C sans enzyme","Tube à 37 °C avec amylase","Tube à 95 °C avec amylase"],c:2,e:"À 37 °C, l'amylase est à son optimum : le Lugol reste jaune, il n'y a plus d'amidon."},
+ {q:"Le Lugol devient bleu-noir. On en conclut que…",o:["il y a de l'amidon","il y a du glucose","il y a des protéines","l'enzyme a fonctionné"],c:0,e:"Le Lugol (eau iodée) colore l'amidon en bleu-noir."},
+ {q:"Un tube à 95 °C est ramené à 37 °C. L'amylase…",o:["refonctionne aussitôt","refonctionne lentement","ne refonctionne pas","se multiplie"],c:2,e:"À 95 °C, l'enzyme est dénaturée de façon irréversible."},
+ {q:"Un tube à 0 °C est ramené à 37 °C. L'amylase…",o:["reste inactive","refonctionne","est dénaturée","devient une pepsine"],c:1,e:"Le froid inhibe l'enzyme de façon réversible."},
+ {q:"L'amylase hydrolyse l'amidon mais pas le saccharose. C'est la…",o:["spécificité d'action","spécificité de substrat","dénaturation","saturation"],c:1,e:"Une enzyme ne reconnaît que son substrat : spécificité de substrat."},
+ {q:"Pour un même substrat, une enzyme ne fait qu'une hydrolyse ou qu'une synthèse. C'est la…",o:["spécificité de substrat","spécificité d'action","catalyse inverse","vitesse maximale"],c:1,e:"C'est la spécificité d'action."},
+ {q:"Quel tube du TP 2 donne un Fehling positif (orange) ?",o:["Ovalbumine + pepsine","Amidon + pepsine","Amidon + amylase","Amidon + eau"],c:2,e:"L'amylase hydrolyse l'amidon en maltose, un sucre réducteur détecté par la liqueur de Fehling."},
+ {q:"Quelle est l'étape juste après la rencontre E-S ?",o:["La libération","La transformation","La reconnaissance et la fixation","La dénaturation"],c:2,e:"Rencontre → reconnaissance/fixation → transformation → libération."},
+ {q:"Le site actif est formé…",o:["de toute l'enzyme","de quelques acides aminés rapprochés dans l'espace","de l'ADN de la cellule","du substrat"],c:1,e:"Quelques acides aminés éloignés dans la chaîne mais rapprochés par le repliement 3D."},
+ {q:"Le rôle du site catalytique est de…",o:["reconnaître le substrat","réaliser la réaction chimique","fabriquer l'enzyme","transporter le produit"],c:1,e:"Le site de reconnaissance fixe le substrat, le site catalytique réalise la réaction."},
+ {q:"[S] augmente beaucoup, la vitesse ne change plus. Pourquoi ?",o:["L'enzyme est dénaturée","Tous les sites actifs sont occupés","Le substrat est détruit","Le pH a changé"],c:1,e:"Les enzymes sont saturées : la vitesse a atteint Vmax."},
+ {q:"Écriture correcte d'une hydrolyse enzymatique :",o:["E + S → E + P","E + S → [E-S] → E + P₁ + P₂","S → E + P","E + P → S"],c:1,e:"Le substrat passe par le complexe [E-S], puis est coupé en deux produits ; E est libérée intacte."},
+ {q:"La pepsine agit dans l'estomac. Son pH optimal est…",o:["≈ 2","≈ 7","≈ 9","≈ 12"],c:0,e:"L'estomac est très acide : la pepsine fonctionne au mieux vers pH 2."}
+];
+let qs=shuffle(QUIZ), qi=0, qscore=0, qdone=false, qans=null;
+function rQuiz(){
+  if(qdone){
+    const pct=Math.round(qscore/qs.length*100);
+    try{const b=+localStorage.getItem('enzymes-best')||0; if(qscore>b)localStorage.setItem('enzymes-best',qscore);}catch(e){}
+    let best='';try{best=localStorage.getItem('enzymes-best')||'';}catch(e){}
+    view.innerHTML=`<div class="card center"><p class="muted" style="margin:0">Score final</p><div class="score">${qscore} / ${qs.length}</div>
+      <p>${pct>=80?'Très bien, tu maîtrises le chapitre.':pct>=50?'Pas mal. Relis la fiche et refais un tour.':'Reprends les schémas et la fiche, puis réessaie.'}</p>
+      ${best?`<p class="muted">Meilleur score sur cet appareil : ${best}</p>`:''}<button class="btn primary" id="re">Recommencer</button></div>`;
+    re.onclick=()=>{qs=shuffle(QUIZ);qi=0;qscore=0;qdone=false;qans=null;rQuiz();};
+    return;
+  }
+  const it=qs[qi];
+  view.innerHTML=`<div class="bar"><i style="width:${qi/qs.length*100}%"></i></div>
+   <div class="card"><div class="muted" style="font-size:14px">Question ${qi+1} sur ${qs.length} · score ${qscore}</div>
+   <p class="q">${it.q}</p>
+   ${it.o.map((o,i)=>`<button class="opt ${qans!==null?(i===it.c?'ok':(i===qans?'ko':'')):''}" data-i="${i}" ${qans!==null?'disabled':''}>${o}</button>`).join('')}
+   ${qans!==null?`<div class="fb ${qans===it.c?'ok':'ko'}"><b>${qans===it.c?'Exact.':'Pas tout à fait.'}</b> ${it.e}</div>
+   <div class="navrow"><button class="btn primary" id="nq">${qi===qs.length-1?'Voir le score':'Question suivante'}</button></div>`:''}</div>`;
+  view.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{qans=+b.dataset.i;if(qans===it.c)qscore++;rQuiz();});
+  const n=document.getElementById('nq'); if(n)n.onclick=()=>{qans=null;if(qi===qs.length-1)qdone=true;else qi++;rQuiz();};
+}
+
+/* ---------- Ordre ---------- */
+const ORDER=['Rencontre E et S','Reconnaissance et fixation','Complexe [E-S]','Transformation du substrat','Libération des produits','Enzyme intacte, prête à recommencer'];
+let pool=shuffle(ORDER), placed=[], errs=0, shakeI=-1;
+function rOrdre(){
+  const done=placed.length===ORDER.length;
+  view.innerHTML=`<div class="card"><h2>Remets la catalyse dans l'ordre</h2>
+   <p class="muted" style="margin:0">Touche les étiquettes dans l'ordre chronologique.</p>
+   <div class="slots">${ORDER.map((_,i)=>`<div class="slot ${placed[i]?'fill':''}"><em>${i+1}</em>${placed[i]||''}</div>`).join('')}</div>
+   ${done?`<div class="fb ok"><b>Bravo !</b> ${errs===0?'Sans aucune erreur.':`Terminé avec ${errs} erreur${errs>1?'s':''}.`}</div><div class="navrow"><button class="btn primary" id="rs">Rejouer</button></div>`
+   :`<div class="pool">${pool.map((p,i)=>`<button class="pill ${placed.includes(p)?'used':''} ${i===shakeI?'shake':''}" data-i="${i}">${p}</button>`).join('')}</div><p class="tip">Erreurs : ${errs}</p>`}</div>`;
+  view.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{const i=+b.dataset.i; if(pool[i]===ORDER[placed.length]){placed.push(pool[i]);shakeI=-1;} else {errs++;shakeI=i;} rOrdre();});
+  const rs=document.getElementById('rs'); if(rs)rs.onclick=()=>{pool=shuffle(ORDER);placed=[];errs=0;shakeI=-1;rOrdre();};
+}
+
+/* ---------- App ---------- */
+const view=document.getElementById('view'), tabsEl=document.getElementById('tabs');
+const TABS=[['schema','Catalyse'],['spec','Spécificité'],['tp','TP'],['kin','Cinétique'],['fiche','Fiche'],['cartes','Cartes'],['quiz','Quiz'],['ordre','Ordre']];
+const R={schema:rSchema,spec:rSpec,tp:rTP,kin:rKin,fiche:rFiche,cartes:rCartes,quiz:rQuiz,ordre:rOrdre};
+let tab='schema';
+function drawTabs(){
+  tabsEl.innerHTML=TABS.map(([id,l])=>`<button class="tab" role="tab" aria-selected="${id===tab}" data-id="${id}">${l}</button>`).join('');
+  tabsEl.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=b.dataset.id;drawTabs();R[tab]();window.scrollTo(0,0);});
+}
+drawTabs(); R[tab]();
+</script>
+</body>
+</html>
