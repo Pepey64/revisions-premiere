@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Jeu de l'amour et du hasard — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎭</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@400;500;600&display=swap');
+  :root{
+    --curtain:#5A1F2E; --curtain-dark:#3D141F; --ink:#221815;
+    --parchment:#F1E6CF; --parchment-dim:#E4D6B8; --gold:#B8892B; --gold-light:#D4AF5A;
+    --sage:#5F7051; --rose:#A6444F; --blue:#2F5574; --shadow:rgba(34,24,21,.35);
+  }
+  @media (prefers-color-scheme: dark){ :root{ --curtain:#4A1926; --curtain-dark:#2E0F17; } }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#6B2436 0%,var(--curtain) 45%,var(--curtain-dark) 100%);
+    font-family:'Work Sans',sans-serif;color:var(--parchment);display:flex;flex-direction:column;align-items:center;
+    padding:calc(28px + env(safe-area-inset-top,0px)) 14px calc(64px + env(safe-area-inset-bottom,0px))}
+  a.back{align-self:flex-start;color:var(--gold-light);font-size:13px;text-decoration:none;margin:0 0 10px max(0px,calc(50% - 320px))}
+  .header{text-align:center;max-width:640px;margin-bottom:18px}
+  .eyebrow{font-size:12px;letter-spacing:.04em;color:var(--gold-light);margin-bottom:6px}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;font-size:clamp(26px,6vw,40px);margin:0 0 6px;line-height:1.1}
+  .subtitle{font-size:13px;color:var(--parchment-dim);opacity:.85}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;background:rgba(34,24,21,.35);padding:4px;border-radius:22px;margin-bottom:14px}
+  .tab{border:none;background:transparent;color:var(--parchment-dim);font:500 14px 'Work Sans',sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+  .tab.active{background:var(--gold);color:var(--ink)}
+  .chapters{display:flex;gap:8px;overflow-x:auto;width:100%;max-width:640px;padding:2px 2px 12px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+  .chapters:empty{display:none}
+  .chip{flex:0 0 auto;border:1px solid rgba(212,175,90,.45);background:rgba(34,24,21,.3);color:var(--parchment-dim);
+    font:500 13px 'Work Sans',sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:40px}
+  .chip.active{background:var(--gold-light);color:var(--ink);border-color:var(--gold-light);font-weight:600}
+  .stage{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center}
+
+  /* Cours */
+  .sheet{width:100%;background:var(--parchment);color:var(--ink);border-radius:14px;padding:24px 22px;box-shadow:0 18px 40px var(--shadow);border:1px solid rgba(184,137,43,.4);line-height:1.6;font-size:15.5px}
+  .sheet h2{font-family:'Cormorant Garamond',serif;font-size:27px;margin:0 0 10px;color:var(--curtain);line-height:1.15}
+  .sheet h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:22px 0 6px}
+  .sheet p{margin:0 0 10px}
+  .sheet ul{margin:0 0 10px;padding-left:20px}
+  .sheet li{margin-bottom:6px}
+  .key{background:#fff;border-left:4px solid var(--gold);border-radius:8px;padding:12px 14px;margin:12px 0}
+  .key b{color:var(--curtain)}
+  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.3;border-left:3px solid var(--rose);padding:4px 0 4px 14px;margin:12px 0}
+  .quote small{display:block;font-family:'Work Sans',sans-serif;font-style:normal;font-size:12.5px;color:#7A6A55;margin-top:4px}
+  .scene{display:flex;gap:12px;padding:10px 0;border-top:1px solid rgba(34,24,21,.1)}
+  .scene:first-of-type{border-top:none}
+  .scene .num{flex:0 0 56px;font-weight:600;color:var(--gold);font-size:13px;padding-top:2px}
+  .tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:14.5px}
+  .tbl th,.tbl td{border:1px solid rgba(34,24,21,.15);padding:9px 10px;text-align:left;vertical-align:top}
+  .tbl th{background:var(--curtain-dark);color:var(--parchment);font-weight:600}
+  .tbl td.m{background:#F6EEDC}
+  .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-right:4px}
+  .tag.maitre{background:#E3E9F0;color:var(--blue)}
+  .tag.valet{background:#EFE3D0;color:#7A4E12}
+  .pnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  .pnav button{flex:1}
+
+  /* Flashcards */
+  .flash-progress,.quiz-progress{font-size:13px;color:var(--gold-light);margin-bottom:14px;text-align:center}
+  .flash-wrap{perspective:1400px;width:100%;aspect-ratio:16/10;max-height:360px;min-height:250px}
+  .flash-card{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+  .flash-card.flipped{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--parchment);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 24px 24px;box-shadow:0 18px 40px var(--shadow);border:1px solid rgba(184,137,43,.4);overflow-y:auto}
+  .face .label{position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:.06em;color:var(--gold);font-weight:600}
+  .face p{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.3;margin:0}
+  .face.back{transform:rotateY(180deg);background:var(--curtain-dark);color:var(--parchment)}
+  .face.back p{font-weight:600}
+  .face.back .explain{font-family:'Work Sans',sans-serif;font-size:13.5px;color:var(--parchment-dim);margin-top:12px;line-height:1.5}
+  .hint{font-size:12px;color:var(--parchment-dim);margin-top:10px;text-align:center;min-height:16px}
+  .nav-row{display:flex;align-items:center;gap:18px;margin-top:20px}
+  .nav-btn{background:none;border:1px solid var(--gold);color:var(--gold-light);width:48px;height:48px;border-radius:50%;font-size:20px;cursor:pointer}
+  .nav-btn:disabled{opacity:.3;cursor:default}
+
+  /* Quiz */
+  .quiz-card,.score-screen{width:100%;background:var(--parchment);color:var(--ink);border-radius:14px;padding:24px 22px;box-shadow:0 18px 40px var(--shadow);border:1px solid rgba(184,137,43,.4)}
+  .quiz-prompt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;margin:0 0 18px;line-height:1.3}
+  .option{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid rgba(34,24,21,.15);border-radius:10px;padding:13px 16px;margin-bottom:10px;font:15px 'Work Sans',sans-serif;cursor:pointer;color:var(--ink);min-height:48px}
+  .option:hover:not(:disabled){border-color:var(--gold)}
+  .option.correct{background:#EAF0E4;border-color:var(--sage);color:#2F3D26;font-weight:600}
+  .option.incorrect{background:#F4E4E2;border-color:var(--rose);color:#5C2027;font-weight:600}
+  .option:disabled{cursor:default}
+  .feedback{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:14px;line-height:1.5}
+  .feedback.correct{background:#EAF0E4;color:#2F3D26}
+  .feedback.incorrect{background:#F4E4E2;color:#5C2027}
+  .feedback strong{display:block;margin-bottom:4px}
+  .quiz-footer{margin-top:18px;display:flex;justify-content:flex-end}
+  .primary-btn{background:var(--curtain-dark);color:var(--parchment);border:none;padding:12px 22px;border-radius:999px;font:600 14px 'Work Sans',sans-serif;cursor:pointer;min-height:46px}
+  .primary-btn:disabled{opacity:.35;cursor:default}
+  .ghost-btn{background:transparent;color:var(--curtain);border:1.5px solid var(--curtain);padding:11px 18px;border-radius:999px;font:600 14px 'Work Sans',sans-serif;cursor:pointer;min-height:46px}
+  .ghost-btn:disabled{opacity:.3}
+  .score-screen{text-align:center;padding:40px 28px}
+  .score-screen .big{font-family:'Cormorant Garamond',serif;font-size:54px;font-weight:700;color:var(--curtain);margin:6px 0 4px}
+  .score-screen p{margin:4px 0;color:#4A3C32}
+  .restart-btn{margin-top:20px;background:var(--gold);color:var(--ink);border:none;padding:13px 28px;border-radius:999px;font:600 15px 'Work Sans',sans-serif;cursor:pointer}
+
+  /* Qui est qui */
+  .mask-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .mask{background:var(--parchment);color:var(--ink);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;border:2px solid transparent;box-shadow:0 10px 24px var(--shadow);min-height:150px;display:flex;flex-direction:column;justify-content:center;transition:border-color .2s}
+  .mask .emo{font-size:34px}
+  .mask .who{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:700;margin:4px 0}
+  .mask .role{font-size:13px;color:#6A5A48}
+  .mask.open{border-color:var(--gold);background:#FFF8E8}
+  .mask .reveal{font-size:14px;margin-top:8px;color:var(--curtain);font-weight:600}
+  .match-q{width:100%;background:var(--parchment);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 18px 40px var(--shadow);margin-top:18px}
+  footer{margin-top:34px;font-size:11.5px;color:rgba(241,230,207,.55);text-align:center;max-width:520px;line-height:1.5}
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">‹ Toutes les révisions</a>
+  <div class="header">
+    <div class="eyebrow">BAC DE FRANÇAIS — THÉÂTRE DU XVIII<sup>e</sup> SIÈCLE</div>
+    <h1>Le Jeu de l'amour et du hasard</h1>
+    <div class="subtitle">Marivaux, 1730 — comédie en trois actes et en prose</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="cours">📖 Cours</button>
+    <button class="tab" data-mode="masques">🎭 Qui est qui ?</button>
+    <button class="tab" data-mode="flash">🃏 Flashcards</button>
+    <button class="tab" data-mode="quiz">✅ Quiz</button>
+  </div>
+  <div class="chapters" id="chapters"></div>
+  <div class="stage" id="stage"></div>
+
+  <footer>Pour ceux qui n'ont pas (encore) lu la pièce : commence par « La pièce en 2 min » et « Qui est qui ? ». Les scores restent sur l'appareil.</footer>
+
+<script>
+/* ================= COURS ================= */
+const COURS = [
+ {key:'essentiel', label:'La pièce en 2 min', html:`
+  <h2>La pièce en 2 minutes</h2>
+  <p><b>Silvia</b>, une jeune fille riche, doit épouser <b>Dorante</b>, qu'elle n'a jamais vu. Elle a peur de tomber sur un mari aimable en public mais désagréable à la maison.</p>
+  <p>Son idée : <b>échanger son rôle avec sa femme de chambre, Lisette</b>, pour observer Dorante sans être reconnue.</p>
+  <p>Problème (ou chance !) : <b>Dorante a eu exactement la même idée</b>. Il arrive déguisé en valet, sous le nom de « Bourguignon », tandis que son vrai valet, <b>Arlequin</b>, joue le rôle du maître.</p>
+  <div class="key">Seuls le père de Silvia, <b>Monsieur Orgon</b>, et son frère <b>Mario</b> connaissent les deux secrets. Ils laissent faire et s'amusent : c'est le spectateur qui en sait le plus.</div>
+  <p>Résultat : la vraie Silvia tombe amoureuse du « valet », Dorante tombe amoureux de la « servante », et Arlequin et Lisette, chacun croyant avoir séduit un maître, tombent amoureux l'un de l'autre.</p>
+  <p>Dorante finit par avouer qui il est (acte II). Silvia, elle, garde son secret jusqu'au bout : elle veut que Dorante la demande en mariage <b>en la croyant servante</b>. Il le fait à l'acte III, malgré l'écart social. Elle se dévoile : tout finit par deux mariages, maîtres avec maîtres, valets avec valets.</p>
+  <h3>Fiche d'identité</h3>
+  <ul>
+   <li><b>Auteur :</b> Marivaux (1688-1763)</li>
+   <li><b>Création :</b> 23 janvier 1730, par les Comédiens-Italiens, à Paris</li>
+   <li><b>Genre :</b> comédie, 3 actes, en prose</li>
+   <li><b>Siècle :</b> XVIII<sup>e</sup>, le siècle des Lumières</li>
+   <li><b>Mots-clés :</b> double travestissement, épreuve, amour, langage, condition sociale, marivaudage</li>
+  </ul>
+  <h3>Le titre expliqué</h3>
+  <p><b>Le jeu</b> : le théâtre dans le théâtre, les rôles joués par les personnages. <b>L'amour</b> : le sujet de la pièce. <b>Le hasard</b> : les deux jeunes gens ont la même idée au même moment, et l'amour surgit là où on ne l'attendait pas.</p>`},
+
+ {key:'perso', label:'Personnages', html:`
+  <h2>Les personnages</h2>
+  <table class="tbl">
+   <tr><th>Personnage</th><th>Qui il est vraiment</th></tr>
+   <tr><td><span class="tag maitre">maître</span><b>Monsieur Orgon</b></td><td class="m">Père de Silvia. Bon, tolérant, il accepte le déguisement. Il sait tout et mène le jeu en coulisses.</td></tr>
+   <tr><td><span class="tag maitre">maître</span><b>Mario</b></td><td class="m">Frère de Silvia. Complice d'Orgon, il taquine sa sœur et joue le faux rival amoureux pour rendre Dorante jaloux.</td></tr>
+   <tr><td><span class="tag maitre">maître</span><b>Silvia</b></td><td class="m">L'héroïne. Intelligente, méfiante envers le mariage, fière. Déguisée en Lisette.</td></tr>
+   <tr><td><span class="tag maitre">maître</span><b>Dorante</b></td><td class="m">Le prétendant, fils d'un ami d'Orgon. Sincère, délicat. Déguisé en valet sous le nom de « Bourguignon ».</td></tr>
+   <tr><td><span class="tag valet">valet</span><b>Lisette</b></td><td class="m">Femme de chambre de Silvia. Vive et un peu coquette. Joue le rôle de Silvia.</td></tr>
+   <tr><td><span class="tag valet">valet</span><b>Arlequin</b></td><td class="m">Valet de Dorante. Personnage comique venu de la commedia dell'arte, maladroit et gourmand. Joue le rôle de Dorante, très mal !</td></tr>
+  </table>
+  <h3>Deux couples en miroir</h3>
+  <div class="key"><b>Silvia et Dorante</b> s'aiment avec délicatesse, mais souffrent : ils croient aimer quelqu'un d'un rang inférieur.<br><br><b>Lisette et Arlequin</b> s'aiment vite et gaiement, chacun ravi de « monter » socialement. Leur histoire est une <b>parodie</b> de celle des maîtres.</div>
+  <h3>Un clin d'œil aux comédiens</h3>
+  <p>Silvia, Mario et Arlequin portent les noms de scène des acteurs de la troupe italienne qui jouaient la pièce. Arlequin est un type traditionnel de la commedia dell'arte : costume à losanges, jeu très physique.</p>`},
+
+ {key:'a1', label:'Acte I', html:`
+  <h2>Acte I — On échange les rôles</h2>
+  <div class="scene"><div class="num">Sc. 1</div><div>Silvia confie à Lisette ses craintes : elle cite des maris charmants en société mais sombres et durs chez eux. Un beau visage ne prouve rien. Elle redoute d'épouser Dorante sans le connaître.</div></div>
+  <div class="scene"><div class="num">Sc. 2</div><div>Silvia demande à son père la permission de se déguiser en Lisette. Orgon accepte. Il a reçu une lettre du père de Dorante : Dorante va lui aussi se déguiser en valet ! Orgon garde le secret.</div></div>
+  <div class="scene"><div class="num">Sc. 3-5</div><div>Orgon et Mario décident de laisser faire et de s'amuser du double déguisement.</div></div>
+  <div class="scene"><div class="num">Sc. 6-7</div><div>Première rencontre entre Silvia (« Lisette ») et Dorante (« Bourguignon »). Ils se tutoient comme des domestiques, mais sont étonnés de la distinction de l'autre. Coup de foudre troublé.</div></div>
+  <div class="scene"><div class="num">Sc. 8-10</div><div>Arlequin arrive en faux Dorante : il est grossier, familier, comique. Silvia est consternée par ce « prétendant ».</div></div>
+  <div class="key"><b>À retenir :</b> l'acte I est l'<b>exposition</b>. Le spectateur, comme Orgon et Mario, connaît les deux secrets : c'est l'<b>ironie dramatique</b> qui crée le comique.</div>
+  <div class="quote">« Dans ce monde, il faut être un peu trop bon pour l'être assez. »<small>Orgon, acte I, scène 2 : sa philosophie indulgente.</small></div>`},
+
+ {key:'a2', label:'Acte II', html:`
+  <h2>Acte II — Le trouble et l'aveu</h2>
+  <div class="scene"><div class="num">Début</div><div>Lisette annonce à Orgon que le faux Dorante (Arlequin) est fou d'elle. Orgon l'autorise à continuer. Arlequin et Lisette se font une cour comique et exagérée.</div></div>
+  <div class="scene"><div class="num">Milieu</div><div>Silvia est troublée, agacée. Elle défend « Bourguignon » avec trop d'énergie. Orgon et Mario la taquinent : elle comprend qu'elle se trahit et en souffre.</div></div>
+  <div class="scene"><div class="num">Sc. 12</div><div><b>Scène clé :</b> Dorante, n'en pouvant plus, révèle à Silvia qu'il est le vrai Dorante. Silvia est soulagée et heureuse, mais <b>elle ne se dévoile pas</b>.</div></div>
+  <div class="scene"><div class="num">Fin</div><div>Silvia décide de pousser l'épreuve plus loin : elle veut que Dorante l'épouse en la croyant servante. Orgon et Mario acceptent de l'aider.</div></div>
+  <div class="quote">« Ah ! je vois clair dans mon cœur. »<small>Silvia, acte II, scène 12, juste après l'aveu de Dorante.</small></div>
+  <div class="key"><b>À retenir :</b> le <b>nœud</b> se resserre. Le déséquilibre est désormais du côté de Silvia : elle sait tout, Dorante ne sait rien. L'épreuve change de main.</div>`},
+
+ {key:'a3', label:'Acte III', html:`
+  <h2>Acte III — L'épreuve jusqu'au bout</h2>
+  <div class="scene"><div class="num">Début</div><div>Arlequin demande à Dorante la permission d'épouser « Silvia » (Lisette). Dorante, amusé, le laisse faire.</div></div>
+  <div class="scene"><div class="num">Milieu</div><div>Mario se fait passer pour un rival amoureux de « Lisette » (Silvia) : Dorante est jaloux, désespéré, il veut partir.</div></div>
+  <div class="scene"><div class="num">Sc. 6</div><div><b>Scène comique :</b> Arlequin et Lisette s'avouent leur vraie condition. Il est valet, elle est femme de chambre. Après la surprise, ils rient et s'acceptent.</div></div>
+  <div class="scene"><div class="num">Sc. 8-9</div><div><b>Dénouement :</b> Dorante demande la servante en mariage, contre l'avis de son rang et de son père. Silvia a gagné. Elle se dévoile : il épouse sans le savoir celle qu'on lui destinait.</div></div>
+  <div class="key"><b>À retenir :</b> la fin est heureuse mais <b>l'ordre social est rétabli</b>. Les maîtres épousent des maîtres, les valets des valets. Marivaux fait réfléchir sur les rangs sociaux, sans les renverser vraiment.</div>`},
+
+ {key:'themes', label:'Thèmes & notions', html:`
+  <h2>Les grandes notions</h2>
+  <h3>1. Le double travestissement</h3>
+  <p>Deux déguisements croisés : Silvia ↔ Lisette, Dorante ↔ Arlequin. C'est un procédé de <b>théâtre dans le théâtre</b> : les personnages jouent un rôle devant d'autres personnages.</p>
+  <h3>2. L'épreuve</h3>
+  <p>Silvia veut <b>tester</b> son futur mari, puis faire en sorte qu'il l'aime pour elle-même et pas pour son rang. L'amour doit être prouvé.</p>
+  <h3>3. Le marivaudage</h3>
+  <p>Mot formé sur le nom de Marivaux. Il désigne un langage raffiné, plein de nuances, où les personnages tournent autour de leurs sentiments sans oser les nommer. Le cœur se découvre peu à peu <b>par la parole</b>.</p>
+  <h3>4. Être et paraître</h3>
+  <p>Le costume change l'apparence mais pas la nature : Dorante reste distingué en valet, Arlequin reste grossier en maître. Le langage trahit chacun.</p>
+  <h3>5. La hiérarchie sociale</h3>
+  <p>La pièce montre l'écart entre maîtres et valets. Elle le questionne (Dorante est prêt à épouser une servante), mais la fin remet chacun à sa place.</p>
+  <h3>6. L'amour-propre</h3>
+  <p>Silvia souffre surtout dans sa fierté : être amoureuse d'un valet l'humilie. Sa victoire finale est aussi une victoire d'orgueil.</p>
+  <h3>Registres</h3>
+  <ul><li><b>Comique</b> : Arlequin (comique de gestes, de mots, de situation), quiproquos.</li><li><b>Sentimental, presque pathétique</b> : le trouble de Silvia et de Dorante.</li></ul>`},
+
+ {key:'bac', label:'Lien avec Musset & bac', html:`
+  <h2>Pour le bac : Marivaux et Musset</h2>
+  <p>On ne badine pas avec l'amour (1834) est au programme avec le parcours <b>« Les jeux du cœur et de la parole »</b>. Marivaux est l'exemple idéal à citer pour ce parcours.</p>
+  <table class="tbl">
+   <tr><th></th><th>Marivaux (1730)</th><th>Musset (1834)</th></tr>
+   <tr><td><b>Jeu</b></td><td class="m">Déguisement, épreuve organisée par Silvia</td><td class="m">Défi d'orgueil entre Camille et Perdican</td></tr>
+   <tr><td><b>Parole</b></td><td class="m">Le langage trahit le sentiment (marivaudage)</td><td class="m">Les mots blessent et manipulent</td></tr>
+   <tr><td><b>Orgueil</b></td><td class="m">Silvia veut être aimée « pour elle »</td><td class="m">Camille et Perdican refusent de céder</td></tr>
+   <tr><td><b>Fin</b></td><td class="m">Heureuse : deux mariages</td><td class="m">Tragique : mort de Rosette</td></tr>
+   <tr><td><b>Victime sociale</b></td><td class="m">Aucune : les valets s'en sortent bien</td><td class="m">Rosette, la paysanne, utilisée puis sacrifiée</td></tr>
+  </table>
+  <div class="key"><b>Phrase toute prête :</b> « Comme Silvia dans <i>Le Jeu de l'amour et du hasard</i> de Marivaux, Camille met l'amour à l'épreuve ; mais là où le jeu de Marivaux finit en mariage, celui de Musset tourne au drame. »</div>
+  <h3>Sujets de dissertation possibles</h3>
+  <ul>
+   <li>La parole permet-elle d'exprimer ses sentiments, ou sert-elle à les cacher ?</li>
+   <li>Peut-on jouer avec l'amour sans danger ?</li>
+   <li>Le théâtre de l'amour est-il forcément un théâtre du mensonge ?</li>
+  </ul>
+  <h3>Plan type (sujet 1)</h3>
+  <ul>
+   <li><b>I.</b> La parole masque : déguisement, mensonges, orgueil (Silvia qui se tait, Camille qui provoque).</li>
+   <li><b>II.</b> Mais la parole finit par trahir le cœur (« Ah ! je vois clair dans mon cœur »).</li>
+   <li><b>III.</b> Au théâtre, parler c'est agir : les mots font naître l'amour ou tuent (Rosette).</li>
+  </ul>`}
+];
+
+/* ================= QUESTIONS ================= */
+const QUESTIONS = [
+ {q:"En quelle année la pièce est-elle créée ?", options:["1680","1730","1789","1834"], correct:1, explain:"Le 23 janvier 1730, au XVIIIᵉ siècle, par les Comédiens-Italiens."},
+ {q:"Quelle troupe crée la pièce ?", options:["La Comédie-Française","Les Comédiens-Italiens","La troupe de Molière","L'Opéra de Paris"], correct:1, explain:"Marivaux écrit beaucoup pour les Comédiens-Italiens, héritiers de la commedia dell'arte (d'où Arlequin)."},
+ {q:"Combien d'actes compte la pièce ?", options:["Un","Trois","Cinq","Sept"], correct:1, explain:"Trois actes, en prose (et non en vers)."},
+ {q:"Pourquoi Silvia veut-elle se déguiser ?", options:["Pour fuir le mariage","Pour observer Dorante sans être reconnue","Pour rendre Lisette jalouse","Pour obéir à son père"], correct:1, explain:"Elle se méfie des maris aimables en public mais durs en privé : elle veut voir le vrai Dorante."},
+ {q:"En qui Silvia se déguise-t-elle ?", options:["En Lisette, sa femme de chambre","En homme","En Mario","En paysanne"], correct:0, explain:"Silvia prend le rôle de sa femme de chambre Lisette, qui joue celui de Silvia."},
+ {q:"Sous quel nom Dorante se présente-t-il ?", options:["Arlequin","Bourguignon","Mario","Frontin"], correct:1, explain:"Dorante se fait passer pour son valet sous le nom de « Bourguignon »."},
+ {q:"Qui joue le rôle du maître Dorante ?", options:["Mario","Orgon","Arlequin","Lisette"], correct:2, explain:"Arlequin, le vrai valet de Dorante, joue le maître… avec beaucoup de maladresse."},
+ {q:"Qui connaît les DEUX déguisements dès le début ?", options:["Silvia et Dorante","Lisette et Arlequin","Orgon et Mario","Personne"], correct:2, explain:"Orgon a reçu une lettre du père de Dorante. Avec Mario, il laisse faire pour s'amuser."},
+ {q:"Comment s'appelle le fait que le spectateur en sache plus que les personnages ?", options:["La catharsis","L'ironie dramatique","La bienséance","Le monologue"], correct:1, explain:"L'ironie dramatique : on voit Silvia et Dorante se tromper mutuellement, et c'est drôle."},
+ {q:"Dans quel acte Dorante révèle-t-il sa véritable identité ?", options:["Acte I","Acte II","Acte III","Il ne la révèle jamais"], correct:1, explain:"À l'acte II, scène 12. Silvia, elle, garde son secret."},
+ {q:"Qui prononce : « Ah ! je vois clair dans mon cœur » ?", options:["Dorante","Lisette","Silvia","Orgon"], correct:2, explain:"Silvia, soulagée après l'aveu de Dorante (II, 12) : elle peut enfin accepter son amour."},
+ {q:"Pourquoi Silvia ne se dévoile-t-elle pas après l'aveu de Dorante ?", options:["Elle n'aime pas Dorante","Elle veut qu'il l'épouse en la croyant servante","Elle a peur de son père","Elle préfère Arlequin"], correct:1, explain:"C'est l'épreuve ultime : être aimée pour elle-même, au-delà du rang social."},
+ {q:"Quel rôle joue Mario à l'acte III ?", options:["Il dénonce Silvia","Il se fait passer pour un rival de Dorante","Il épouse Lisette","Il chasse Arlequin"], correct:1, explain:"Il prétend aimer « Lisette » (Silvia) pour rendre Dorante jaloux et précipiter sa demande."},
+ {q:"Qui dit : « Il faut être un peu trop bon pour l'être assez » ?", options:["Orgon","Mario","Dorante","Arlequin"], correct:0, explain:"Orgon, acte I, scène 2 : un père tolérant, qui accepte la fantaisie de sa fille."},
+ {q:"Comment se termine la pièce ?", options:["Par la mort d'un personnage","Par deux mariages : maîtres ensemble, valets ensemble","Par la fuite de Silvia","Par un mariage entre Silvia et Arlequin"], correct:1, explain:"Fin heureuse… et ordre social rétabli : chacun épouse quelqu'un de son rang."},
+ {q:"Que désigne le « marivaudage » ?", options:["Un déguisement de valet","Un langage raffiné où l'on tourne autour de ses sentiments","Une bagarre comique","Une règle classique"], correct:1, explain:"Le mot vient du nom de Marivaux : une parole subtile, où l'amour se découvre peu à peu."},
+ {q:"Arlequin vient de quelle tradition théâtrale ?", options:["La tragédie grecque","La commedia dell'arte","Le drame romantique","Le théâtre de l'absurde"], correct:1, explain:"Arlequin est un type de la commedia dell'arte italienne : valet comique, jeu physique."},
+ {q:"Qu'est-ce qui trahit les personnages déguisés ?", options:["Leurs costumes","Leur langage et leurs manières","Leur voix","Une lettre"], correct:1, explain:"Dorante reste distingué en valet, Arlequin reste grossier en maître : c'est le thème de l'être et du paraître."},
+ {q:"Pourquoi Silvia souffre-t-elle à l'acte II ?", options:["Elle est malade","Elle se croit amoureuse d'un valet, ce qui blesse sa fierté","Son père la punit","Lisette la trahit"], correct:1, explain:"Son amour-propre est touché : aimer un domestique lui semble humiliant."},
+ {q:"Quel parcours du bac relie cette pièce à On ne badine pas avec l'amour ?", options:["« Mensonge et comédie »","« Les jeux du cœur et de la parole »","« Crise personnelle, crise familiale »","« Théâtre et dispute »"], correct:1, explain:"Le parcours associé à Musset : chez Marivaux comme chez Musset, l'amour se joue dans la parole."},
+ {q:"Quelle grande différence entre les fins de Marivaux et de Musset ?", options:["Aucune","Marivaux finit en mariages, Musset en drame (mort de Rosette)","Musset finit en mariage, Marivaux en drame","Les deux finissent par une mort"], correct:1, explain:"Le jeu de l'amour est heureux chez Marivaux, tragique chez Musset."}
+];
+
+/* ================= QUI EST QUI ================= */
+const MASQUES = [
+ {emo:'👗', who:'Silvia', role:'la fille d\'Orgon', reveal:'joue « Lisette », la servante'},
+ {emo:'🧹', who:'Lisette', role:'la femme de chambre', reveal:'joue « Silvia », la maîtresse'},
+ {emo:'🎩', who:'Dorante', role:'le prétendant', reveal:'joue « Bourguignon », le valet'},
+ {emo:'🃏', who:'Arlequin', role:'le valet de Dorante', reveal:'joue « Dorante », le maître'},
+ {emo:'👴', who:'Orgon', role:'le père', reveal:'pas déguisé : il sait tout'},
+ {emo:'😏', who:'Mario', role:'le frère', reveal:'pas déguisé : il sait tout'}
+];
+const MATCH = [
+ {q:"Quand Silvia croit parler à un valet, elle parle en réalité à…", options:["Arlequin","Dorante","Mario"], correct:1},
+ {q:"Quand Silvia voit « Dorante » arriver, elle voit en réalité…", options:["Arlequin","Mario","Orgon"], correct:0},
+ {q:"Quand Arlequin fait la cour à « Silvia », il courtise en réalité…", options:["Silvia","Lisette","personne"], correct:1},
+ {q:"Quand Dorante tombe amoureux de « Lisette », il aime en réalité…", options:["Lisette","Silvia","Mario déguisé"], correct:1},
+ {q:"À la fin, Dorante épouse…", options:["la servante qu'il croyait aimer","Silvia, sa fiancée prévue","Lisette"], correct:1},
+ {q:"À la fin, Arlequin épouse…", options:["Silvia","Lisette","personne"], correct:1}
+];
+
+/* ================= ÉTAT ================= */
+const stage = document.getElementById('stage');
+const chaptersBar = document.getElementById('chapters');
+const tabs = document.querySelectorAll('.tab');
+let mode='cours', coursIdx=0, flashIndex=0, flipped=false;
+let quizOrder=[], quizIndex=0, quizScore=0, quizAnswered=false, quizFinished=false;
+let opened=new Set(), matchIdx=0, matchScore=0, matchDone=false;
+
+function loadBest(){ try{ return +localStorage.getItem('jeu-amour-best')||0 }catch(e){ return 0 } }
+function saveBest(v){ try{ if(v>loadBest()) localStorage.setItem('jeu-amour-best', v) }catch(e){} }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+function resetQuiz(){ quizOrder=shuffle(QUESTIONS.map((_,i)=>i)); quizIndex=0; quizScore=0; quizAnswered=false; quizFinished=false }
+resetQuiz();
+
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active')); t.classList.add('active'); mode=t.dataset.mode; render(); window.scrollTo(0,0);
+}));
+
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e }
+
+function render(){
+  chaptersBar.innerHTML=''; stage.innerHTML='';
+  if(mode==='cours') renderCours();
+  else if(mode==='flash') renderFlash();
+  else if(mode==='quiz') renderQuiz();
+  else renderMasques();
+}
+
+function renderCours(){
+  COURS.forEach((c,i)=>{
+    const chip=el('button','chip'+(i===coursIdx?' active':''),c.label);
+    chip.onclick=()=>{coursIdx=i; render()};
+    chaptersBar.appendChild(chip);
+  });
+  const sheet=el('div','sheet',COURS[coursIdx].html);
+  const nav=el('div','pnav');
+  const p=el('button','ghost-btn','‹ Précédent'); p.disabled=coursIdx===0; p.onclick=()=>{coursIdx--; render(); window.scrollTo(0,0)};
+  const n=el('button','primary-btn', coursIdx===COURS.length-1?'Je m\'entraîne ✅':'Suivant ›');
+  n.onclick=()=>{ if(coursIdx===COURS.length-1){ tabs[3].click() } else { coursIdx++; render(); window.scrollTo(0,0) } };
+  nav.append(p,n); sheet.appendChild(nav); stage.appendChild(sheet);
+  setTimeout(()=>chaptersBar.querySelector('.active')?.scrollIntoView({inline:'center',block:'nearest'}),0);
+}
+
+function renderFlash(){
+  const item=QUESTIONS[flashIndex];
+  stage.appendChild(el('div','flash-progress',`Carte ${flashIndex+1} / ${QUESTIONS.length}`));
+  const wrap=el('div','flash-wrap');
+  const card=el('div','flash-card'+(flipped?' flipped':''));
+  card.onclick=()=>{flipped=!flipped; card.classList.toggle('flipped',flipped); hint.textContent=flipped?'':'Touche la carte pour voir la réponse'};
+  card.append(el('div','face front',`<div class="label">QUESTION</div><p>${item.q}</p>`),
+              el('div','face back',`<div class="label">RÉPONSE</div><p>${item.options[item.correct]}</p><div class="explain">${item.explain}</div>`));
+  wrap.appendChild(card); stage.appendChild(wrap);
+  const hint=el('div','hint',flipped?'':'Touche la carte pour voir la réponse'); stage.appendChild(hint);
+  const nav=el('div','nav-row');
+  const prev=el('button','nav-btn','‹'); prev.disabled=flashIndex===0; prev.onclick=()=>{flashIndex--; flipped=false; render()};
+  const next=el('button','nav-btn','›'); next.disabled=flashIndex===QUESTIONS.length-1; next.onclick=()=>{flashIndex++; flipped=false; render()};
+  nav.append(prev,next); stage.appendChild(nav);
+}
+
+function renderQuiz(){
+  const total=QUESTIONS.length;
+  if(quizFinished){
+    saveBest(quizScore);
+    const pct=Math.round(quizScore/total*100);
+    const msg = pct>=85?'Excellent, tu maîtrises la pièce !':pct>=60?'Bien ! Revois les cartes ratées.':'Relis « La pièce en 2 min » et les actes, puis recommence.';
+    const s=el('div','score-screen',`<div style="font-size:14px;color:#7A6A55">Score final</div><div class="big">${quizScore} / ${total}</div><p>${pct} % — ${msg}</p><p style="font-size:13px">Meilleur score : ${loadBest()} / ${total}</p>`);
+    const b=el('button','restart-btn','Recommencer'); b.onclick=()=>{resetQuiz(); render()};
+    s.appendChild(b); stage.appendChild(s); return;
+  }
+  const item=QUESTIONS[quizOrder[quizIndex]];
+  stage.appendChild(el('div','quiz-progress',`Question ${quizIndex+1} / ${total} · Score : ${quizScore}`));
+  const card=el('div','quiz-card');
+  const pr=el('p','quiz-prompt'); pr.textContent=item.q; card.appendChild(pr);
+  const btns=item.options.map((opt,i)=>{
+    const b=el('button','option'); b.textContent=opt;
+    b.onclick=()=>{
+      if(quizAnswered) return; quizAnswered=true;
+      const ok=i===item.correct; if(ok) quizScore++;
+      btns.forEach((x,j)=>{x.disabled=true; if(j===item.correct) x.classList.add('correct'); else if(j===i) x.classList.add('incorrect')});
+      fb.innerHTML=`<div class="feedback ${ok?'correct':'incorrect'}"><strong>${ok?'Exact !':'Pas tout à fait.'}</strong>${item.explain}</div>`;
+      next.disabled=false;
+    };
+    card.appendChild(b); return b;
+  });
+  const fb=el('div'); card.appendChild(fb);
+  const foot=el('div','quiz-footer');
+  const next=el('button','primary-btn',quizIndex===total-1?'Voir le score':'Question suivante'); next.disabled=true;
+  next.onclick=()=>{quizAnswered=false; if(quizIndex===total-1) quizFinished=true; else quizIndex++; render()};
+  foot.appendChild(next); card.appendChild(foot); stage.appendChild(card);
+}
+
+function renderMasques(){
+  stage.appendChild(el('div','flash-progress','Touche chaque personnage pour découvrir le rôle qu\'il joue'));
+  const grid=el('div','mask-grid');
+  MASQUES.forEach((m,i)=>{
+    const c=el('div','mask'+(opened.has(i)?' open':''),`<div class="emo">${m.emo}</div><div class="who">${m.who}</div><div class="role">${m.role}</div>${opened.has(i)?`<div class="reveal">→ ${m.reveal}</div>`:''}`);
+    c.onclick=()=>{opened.has(i)?opened.delete(i):opened.add(i); render()};
+    grid.appendChild(c);
+  });
+  stage.appendChild(grid);
+
+  const box=el('div','match-q');
+  if(matchDone){
+    box.innerHTML=`<p class="quiz-prompt" style="text-align:center">${matchScore} / ${MATCH.length} 🎭</p><p style="text-align:center">${matchScore===MATCH.length?'Parfait, tu ne te fais plus avoir par les masques !':'Relis les cartes au-dessus et recommence.'}</p>`;
+    const b=el('button','restart-btn','Recommencer'); b.style.display='block'; b.style.margin='14px auto 0';
+    b.onclick=()=>{matchIdx=0; matchScore=0; matchDone=false; render()};
+    box.appendChild(b);
+  } else {
+    const it=MATCH[matchIdx];
+    box.appendChild(el('div','quiz-progress',`<span style="color:var(--gold)">Défi des masques · ${matchIdx+1} / ${MATCH.length}</span>`));
+    const pr=el('p','quiz-prompt'); pr.textContent=it.q; box.appendChild(pr);
+    let done=false;
+    const bs=it.options.map((o,i)=>{
+      const b=el('button','option'); b.textContent=o;
+      b.onclick=()=>{
+        if(done) return; done=true; if(i===it.correct) matchScore++;
+        bs.forEach((x,j)=>{x.disabled=true; if(j===it.correct) x.classList.add('correct'); else if(j===i) x.classList.add('incorrect')});
+        nx.disabled=false;
+      };
+      box.appendChild(b); return b;
+    });
+    const f=el('div','quiz-footer');
+    const nx=el('button','primary-btn',matchIdx===MATCH.length-1?'Résultat':'Suivant'); nx.disabled=true;
+    nx.onclick=()=>{ if(matchIdx===MATCH.length-1) matchDone=true; else matchIdx++; render() };
+    f.appendChild(nx); box.appendChild(f);
+  }
+  stage.appendChild(box);
+}
+
+render();
+</script>
+</body>
+</html>
