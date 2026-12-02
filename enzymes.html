@@ -112,6 +112,13 @@ ul.f{margin:6px 0 0;padding-left:20px;} ul.f li{margin:4px 0;}
 .slot em{font-style:normal;font-weight:700;width:1.4em;}
 .pool{display:flex;flex-wrap:wrap;gap:8px;}
 .tubebtn{background:none;border:0;padding:0;cursor:pointer;}
+.cat-d{color:#2E7D4F}.cat-c{color:#2457A6}.cat-x{color:var(--red)}
+@media (prefers-color-scheme:dark){.cat-d{color:#7BD39B}.cat-c{color:#7EA6EE}}
+.sort{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.sort.good{border-color:var(--ok);background:var(--okbg)} .sort.bad{border-color:var(--ko);background:var(--kobg)}
+.sort p{margin:0 0 8px}
+.sortbtns{display:flex;gap:6px;flex-wrap:wrap}
+.sortbtns .pill{font-size:14px;padding:7px 12px}
 </style>
 </head>
 <body>
@@ -124,6 +131,7 @@ ul.f{margin:6px 0 0;padding-left:20px;} ul.f li{margin:4px 0;}
 </div>
 
 <script>
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 /* =========================================================
    Formes : enzyme (E) avec site actif, substrat (S)
    type de site : 'v' (amylase/amidon), 'r' (pepsine/ovalbumine), 'c' (saccharase/saccharose)
@@ -336,6 +344,72 @@ function rKin(){
   rg.oninput=()=>{const v=+rg.value; if(kin==='s')cS=v; else if(kin==='e')cE=v; else if(kin==='t')cT=v; else cP=v; rKin(); document.getElementById('rg').focus();};
 }
 
+/* ---------- Vitesse initiale ---------- */
+let viE=2;
+function rVi(){
+  const W=300,H=200,l=40,r=12,t=14,b=34,pw=W-l-r,ph=H-t-b,tmax=10,Q0=10,t0=1;
+  const X=x=>l+x/tmax*pw, Y=y=>t+ph-y/12*ph;
+  const k=e=>0.12*e, Q=(x,e)=>x<t0?Q0:Q0*Math.exp(-k(e)*(x-t0));
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quantité de substrat en fonction du temps">`;
+  [0,2,4,6,8,10].forEach(v=>svg+=`<line class="gridl" x1="${X(v)}" y1="${t}" x2="${X(v)}" y2="${t+ph}"/><text x="${X(v)}" y="${t+ph+14}" text-anchor="middle" font-size="11">${v}</text>`);
+  svg+=`<line class="ax" x1="${l}" y1="${t}" x2="${l}" y2="${t+ph}"/><line class="ax" x1="${l}" y1="${t+ph}" x2="${l+pw}" y2="${t+ph}"/>`;
+  svg+=`<text x="${l+pw}" y="${H-3}" text-anchor="end" font-size="12" font-weight="700">temps (min)</text>`;
+  svg+=`<text x="12" y="${t+ph/2}" text-anchor="middle" font-size="12" font-weight="700" transform="rotate(-90 12 ${t+ph/2})">quantité de substrat</text>`;
+  svg+=`<line x1="${X(t0)}" y1="${t}" x2="${X(t0)}" y2="${t+ph}" stroke="var(--muted)" stroke-dasharray="3 3"/><text x="${X(t0)+4}" y="${t+10}" font-size="11" fill="var(--muted)">injection de l'enzyme</text>`;
+  for(let e=1;e<=4;e++){let d='';for(let i=0;i<=200;i++){const x=tmax*i/200;d+=(i?'L':'M')+X(x).toFixed(1)+','+Y(Q(x,e)).toFixed(1);}
+    svg+=`<path d="${d}" fill="none" stroke="${e===viE?'var(--teal)':'var(--line)'}" stroke-width="${e===viE?3.2:1.6}"/>`;}
+  const sl=-k(viE)*Q0, tx2=t0+Math.min(3.2,(Q0-0.5)/(-sl));
+  svg+=`<line x1="${X(t0-0.6)}" y1="${Y(Q0-sl*0.6)}" x2="${X(tx2)}" y2="${Y(Q0+sl*(tx2-t0))}" stroke="var(--red)" stroke-width="2.5"/>`;
+  svg+=`<circle cx="${X(t0)}" cy="${Y(Q0)}" r="5" fill="var(--red)"/><text x="${X(tx2)+4}" y="${Y(Q0+sl*(tx2-t0))+4}" font-size="12" font-weight="700" fill="var(--red)">tangente</text></svg>`;
+  view.innerHTML=`<div class="card"><h2>La vitesse initiale (Vi)</h2>
+   <p style="margin:0">La <b>cinétique enzymatique</b> = l'étude de la vitesse d'une réaction enzymatique. On mesure au cours du temps :</p>
+   <ul class="f"><li>soit la quantité de <b>substrat transformé</b> (elle diminue) ;</li><li>soit la quantité de <b>produit formé</b> (elle augmente).</li></ul>
+   <div class="diagram" style="margin-top:10px">${svg}</div>
+   <label class="lbl" for="vr">Quantité d'enzyme : <span class="val">×${viE}</span></label><input id="vr" type="range" min="1" max="4" step="1" value="${viE}">
+   <p class="tip">Vi = pente de la tangente = ${(k(viE)*Q0).toFixed(1)} unités de substrat par minute</p>
+   <div class="box">La vitesse est <b>maximale au tout début</b> de la catalyse. La <b>vitesse initiale Vi</b> = le <b>coefficient directeur de la tangente</b> à la courbe au moment de l'injection de l'enzyme (t₀).</div>
+   <div class="fb info">Bouge le curseur : plus il y a d'enzyme, plus la courbe descend vite au départ, plus la tangente est raide. Le coefficient directeur (en valeur absolue) augmente : <b>la vitesse initiale augmente</b>. De même, plus la concentration en substrat est forte, plus Vi est élevée… jusqu'à un plateau (saturation).</div></div>
+   <div class="card"><h2>Comment calculer Vi ?</h2>
+   <ol style="margin:4px 0 0;padding-left:22px"><li>Tracer la tangente à la courbe au point d'injection de l'enzyme.</li><li>Choisir deux points A et B sur cette droite, bien écartés.</li><li>Vi = |Q<sub>B</sub> − Q<sub>A</sub>| ÷ (t<sub>B</sub> − t<sub>A</sub>), avec son unité (ex. : mmol/L/min).</li></ol>
+   <p class="tip">Si on mesure le produit formé, la courbe monte et la pente est positive.</p></div>`;
+  const vr=document.getElementById('vr'); vr.oninput=()=>{viE=+vr.value;rVi();document.getElementById('vr').focus();};
+}
+
+/* ---------- Méthode DS (acarbose) ---------- */
+const SORT=[
+ ["L'amidon est hydrolysé en maltose par les amylases, puis en glucose par la maltase.","d"],
+ ["Avec acarbose, la vitesse d'hydrolyse de l'amidon par l'amylase est plus faible, mais la Vmax reste d'environ 10 UA.","d"],
+ ["Chez les rats diabétiques traités, le pic de glycémie est d'environ 18 mmol/L au lieu de 21.","d"],
+ ["Une enzyme est un biocatalyseur de nature protéique qui accélère une réaction chimique spécifique.","c"],
+ ["Le substrat doit se fixer dans le site actif pour former le complexe enzyme-substrat.","c"],
+ ["Quand toutes les enzymes sont occupées par le substrat, la vitesse atteint un palier de saturation.","c"],
+ ["L'acarbose se loge dans le site actif de l'amylase, à la place de l'amidon.","x"],
+ ["Moins de glucose arrive dans le sang, donc le pic de glycémie après le repas est plus faible.","x"],
+ ["L'acarbose aide le patient diabétique à limiter son hyperglycémie.","x"]
+];
+const CATN={d:'Documents',c:'Connaissances',x:'Déduction'};
+let sortOrder=shuffle([...SORT.keys()]), sortAns={};
+function rMeth(){
+  const done=Object.keys(sortAns).length, good=sortOrder.filter(i=>sortAns[i]===SORT[i][1]).length;
+  view.innerHTML=`<div class="card"><h2>Méthode : exploiter des documents</h2>
+   <p style="margin:0">Pour un exercice comme « L'acarbose, un médicament antidiabétique », on organise sa réponse avec 3 types d'éléments :</p>
+   <ul class="f"><li><b class="cat-d">Éléments issus des documents</b> : ce que m'apprend chaque document (doc 1, doc 2, doc 3), avec des <b>valeurs chiffrées</b>.</li>
+   <li><b class="cat-c">Éléments issus des connaissances</b> : les notions du cours (enzyme, spécificité, site actif, complexe E-S, saturation…).</li>
+   <li><b class="cat-x">Éléments issus de la déduction</b> : ce qu'on conclut en reliant les deux.</li></ul>
+   <div class="box">Les <b>mots de la leçon</b> doivent apparaître dans la copie : hydrolyse, enzyme, vitesse, site actif, complexe enzyme-substrat…</div></div>
+   <div class="card"><h2>Range chaque élément</h2>
+   <p class="muted" style="margin:0">Document, connaissance ou déduction ? ${done}/${SORT.length} rangés${done?` · ${good} juste${good>1?'s':''}`:''}</p>
+   ${sortOrder.map(i=>{const a=sortAns[i],ok=a===SORT[i][1];return `<div class="sort ${a?(ok?'good':'bad'):''}"><p>${SORT[i][0]}</p>
+     ${a?`<b class="${ok?'':'cat-x'}">${ok?'✓ ':'✗ '}${ok?CATN[a]:'C\'est un élément issu '+({d:'des documents',c:'des connaissances',x:'de la déduction'})[SORT[i][1]]}</b>`
+     :`<div class="sortbtns">${Object.entries(CATN).map(([k,v])=>`<button class="pill" data-i="${i}" data-k="${k}">${v}</button>`).join('')}</div>`}</div>`;}).join('')}
+   ${done===SORT.length?`<div class="fb ${good===SORT.length?'ok':'info'}"><b>${good}/${SORT.length}.</b> ${good===SORT.length?'Parfait, tu sais trier tes idées.':'Relis les éléments en rouge : une valeur lue sur un graphique vient des documents, une notion du cours vient des connaissances.'}</div>
+   <div class="navrow"><button class="btn primary" id="sre">Recommencer</button></div>`:''}</div>
+   <div class="card"><h2>La chaîne d'explication</h2>
+   <ol style="margin:4px 0 0;padding-left:22px"><li>L'acarbose se loge dans le <b>site actif</b> de l'amylase à la place de l'amidon.</li><li>L'<b>hydrolyse</b> de l'amidon est ralentie.</li><li>Moins de glucose est produit et passe dans le sang.</li><li>Le pic de <b>glycémie</b> après le repas est plus faible.</li><li>Intérêt pour le diabétique : limiter l'<b>hyperglycémie</b>.</li></ol></div>`;
+  view.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sortAns[b.dataset.i]=b.dataset.k;rMeth();});
+  const sr=document.getElementById('sre'); if(sr)sr.onclick=()=>{sortOrder=shuffle([...SORT.keys()]);sortAns={};rMeth();};
+}
+
 /* ---------- Fiche ---------- */
 function rFiche(){
   view.innerHTML=`
@@ -366,6 +440,16 @@ function rFiche(){
    <ul class="f"><li><b>[Substrat] ↑</b> → vitesse ↑, puis plateau <b>Vmax</b> quand tous les sites actifs sont occupés (<b>saturation</b>).</li>
    <li><b>[Enzyme] ↑</b> → plus de sites actifs → vitesse ↑ (si le substrat est suffisant).</li>
    <li><b>Température et pH</b> : chaque enzyme a des conditions <b>optimales</b>. Loin de l'optimum, l'activité diminue ; dans certains cas la protéine change de forme et devient inactive (<b>dénaturation</b>).</li></ul></div>
+  <div class="card"><h2>4. Mesurer la vitesse : la vitesse initiale</h2>
+   <ul class="f"><li>La <b>cinétique enzymatique</b> est l'étude de la vitesse d'une réaction enzymatique : on mesure la quantité de <b>substrat transformé</b> ou de <b>produit formé</b> au cours du temps.</li>
+   <li>La vitesse est <b>maximale au début</b> de la catalyse. La <b>vitesse initiale (Vi)</b> = <b>coefficient directeur de la tangente</b> à la courbe au moment de l'injection de l'enzyme.</li>
+   <li>Plus la quantité d'enzyme augmente, plus le coefficient directeur augmente : <b>Vi augmente</b>.</li>
+   <li>Plus la concentration en substrat est forte, plus Vi est élevée, jusqu'à un <b>seuil</b> : c'est la <b>saturation</b> de l'enzyme par le substrat (Vmax).</li></ul></div>
+  <div class="card"><h2>Conclusion du chapitre</h2>
+   <ul class="f"><li>Les enzymes sont le résultat de l'<b>expression du programme génétique</b> : chaque espèce possède donc son propre <b>équipement enzymatique</b>.</li>
+   <li>Ces enzymes (des protéines) catalysent les réactions chimiques à des <b>vitesses variables</b> selon divers facteurs : concentration, température, pH.</li>
+   <li>Chaque enzyme n'agit que sur un seul substrat et ne réalise qu'un seul type de réaction. Cette <b>double spécificité</b> vient du <b>site actif</b> : complémentarité de substrat (<b>site de reconnaissance</b>) et d'action (<b>site catalytique</b>).</li>
+   <li>Pendant la réaction, l'enzyme et le substrat s'associent pour former le <b>complexe enzyme-substrat</b>, qui permet la transformation du substrat en produit tout en laissant l'enzyme <b>intacte</b>.</li></ul></div>
   <div class="card"><h2>Vocabulaire</h2>
    <ul class="f"><li><b>Substrat :</b> molécule transformée par l'enzyme.</li><li><b>Produit :</b> molécule obtenue.</li><li><b>Site actif :</b> zone de l'enzyme où se fixe et se transforme le substrat.</li><li><b>Hydrolyse :</b> coupure d'une molécule grâce à l'eau.</li><li><b>Dénaturation :</b> perte de la forme 3D d'une protéine.</li><li><b>Témoin :</b> tube qui permet de comparer (une seule différence avec le tube testé).</li></ul></div>`;
 }
@@ -389,10 +473,15 @@ const CARDS=[
  ["Les 2 parties du site actif","Le site de reconnaissance (fixe le substrat) et le site catalytique (réalise la réaction)."],
  ["Que se passe-t-il quand [S] devient très grande ?","Tous les sites actifs sont occupés : la vitesse atteint Vmax, les enzymes sont saturées."],
  ["Effet d'une augmentation de [E]","Plus de sites actifs : la vitesse augmente, si le substrat est en quantité suffisante."],
- ["pH optimal de la pepsine ? de l'amylase ?","Pepsine : très acide, pH ≈ 2 (estomac). Amylase salivaire : pH ≈ 7 (bouche)."]
+ ["pH optimal de la pepsine ? de l'amylase ?","Pepsine : très acide, pH ≈ 2 (estomac). Amylase salivaire : pH ≈ 7 (bouche)."],
+ ["Qu'est-ce que la cinétique enzymatique ?","L'étude de la vitesse d'une réaction enzymatique : on mesure le substrat transformé ou le produit formé au cours du temps."],
+ ["Définition de la vitesse initiale (Vi)","Le coefficient directeur de la tangente à la courbe au moment de l'injection de l'enzyme. C'est là que la vitesse est maximale."],
+ ["Effet de la quantité d'enzyme sur Vi","Plus il y a d'enzyme, plus la tangente est raide : la vitesse initiale augmente."],
+ ["Pourquoi chaque espèce a-t-elle ses propres enzymes ?","Les enzymes sont le résultat de l'expression du programme génétique : chaque espèce a son propre équipement enzymatique."],
+ ["Comment agit l'acarbose ?","Elle se loge dans le site actif de l'amylase à la place de l'amidon : l'hydrolyse est ralentie, moins de glucose passe dans le sang."],
+ ["Les 3 types d'éléments dans un exercice sur documents","Éléments issus des documents, éléments issus des connaissances, éléments issus de la déduction."]
 ];
 let deck=[...CARDS.keys()], fi=0, flipped=false, known=0, missed=[];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function rCartes(){
   if(fi>=deck.length){
     view.innerHTML=`<div class="card center"><h2>Série terminée</h2><p>${known} sue${known>1?'s':''} · ${missed.length} à revoir</p>
@@ -428,7 +517,12 @@ const QUIZ=[
  {q:"Le rôle du site catalytique est de…",o:["reconnaître le substrat","réaliser la réaction chimique","fabriquer l'enzyme","transporter le produit"],c:1,e:"Le site de reconnaissance fixe le substrat, le site catalytique réalise la réaction."},
  {q:"[S] augmente beaucoup, la vitesse ne change plus. Pourquoi ?",o:["L'enzyme est dénaturée","Tous les sites actifs sont occupés","Le substrat est détruit","Le pH a changé"],c:1,e:"Les enzymes sont saturées : la vitesse a atteint Vmax."},
  {q:"Écriture correcte d'une hydrolyse enzymatique :",o:["E + S → E + P","E + S → [E-S] → E + P₁ + P₂","S → E + P","E + P → S"],c:1,e:"Le substrat passe par le complexe [E-S], puis est coupé en deux produits ; E est libérée intacte."},
- {q:"La pepsine agit dans l'estomac. Son pH optimal est…",o:["≈ 2","≈ 7","≈ 9","≈ 12"],c:0,e:"L'estomac est très acide : la pepsine fonctionne au mieux vers pH 2."}
+ {q:"La pepsine agit dans l'estomac. Son pH optimal est…",o:["≈ 2","≈ 7","≈ 9","≈ 12"],c:0,e:"L'estomac est très acide : la pepsine fonctionne au mieux vers pH 2."},
+ {q:"La vitesse initiale correspond…",o:["à la vitesse à la fin de la réaction","au coefficient directeur de la tangente au moment de l'injection de l'enzyme","à la quantité de produit final","à la température optimale"],c:1,e:"Vi = pente de la tangente à la courbe à t₀, quand l'enzyme est injectée : c'est là que la vitesse est maximale."},
+ {q:"Pour étudier la vitesse d'une réaction enzymatique, on mesure au cours du temps…",o:["la quantité d'enzyme","la quantité de substrat transformé ou de produit formé","la taille de l'enzyme","le nombre de sites actifs"],c:1,e:"La cinétique enzymatique repose sur la mesure du substrat consommé ou du produit formé."},
+ {q:"On double la quantité d'enzyme (substrat en excès). La vitesse initiale…",o:["diminue","ne change pas","augmente","devient nulle"],c:2,e:"Plus d'enzymes = plus de sites actifs : la tangente est plus raide, Vi augmente."},
+ {q:"Pourquoi chaque espèce possède-t-elle son propre équipement enzymatique ?",o:["Parce que les enzymes viennent de l'alimentation","Parce que les enzymes sont le résultat de l'expression du programme génétique","Parce que les enzymes sont des glucides","Parce que la température varie"],c:1,e:"Les enzymes sont des protéines codées par les gènes : chaque espèce a son programme génétique."},
+ {q:"L'acarbose ralentit l'amylase car elle…",o:["détruit l'amylase","se loge dans le site actif à la place de l'amidon","transforme l'amidon en glucose","augmente le pH de l'intestin"],c:1,e:"L'acarbose occupe le site actif : l'amidon ne peut plus s'y fixer, l'hydrolyse est ralentie (la Vmax reste la même, l'enzyme n'est pas détruite)."}
 ];
 let qs=shuffle(QUIZ), qi=0, qscore=0, qdone=false, qans=null;
 function rQuiz(){
@@ -469,8 +563,8 @@ function rOrdre(){
 
 /* ---------- App ---------- */
 const view=document.getElementById('view'), tabsEl=document.getElementById('tabs');
-const TABS=[['schema','Catalyse'],['spec','Spécificité'],['tp','TP'],['kin','Cinétique'],['fiche','Fiche'],['cartes','Cartes'],['quiz','Quiz'],['ordre','Ordre']];
-const R={schema:rSchema,spec:rSpec,tp:rTP,kin:rKin,fiche:rFiche,cartes:rCartes,quiz:rQuiz,ordre:rOrdre};
+const TABS=[['schema','Catalyse'],['spec','Spécificité'],['tp','TP'],['kin','Cinétique'],['vi','Vitesse initiale'],['meth','Méthode DS'],['fiche','Fiche'],['cartes','Cartes'],['quiz','Quiz'],['ordre','Ordre']];
+const R={schema:rSchema,spec:rSpec,tp:rTP,kin:rKin,vi:rVi,meth:rMeth,fiche:rFiche,cartes:rCartes,quiz:rQuiz,ordre:rOrdre};
 let tab='schema';
 function drawTabs(){
   tabsEl.innerHTML=TABS.map(([id,l])=>`<button class="tab" role="tab" aria-selected="${id===tab}" data-id="${id}">${l}</button>`).join('');
