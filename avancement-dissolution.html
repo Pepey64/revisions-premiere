@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avancement et dissolution — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧂</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+:root{
+  --bg:#0F2A2E; --bg2:#163A3F; --ink:#14201F; --paper:#F3F1EA; --paper2:#E4E1D6;
+  --accent:#E8A33D; --accent2:#F2C26B; --ok:#3F7D4E; --okbg:#E3F0E5; --ko:#A8443B; --kobg:#F6E2DF;
+  --muted:#B9C9C6; --shadow:rgba(0,0,0,.35); --brown:#7A5418;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1D4A50 0%,var(--bg) 60%);font-family:'Work Sans',sans-serif;color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:28px 14px 56px}
+.back{align-self:flex-start;color:var(--muted);font-size:13px;text-decoration:none;margin:-10px 0 12px}
+.header{text-align:center;max-width:640px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--accent2);margin-bottom:6px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,5vw,38px);margin:0 0 6px;line-height:1.1}
+.subtitle{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.28);padding:4px;border-radius:22px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.tab{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.active{background:var(--accent);color:var(--ink)}
+.stage{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
+.progress{font-size:13px;color:var(--accent2);margin-bottom:14px;text-align:center}
+.card{width:100%;background:var(--paper);color:var(--ink);border-radius:14px;padding:24px 22px;box-shadow:0 18px 40px var(--shadow);margin-bottom:16px}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 12px;color:var(--ink)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:16px 0 6px;color:#9A6A1E}
+.card p,.card li{font-size:15px;line-height:1.55}
+.card ul{padding-left:20px;margin:6px 0}
+.formula{background:var(--bg);color:var(--accent2);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;border-radius:10px;padding:12px;margin:10px 0}
+.eq{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;margin:10px 0;line-height:1.5}
+.note{background:var(--paper2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.warn{background:var(--kobg);border-left:4px solid var(--ko);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0;color:#5E231E}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.chip{border:1px solid rgba(232,163,61,.6);background:transparent;color:var(--paper);border-radius:999px;padding:8px 13px;font-family:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+table.av{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+table.av th,table.av td{border:1px solid #C9C4B5;padding:7px 5px;text-align:center;vertical-align:middle}
+table.av th{background:var(--paper2);font-family:'Space Grotesk',sans-serif}
+table.av td.lab{font-weight:600;background:#FAF8F2;font-size:13px}
+.scroll{overflow-x:auto;width:100%}
+/* flashcards */
+.flash-wrap{perspective:1400px;width:100%;max-width:560px;aspect-ratio:16/11;max-height:360px}
+.flash-card{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1)}
+.flash-card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;box-shadow:0 18px 40px var(--shadow)}
+.face .label{position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:.06em;color:#9A6A1E;font-weight:600}
+.face p{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.35;margin:0;font-weight:500}
+.face.back{transform:rotateY(180deg);background:var(--bg2);color:var(--paper);border:1px solid rgba(232,163,61,.5)}
+.face.back .label{color:var(--accent2)}
+.face.back p{font-weight:600}
+.face.back .explain{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;min-height:16px;text-align:center}
+.nav-row{display:flex;gap:16px;margin-top:20px;align-items:center}
+.nav-btn{background:none;border:1px solid var(--accent);color:var(--accent2);width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.shuffle{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+/* quiz */
+.prompt{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 18px;line-height:1.35}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid rgba(0,0,0,.14);border-radius:10px;padding:13px 15px;margin-bottom:10px;font-family:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.option:hover:not(:disabled){border-color:var(--accent)}
+.option.correct{background:var(--okbg);border-color:var(--ok);color:#22482B;font-weight:600}
+.option.incorrect{background:var(--kobg);border-color:var(--ko);color:#5E231E;font-weight:600}
+.option:disabled{cursor:default}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:14px;line-height:1.55}
+.feedback.correct{background:var(--okbg);color:#22482B}
+.feedback.incorrect{background:var(--kobg);color:#5E231E}
+.feedback.info{background:var(--paper2);color:var(--ink)}
+.feedback strong{display:block;margin-bottom:4px}
+.footer-row{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.primary{background:var(--bg);color:var(--paper);border:none;padding:12px 22px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.primary:disabled{opacity:.35;cursor:default}
+.secondary{background:transparent;color:var(--bg);border:1.5px solid var(--bg);padding:11px 20px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.score{text-align:center;padding:40px 28px}
+.score .big{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#9A6A1E;margin:6px 0}
+.restart{margin-top:20px;background:var(--accent);color:var(--ink);border:none;padding:12px 26px;border-radius:999px;font-weight:600;font-family:inherit;cursor:pointer}
+/* exercices */
+.data{background:var(--paper2);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0;line-height:1.6}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:15px}
+.q label{flex:1 1 260px}
+.q input,.q select{font-family:inherit;font-size:16px;padding:9px 10px;border:1.5px solid rgba(0,0,0,.2);border-radius:8px;width:150px;background:#fff;color:var(--ink)}
+.q .unit{font-size:14px;color:#55615F;min-width:70px}
+input.good,select.good{border-color:var(--ok)!important;background:var(--okbg)!important}
+input.bad,select.bad{border-color:var(--ko)!important;background:var(--kobg)!important}
+table.av input{width:72px;font-family:inherit;font-size:15px;padding:6px;border:1.5px solid rgba(0,0,0,.2);border-radius:6px;text-align:center}
+.coef{width:60px!important}
+.small{font-size:13px;color:#55615F}
+.streak{font-size:13px;color:var(--accent2);margin-bottom:12px;text-align:center}
+.corr{margin-top:14px;background:#fff;border:1px dashed #9A6A1E;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+.corr ol{padding-left:20px;margin:4px 0}
+footer{margin-top:28px;font-size:12px;color:rgba(243,241,234,.45);text-align:center}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Toutes les révisions</a>
+<div class="header">
+  <div class="eyebrow">PHYSIQUE-CHIMIE · PREMIÈRE SPÉCIALITÉ</div>
+  <h1>Dissolution et avancement</h1>
+  <div class="subtitle">Solides ioniques · concentrations des ions · tableau d'avancement · taux d'avancement</div>
+</div>
+<div class="tabs">
+  <button class="tab active" data-mode="cours">Cours</button>
+  <button class="tab" data-mode="flash">Flashcards</button>
+  <button class="tab" data-mode="diss">Exos dissolution</button>
+  <button class="tab" data-mode="tab">Exos avancement</button>
+  <button class="tab" data-mode="quiz">Quiz noté</button>
+</div>
+<div class="stage" id="stage"></div>
+<footer>Les exercices sont tirés au hasard : chaque essai donne de nouvelles valeurs. Score du quiz enregistré sur cet appareil.</footer>
+
+<script>
+/* ================= COURS ================= */
+const COURS = [
+ {t:"1. Solide ionique", h:`
+  <h2>1. Le solide ionique</h2>
+  <p>Un <b>solide ionique</b> est un empilement régulier de <b>cations</b> (ions +) et d'<b>anions</b> (ions −) qui s'attirent (interaction électrostatique).</p>
+  <p>Il est <b>électriquement neutre</b> : il y a autant de charges + que de charges −.</p>
+  <div class="note">On écrit sa formule <b>sans les charges</b>, avec les proportions qui assurent la neutralité.<br>
+  Exemples : Al<sup>3+</sup> et SO<sub>4</sub><sup>2−</sup> → 2 × (+3) = 3 × (−2) → <b>Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub></b><br>
+  Ca<sup>2+</sup> et Cl<sup>−</sup> → <b>CaCl<sub>2</sub></b> &nbsp;·&nbsp; K<sup>+</sup> et PO<sub>4</sub><sup>3−</sup> → <b>K<sub>3</sub>PO<sub>4</sub></b></div>
+  <h3>Ions à connaître</h3>
+  <ul>
+   <li>Sulfate SO<sub>4</sub><sup>2−</sup> · phosphate PO<sub>4</sub><sup>3−</sup> · carbonate CO<sub>3</sub><sup>2−</sup> · nitrate NO<sub>3</sub><sup>−</sup></li>
+   <li>Ammonium NH<sub>4</sub><sup>+</sup> · hydroxyde HO<sup>−</sup> (ou OH<sup>−</sup>) · chlorure Cl<sup>−</sup> · bromure Br<sup>−</sup></li>
+   <li>Fer (II) Fe<sup>2+</sup>, fer (III) Fe<sup>3+</sup> : le chiffre romain donne la charge.</li>
+  </ul>`},
+ {t:"2. Dissolution", h:`
+  <h2>2. La dissolution dans l'eau</h2>
+  <p>L'eau est un <b>solvant polaire</b>. Elle dissout un solide ionique en <b>3 étapes</b> :</p>
+  <ol>
+   <li><b>Dissociation</b> : les molécules d'eau (polaires) affaiblissent les interactions entre ions et les séparent.</li>
+   <li><b>Solvatation</b> (hydratation) : chaque ion s'entoure de molécules d'eau. Côté O (δ−) vers les cations, côté H (δ+) vers les anions.</li>
+   <li><b>Dispersion</b> : les ions hydratés se répartissent dans toute la solution.</li>
+  </ol>
+  <h3>L'équation de dissolution</h3>
+  <div class="eq">Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(s) <span style="font-size:13px">—eau→</span> 2 Al<sup>3+</sup>(aq) + 3 SO<sub>4</sub><sup>2−</sup>(aq)</div>
+  <div class="note"><b>Méthode</b> : les petits chiffres (indices) de la formule deviennent les <b>coefficients</b> des ions.<br>
+  <b>Vérifier</b> : les éléments se conservent ET la somme des charges à droite vaut 0. Ici 2 × (+3) + 3 × (−2) = 0 ✔</div>
+  <div class="warn">Piège : on n'écrit jamais « SO<sub>4</sub><sup>2−</sup><sub>3</sub> » ni « 3 SO<sub>12</sub> ». Le groupe SO<sub>4</sub> reste entier.</div>
+  <h3>Solide hydraté (ex. sel de Mohr)</h3>
+  <p>(NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>, 6 H<sub>2</sub>O : on ignore l'eau dans l'équation, mais on garde la masse molaire <b>du solide hydraté</b> (392,1 g·mol<sup>−1</sup>) pour les calculs.</p>
+  <div class="eq">(NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>(s) → 2 NH<sub>4</sub><sup>+</sup>(aq) + Fe<sup>2+</sup>(aq) + 2 SO<sub>4</sub><sup>2−</sup>(aq)</div>`},
+ {t:"3. Concentrations", h:`
+  <h2>3. Les concentrations des ions</h2>
+  <div class="formula">n = m / M &nbsp;&nbsp;·&nbsp;&nbsp; [X] = n(X) / V</div>
+  <p>m en g, M en g·mol<sup>−1</sup>, n en mol, V <b>en L</b>, [X] en mol·L<sup>−1</sup>.</p>
+  <h3>La règle des coefficients</h3>
+  <p>Si l'équation est : solide → <b>a</b> ion<sub>1</sub> + <b>b</b> ion<sub>2</sub>, et qu'on dissout n<sub>0</sub> mol de solide dans un volume V :</p>
+  <div class="formula">n(ion₁) = a × n₀ &nbsp;&nbsp;·&nbsp;&nbsp; [ion₁] = a × n₀ / V</div>
+  <div class="note"><b>Exemple</b> (exo 12) : 0,500 g de GaCl<sub>3</sub> dans 150,0 mL.<br>
+  M = 69,7 + 3 × 35,5 = 176,2 g·mol<sup>−1</sup> → n<sub>0</sub> = 0,500 / 176,2 = 2,84×10<sup>−3</sup> mol<br>
+  [Ga<sup>3+</sup>] = 2,84×10<sup>−3</sup> / 0,1500 = 1,89×10<sup>−2</sup> mol·L<sup>−1</sup><br>
+  [Cl<sup>−</sup>] = 3 × [Ga<sup>3+</sup>] = 5,68×10<sup>−2</sup> mol·L<sup>−1</sup></div>
+  <h3>Dans l'autre sens : quelle masse peser ?</h3>
+  <p>On connaît [ion] et V → n(ion) = [ion] × V → n<sub>0</sub> = n(ion) / coefficient → m<sub>0</sub> = n<sub>0</sub> × M.</p>
+  <div class="note"><b>Exemple</b> (exo 13) : [K<sup>+</sup>] = 0,30 mol·L<sup>−1</sup> dans 50,0 mL de K<sub>3</sub>PO<sub>4</sub>.<br>
+  n(K<sup>+</sup>) = 0,30 × 0,0500 = 1,5×10<sup>−2</sup> mol → n<sub>0</sub> = 1,5×10<sup>−2</sup> / 3 = 5,0×10<sup>−3</sup> mol<br>
+  m<sub>0</sub> = 5,0×10<sup>−3</sup> × 212,3 = 1,1 g</div>
+  <div class="warn">Pièges : oublier de convertir les mL en L ; multiplier au lieu de diviser par le coefficient (on va du solide vers les ions en <b>multipliant</b>, des ions vers le solide en <b>divisant</b>).</div>`},
+ {t:"4. Avancement", h:`
+  <h2>4. L'avancement et le tableau</h2>
+  <p>L'<b>avancement x</b> (en mol) mesure la progression de la réaction. Pour <b>a</b> A + <b>b</b> B → <b>c</b> C + <b>d</b> D, quand la réaction a avancé de x :</p>
+  <ul><li>on a consommé a·x de A et b·x de B ;</li><li>on a formé c·x de C et d·x de D.</li></ul>
+  <h3>Exemple : CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O avec 0,30 mol de CH<sub>4</sub> et 0,50 mol de O<sub>2</sub></h3>
+  <div class="scroll"><table class="av">
+   <tr><th>État</th><th>Avancement</th><th>CH<sub>4</sub></th><th>O<sub>2</sub></th><th>CO<sub>2</sub></th><th>H<sub>2</sub>O</th></tr>
+   <tr><td class="lab">Initial</td><td>0</td><td>0,30</td><td>0,50</td><td>0</td><td>0</td></tr>
+   <tr><td class="lab">En cours</td><td>x</td><td>0,30 − x</td><td>0,50 − 2x</td><td>x</td><td>2x</td></tr>
+   <tr><td class="lab">Final</td><td>x<sub>max</sub> = 0,25</td><td>0,05</td><td>0</td><td>0,25</td><td>0,50</td></tr>
+  </table></div>
+  <h3>Trouver x<sub>max</sub> et le réactif limitant</h3>
+  <p>Chaque réactif disparaît quand n<sub>i</sub> − a·x = 0, donc pour x = n<sub>i</sub> / a.</p>
+  <ul><li>CH<sub>4</sub> : 0,30 / 1 = 0,30 mol</li><li>O<sub>2</sub> : 0,50 / 2 = 0,25 mol</li></ul>
+  <div class="formula">x<sub>max</sub> = la plus petite des valeurs n<sub>i</sub> / a</div>
+  <p>Ici x<sub>max</sub> = 0,25 mol : le <b>réactif limitant</b> est O<sub>2</sub>. CH<sub>4</sub> est <b>en excès</b>.</p>
+  <div class="note">Si toutes les valeurs n<sub>i</sub>/a sont égales, tous les réactifs sont épuisés en même temps : c'est un <b>mélange stœchiométrique</b>.</div>
+  <div class="warn">Une quantité de matière n'est jamais négative : si tu trouves un résultat négatif, tu n'as pas pris le bon x<sub>max</sub>.</div>`},
+ {t:"5. Taux d'avancement", h:`
+  <h2>5. Le taux d'avancement final τ</h2>
+  <p>x<sub>max</sub> est l'avancement <b>si le réactif limitant disparaît complètement</b>. L'avancement <b>réellement atteint</b> à la fin s'appelle l'avancement final x<sub>f</sub> (on le mesure).</p>
+  <div class="formula">τ = x<sub>f</sub> / x<sub>max</sub> &nbsp;&nbsp;(sans unité, entre 0 et 1)</div>
+  <ul>
+   <li><b>τ = 1</b> : la réaction est <b>totale</b> (le réactif limitant est entièrement consommé). On écrit →.</li>
+   <li><b>τ &lt; 1</b> : la réaction est <b>limitée</b> (non totale) : à la fin, tous les réactifs et produits sont encore présents. On écrit souvent ⇄.</li>
+  </ul>
+  <div class="note"><b>Exemple</b> : N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub> avec 2,0 mol de N<sub>2</sub> et 4,5 mol de H<sub>2</sub>.<br>
+  x<sub>max</sub> : N<sub>2</sub> → 2,0 ; H<sub>2</sub> → 4,5 / 3 = 1,5 → x<sub>max</sub> = 1,5 mol (H<sub>2</sub> limitant).<br>
+  On obtient en fait 0,90 mol de NH<sub>3</sub> : 2x<sub>f</sub> = 0,90 → x<sub>f</sub> = 0,45 mol.<br>
+  τ = 0,45 / 1,5 = <b>0,30</b> → réaction <b>limitée</b> (30 %).</div>
+  <div class="warn">Piège : x<sub>f</sub> n'est pas la quantité de produit ! Si le coefficient du produit est 2, n<sub>f</sub>(produit) = 2 x<sub>f</sub>.</div>
+  <h3>Pour une dissolution</h3>
+  <p>Tant que la solution n'est pas saturée, la dissolution est <b>totale</b> : x<sub>max</sub> = n<sub>0</sub>, et le tableau donne n(ion) = coefficient × n<sub>0</sub>.</p>`},
+ {t:"6. Méthode DS", h:`
+  <h2>6. Méthode type DS (exo 23, sel de Mohr)</h2>
+  <p><b>Énoncé</b> : préparer 250,0 mL d'une solution où [NH<sub>4</sub><sup>+</sup>] = 0,40 mol·L<sup>−1</sup> avec du sel de Mohr (M = 392,1 g·mol<sup>−1</sup>).</p>
+  <ol>
+   <li><b>Équation</b> : (NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>(s) → 2 NH<sub>4</sub><sup>+</sup> + Fe<sup>2+</sup> + 2 SO<sub>4</sub><sup>2−</sup></li>
+   <li><b>Tableau</b> :
+    <div class="scroll"><table class="av">
+     <tr><th>État</th><th>x</th><th>Sel</th><th>NH<sub>4</sub><sup>+</sup></th><th>Fe<sup>2+</sup></th><th>SO<sub>4</sub><sup>2−</sup></th></tr>
+     <tr><td class="lab">Initial</td><td>0</td><td>n<sub>0</sub></td><td>0</td><td>0</td><td>0</td></tr>
+     <tr><td class="lab">En cours</td><td>x</td><td>n<sub>0</sub> − x</td><td>2x</td><td>x</td><td>2x</td></tr>
+     <tr><td class="lab">Final</td><td>x<sub>max</sub> = n<sub>0</sub></td><td>0</td><td>2n<sub>0</sub></td><td>n<sub>0</sub></td><td>2n<sub>0</sub></td></tr>
+    </table></div></li>
+   <li><b>Relation</b> : n(NH<sub>4</sub><sup>+</sup>) = 2n<sub>0</sub> = [NH<sub>4</sub><sup>+</sup>] × V → n<sub>0</sub> = [NH<sub>4</sub><sup>+</sup>] × V / 2</li>
+   <li><b>Calcul</b> : n<sub>0</sub> = 0,40 × 0,2500 / 2 = 5,0×10<sup>−2</sup> mol → m<sub>0</sub> = 5,0×10<sup>−2</sup> × 392,1 ≈ <b>20 g</b></li>
+  </ol>
+  <div class="note"><b>Chiffres significatifs</b> : le résultat garde autant de chiffres significatifs que la donnée qui en a le moins (0,40 → 2 chiffres → 20 g, ou 19,6 g en valeur intermédiaire).</div>
+  <h3>Problème ouvert (exo 24, vigne)</h3>
+  <p>Toujours la même chaîne : m(solide) → n(solide) → n(élément ou ion) avec le coefficient → m(élément) → on ramène à l'unité demandée (par hectare, par an…) et on <b>compare</b> au seuil pour conclure.</p>`}
+];
+
+/* ================= FLASHCARDS ================= */
+const CARDS = [
+ {q:"Qu'est-ce qu'un solide ionique ?", a:"Un empilement régulier de cations et d'anions", e:"Il est électriquement neutre : autant de charges + que de charges −."},
+ {q:"Quelles sont les 3 étapes de la dissolution ?", a:"Dissociation → solvatation → dispersion", e:"L'eau sépare les ions, les entoure (hydratation), puis ils se répartissent dans la solution."},
+ {q:"Pourquoi l'eau dissout-elle bien les solides ioniques ?", a:"C'est un solvant polaire", e:"Ses pôles δ− (O) attirent les cations, ses pôles δ+ (H) attirent les anions."},
+ {q:"Équation de dissolution de Na₂SO₄ ?", a:"Na₂SO₄(s) → 2 Na⁺(aq) + SO₄²⁻(aq)", e:"Charges : 2 × (+1) − 2 = 0 ✔"},
+ {q:"Équation de dissolution de Al₂(SO₄)₃ ?", a:"Al₂(SO₄)₃(s) → 2 Al³⁺(aq) + 3 SO₄²⁻(aq)", e:"Charges : 2 × (+3) + 3 × (−2) = 0 ✔"},
+ {q:"Formule du solide formé de Fe³⁺ et Cl⁻ ?", a:"FeCl₃", e:"Il faut 3 Cl⁻ pour compenser la charge +3 du fer."},
+ {q:"Lien entre n, m et M ?", a:"n = m / M", e:"m en g, M en g·mol⁻¹, n en mol."},
+ {q:"Concentration en quantité de matière d'un ion ?", a:"[X] = n(X) / V", e:"V en litres ! 150,0 mL = 0,1500 L."},
+ {q:"On dissout n₀ mol de K₃PO₄. Combien de K⁺ ?", a:"n(K⁺) = 3 n₀", e:"Et n(PO₄³⁻) = n₀. Du solide vers les ions : on multiplie par le coefficient."},
+ {q:"On veut n(Br⁻) = 3,0×10⁻⁵ mol avec MgBr₂. Quel n₀ ?", a:"n₀ = n(Br⁻) / 2 = 1,5×10⁻⁵ mol", e:"Des ions vers le solide : on divise par le coefficient."},
+ {q:"Que représente l'avancement x ?", a:"La quantité (en mol) qui mesure la progression de la réaction", e:"Pour a A → … on a consommé a·x mol de A."},
+ {q:"Comment trouve-t-on xmax ?", a:"C'est la plus petite valeur de nᵢ / aᵢ parmi les réactifs", e:"Le réactif qui donne cette valeur est le réactif limitant."},
+ {q:"Qu'est-ce qu'un mélange stœchiométrique ?", a:"Les réactifs sont dans les proportions de l'équation", e:"Ils s'épuisent tous en même temps : les nᵢ / aᵢ sont égaux."},
+ {q:"Définition du taux d'avancement final ?", a:"τ = xf / xmax", e:"Sans unité, entre 0 et 1 (souvent donné en %)."},
+ {q:"Que signifie τ = 1 ? Et τ < 1 ?", a:"τ = 1 : réaction totale · τ < 1 : réaction limitée", e:"Si elle est limitée, réactifs et produits coexistent à l'état final."},
+ {q:"On forme 0,90 mol de NH₃ (coef 2). Que vaut xf ?", a:"xf = 0,90 / 2 = 0,45 mol", e:"Piège classique : xf n'est pas la quantité de produit."},
+ {q:"Sel de Mohr hydraté : quelle masse molaire utiliser ?", a:"Celle du solide hydraté (avec les 6 H₂O)", e:"L'eau n'apparaît pas dans l'équation, mais elle pèse dans la masse !"}
+];
+
+/* ================= QUIZ ================= */
+const QUIZ = [
+ {q:"Quelle est l'équation de dissolution correcte de CaCl₂ ?", o:["CaCl₂(s) → Ca²⁺(aq) + Cl₂⁻(aq)","CaCl₂(s) → Ca²⁺(aq) + 2 Cl⁻(aq)","CaCl₂(s) → Ca⁺(aq) + 2 Cl⁻(aq)","CaCl₂(s) → 2 Ca²⁺(aq) + Cl⁻(aq)"], c:1, e:"L'indice 2 de Cl devient le coefficient 2. Charges : +2 − 2 = 0."},
+ {q:"Le solide formé d'ions Al³⁺ et SO₄²⁻ a pour formule :", o:["AlSO₄","Al₃(SO₄)₂","Al₂(SO₄)₃","Al(SO₄)₃"], c:2, e:"2 × (+3) = +6 et 3 × (−2) = −6 : le solide est neutre."},
+ {q:"Lors de la solvatation, les cations sont entourés par :", o:["les atomes H des molécules d'eau (δ+)","les atomes O des molécules d'eau (δ−)","d'autres cations","des anions uniquement"], c:1, e:"Les charges opposées s'attirent : le cation (+) attire le pôle δ− de l'eau, porté par O."},
+ {q:"On dissout 2,00×10⁻⁴ mol de Na₂SO₄ dans 100,0 mL. [Na⁺] vaut :", o:["2,00×10⁻³ mol·L⁻¹","4,00×10⁻⁶ mol·L⁻¹","4,00×10⁻³ mol·L⁻¹","4,00×10⁻² mol·L⁻¹"], c:2, e:"n(Na⁺) = 2 × 2,00×10⁻⁴ = 4,00×10⁻⁴ mol ; [Na⁺] = 4,00×10⁻⁴ / 0,1000 = 4,00×10⁻³ mol·L⁻¹."},
+ {q:"Dans une solution de FeCl₃, on a toujours :", o:["[Cl⁻] = [Fe³⁺]","[Cl⁻] = 3 [Fe³⁺]","[Fe³⁺] = 3 [Cl⁻]","[Cl⁻] = [Fe³⁺] / 3"], c:1, e:"1 FeCl₃ libère 1 Fe³⁺ et 3 Cl⁻ : il y a 3 fois plus d'ions chlorure."},
+ {q:"On veut [K⁺] = 0,30 mol·L⁻¹ dans 50,0 mL avec K₃PO₄. Quantité de K₃PO₄ à dissoudre ?", o:["1,5×10⁻² mol","4,5×10⁻² mol","5,0×10⁻³ mol","6,0×10⁻³ mol"], c:2, e:"n(K⁺) = 0,30 × 0,0500 = 1,5×10⁻² mol, puis n₀ = 1,5×10⁻² / 3 = 5,0×10⁻³ mol."},
+ {q:"Pour 2 H₂ + O₂ → 2 H₂O, que vaut n(H₂) dans la ligne « en cours » si n(H₂)initial = 3,0 mol ?", o:["3,0 − x","3,0 − 2x","3,0 + 2x","2x"], c:1, e:"On consomme 2 mol de H₂ chaque fois que x augmente d'1 mol : 3,0 − 2x."},
+ {q:"4 Al + 3 O₂ → 2 Al₂O₃ avec 4,0 mol d'Al et 6,0 mol de O₂. xmax vaut :", o:["1,0 mol","2,0 mol","4,0 mol","6,0 mol"], c:0, e:"Al : 4,0 / 4 = 1,0 ; O₂ : 6,0 / 3 = 2,0. La plus petite valeur : xmax = 1,0 mol (Al limitant)."},
+ {q:"Avec les mêmes données (4,0 mol d'Al, 6,0 mol de O₂), il reste à la fin :", o:["0 mol de O₂","3,0 mol de O₂","5,0 mol de O₂","2,0 mol de O₂"], c:1, e:"n(O₂) = 6,0 − 3 × 1,0 = 3,0 mol : O₂ est en excès."},
+ {q:"Un mélange est stœchiométrique quand :", o:["les quantités initiales sont égales","les nᵢ / aᵢ des réactifs sont égaux","il reste du réactif limitant","τ = 0,5"], c:1, e:"Ce sont les quantités divisées par les coefficients qui doivent être égales, pas les quantités elles-mêmes."},
+ {q:"xmax = 1,5 mol et xf = 0,45 mol. La réaction est :", o:["totale, τ = 1","limitée, τ = 0,30","limitée, τ = 3,3","impossible à dire"], c:1, e:"τ = 0,45 / 1,5 = 0,30 < 1 : réaction limitée."},
+ {q:"Une réaction est totale si :", o:["τ = 0","xf > xmax","xf = xmax","il reste des deux réactifs"], c:2, e:"Totale : le réactif limitant est entièrement consommé, donc xf = xmax et τ = 1."},
+ {q:"Pour préparer 250,0 mL avec [NH₄⁺] = 0,40 mol·L⁻¹ (sel de Mohr, 2 NH₄⁺ par formule), n₀ vaut :", o:["0,10 mol","0,20 mol","5,0×10⁻² mol","1,6 mol"], c:2, e:"n(NH₄⁺) = 0,40 × 0,2500 = 0,10 mol ; n₀ = 0,10 / 2 = 5,0×10⁻² mol."},
+ {q:"5,00 kg de Cu₂Cl(OH)₃ (M = 213,5 g·mol⁻¹, M(Cu) = 63,5) contiennent une masse de cuivre d'environ :", o:["1,49 kg","2,97 kg","5,00 kg","0,74 kg"], c:1, e:"n = 5000 / 213,5 = 23,4 mol ; n(Cu) = 2 × 23,4 = 46,8 mol ; m(Cu) = 46,8 × 63,5 ≈ 2,97×10³ g."},
+ {q:"Lors d'une réaction limitée, à l'état final :", o:["seuls les produits sont présents","le réactif limitant a disparu","réactifs et produits coexistent","xf = 0"], c:2, e:"La réaction s'arrête avant l'épuisement du réactif limitant : tout le monde est encore là."}
+];
+
+/* ================= DONNÉES CHIMIE ================= */
+const MM = {H:1.0,C:12.0,N:14.0,O:16.0,Na:23.0,Mg:24.3,Al:27.0,P:31.0,S:32.1,Cl:35.5,K:39.1,Ca:40.1,Fe:55.8,Cu:63.5,Zn:65.4,Ga:69.7,Br:79.9,Ba:137.3};
+const IONS = {
+ 'Na+':{h:'Na<sup>+</sup>',z:1}, 'K+':{h:'K<sup>+</sup>',z:1}, 'NH4+':{h:'NH<sub>4</sub><sup>+</sup>',z:1},
+ 'Ca2+':{h:'Ca<sup>2+</sup>',z:2}, 'Mg2+':{h:'Mg<sup>2+</sup>',z:2}, 'Cu2+':{h:'Cu<sup>2+</sup>',z:2}, 'Zn2+':{h:'Zn<sup>2+</sup>',z:2}, 'Ba2+':{h:'Ba<sup>2+</sup>',z:2},
+ 'Fe3+':{h:'Fe<sup>3+</sup>',z:3}, 'Al3+':{h:'Al<sup>3+</sup>',z:3}, 'Ga3+':{h:'Ga<sup>3+</sup>',z:3},
+ 'Cl-':{h:'Cl<sup>−</sup>',z:-1}, 'Br-':{h:'Br<sup>−</sup>',z:-1}, 'NO3-':{h:'NO<sub>3</sub><sup>−</sup>',z:-1},
+ 'SO4':{h:'SO<sub>4</sub><sup>2−</sup>',z:-2}, 'CO3':{h:'CO<sub>3</sub><sup>2−</sup>',z:-2}, 'PO4':{h:'PO<sub>4</sub><sup>3−</sup>',z:-3}
+};
+const SOLIDS = [
+ {f:'NaCl',n:'chlorure de sodium',c:{Na:1,Cl:1},i:[['Na+',1],['Cl-',1]]},
+ {f:'CaCl<sub>2</sub>',n:'chlorure de calcium',c:{Ca:1,Cl:2},i:[['Ca2+',1],['Cl-',2]]},
+ {f:'MgBr<sub>2</sub>',n:'bromure de magnésium',c:{Mg:1,Br:2},i:[['Mg2+',1],['Br-',2]]},
+ {f:'BaCl<sub>2</sub>',n:'chlorure de baryum',c:{Ba:1,Cl:2},i:[['Ba2+',1],['Cl-',2]]},
+ {f:'FeCl<sub>3</sub>',n:'chlorure de fer (III)',c:{Fe:1,Cl:3},i:[['Fe3+',1],['Cl-',3]]},
+ {f:'AlCl<sub>3</sub>',n:"chlorure d'aluminium",c:{Al:1,Cl:3},i:[['Al3+',1],['Cl-',3]]},
+ {f:'GaCl<sub>3</sub>',n:'chlorure de gallium (III)',c:{Ga:1,Cl:3},i:[['Ga3+',1],['Cl-',3]]},
+ {f:'ZnCl<sub>2</sub>',n:'chlorure de zinc',c:{Zn:1,Cl:2},i:[['Zn2+',1],['Cl-',2]]},
+ {f:'Na<sub>2</sub>SO<sub>4</sub>',n:'sulfate de sodium',c:{Na:2,S:1,O:4},i:[['Na+',2],['SO4',1]]},
+ {f:'CuSO<sub>4</sub>',n:'sulfate de cuivre (II)',c:{Cu:1,S:1,O:4},i:[['Cu2+',1],['SO4',1]]},
+ {f:'(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>',n:"sulfate d'ammonium",c:{N:2,H:8,S:1,O:4},i:[['NH4+',2],['SO4',1]]},
+ {f:'Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>',n:"sulfate d'aluminium",c:{Al:2,S:3,O:12},i:[['Al3+',2],['SO4',3]]},
+ {f:'Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>',n:'sulfate de fer (III)',c:{Fe:2,S:3,O:12},i:[['Fe3+',2],['SO4',3]]},
+ {f:'K<sub>3</sub>PO<sub>4</sub>',n:'phosphate de potassium',c:{K:3,P:1,O:4},i:[['K+',3],['PO4',1]]},
+ {f:'Na<sub>3</sub>PO<sub>4</sub>',n:'phosphate de sodium',c:{Na:3,P:1,O:4},i:[['Na+',3],['PO4',1]]},
+ {f:'Na<sub>2</sub>CO<sub>3</sub>',n:'carbonate de sodium',c:{Na:2,C:1,O:3},i:[['Na+',2],['CO3',1]]},
+ {f:'Ca(NO<sub>3</sub>)<sub>2</sub>',n:'nitrate de calcium',c:{Ca:1,N:2,O:6},i:[['Ca2+',1],['NO3-',2]]}
+];
+function molar(s){let m=0;for(const k in s.c) m+=MM[k]*s.c[k];return Math.round(m*10)/10;}
+function molarDetail(s){return Object.entries(s.c).map(([k,v])=>(v>1?v+' × ':'')+fr(MM[k].toFixed(1))).join(' + ');}
+
+/* ================= OUTILS ================= */
+const stage=document.getElementById('stage');
+let mode='cours';
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function fr(x){return String(x).replace('.',',');}
+/* écriture scientifique à 3 chiffres significatifs (ou p) */
+function sci(x,p=3){
+  if(x===0) return '0';
+  const e=Math.floor(Math.log10(Math.abs(x)));
+  if(e>=-1 && e<=2){ return fr(Number(x.toPrecision(p)).toFixed(Math.max(0,p-1-e))); }
+  let m=x/Math.pow(10,e); m=Number(m.toPrecision(p));
+  let ee=e; if(Math.abs(m)>=10){m/=10;ee++;}
+  return fr(m.toFixed(p-1))+'×10<sup>'+(ee<0?'−'+(-ee):ee)+'</sup>';
+}
+function parseNum(s){
+  if(s===undefined||s===null) return NaN;
+  s=String(s).trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/[×x*]10\^?/i,'e');
+  if(s==='') return NaN;
+  return Number(s);
+}
+function close(v,exp,ref){ if(isNaN(v)) return false; const tol=Math.max(Math.abs(exp)*0.02, (ref||0)*0.005, 1e-12); return Math.abs(v-exp)<=tol; }
+function mark(inp,ok){inp.classList.remove('good','bad');inp.classList.add(ok?'good':'bad');}
+const coefTxt=a=>a>1?a+' ':'';
+
+/* stats locales */
+let ST={diss:{g:0,t:0},tab:{g:0,t:0},best:0};
+try{const s=JSON.parse(localStorage.getItem('avdiss-stats')||'null'); if(s) ST=Object.assign(ST,s);}catch(e){}
+function save(){try{localStorage.setItem('avdiss-stats',JSON.stringify(ST));}catch(e){}}
+
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); mode=t.dataset.mode; render(); window.scrollTo(0,0);
+}));
+function render(){stage.innerHTML='';({cours:renderCours,flash:renderFlash,quiz:renderQuiz,diss:renderDiss,tab:renderTab})[mode]();}
+
+/* ================= RENDU COURS ================= */
+let coursI=0;
+function renderCours(){
+  const toc=el('div','toc');
+  COURS.forEach((c,i)=>{const b=el('button','chip'+(i===coursI?' active':''),c.t);b.onclick=()=>{coursI=i;render();};toc.appendChild(b);});
+  stage.appendChild(toc);
+  stage.appendChild(el('div','card',COURS[coursI].h));
+  const nav=el('div','nav-row');
+  const p=el('button','nav-btn','‹');p.disabled=coursI===0;p.onclick=()=>{coursI--;render();window.scrollTo(0,0);};
+  const n=el('button','nav-btn','›');n.disabled=coursI===COURS.length-1;n.onclick=()=>{coursI++;render();window.scrollTo(0,0);};
+  nav.append(p,n);stage.appendChild(nav);
+}
+
+/* ================= RENDU FLASHCARDS ================= */
+let fOrder=CARDS.map((_,i)=>i),fi=0,flipped=false;
+function renderFlash(){
+  const c=CARDS[fOrder[fi]];
+  stage.appendChild(el('div','progress',`Carte ${fi+1} / ${CARDS.length}`));
+  const wrap=el('div','flash-wrap');
+  const card=el('div','flash-card'+(flipped?' flipped':''));
+  const hint=el('div','hint',flipped?'':'Touche la carte pour voir la réponse');
+  card.addEventListener('click',()=>{flipped=!flipped;card.classList.toggle('flipped',flipped);hint.textContent=flipped?'':'Touche la carte pour voir la réponse';});
+  card.appendChild(el('div','face front',`<div class="label">QUESTION</div><p>${c.q}</p>`));
+  card.appendChild(el('div','face back',`<div class="label">RÉPONSE</div><p>${c.a}</p><div class="explain">${c.e}</div>`));
+  wrap.appendChild(card);stage.appendChild(wrap);stage.appendChild(hint);
+  const nav=el('div','nav-row');
+  const p=el('button','nav-btn','‹');p.disabled=fi===0;p.onclick=()=>{fi--;flipped=false;render();};
+  const s=el('button','shuffle','Mélanger');s.onclick=()=>{fOrder=shuffle(fOrder);fi=0;flipped=false;render();};
+  const n=el('button','nav-btn','›');n.disabled=fi===CARDS.length-1;n.onclick=()=>{fi++;flipped=false;render();};
+  nav.append(p,s,n);stage.appendChild(nav);
+}
+
+/* ================= RENDU QUIZ ================= */
+let qOrder=shuffle(QUIZ.map((_,i)=>i)),qi=0,qs=0,qAns=false,qDone=false;
+function renderQuiz(){
+  if(qDone){
+    if(qs>ST.best){ST.best=qs;save();}
+    const box=el('div','card score');const pct=Math.round(qs/QUIZ.length*100);
+    const msg=pct>=80?'Très bien, le chapitre est maîtrisé.':pct>=50?'Pas mal : revois le cours sur les points ratés, puis refais des exercices.':'Repasse par le cours et les flashcards avant de recommencer.';
+    box.innerHTML=`<div style="font-size:14px;color:#55615F">Score final</div><div class="big">${qs} / ${QUIZ.length}</div><p style="margin:4px 0;color:#3B4745">${pct} % · meilleur score : ${ST.best} / ${QUIZ.length}</p><p style="margin:10px 0 0;color:#3B4745">${msg}</p>`;
+    const r=el('button','restart','Recommencer');r.onclick=()=>{qOrder=shuffle(qOrder);qi=0;qs=0;qAns=false;qDone=false;render();};
+    box.appendChild(r);stage.appendChild(box);return;
+  }
+  const it=QUIZ[qOrder[qi]];
+  const prog=el('div','progress',`Question ${qi+1} / ${QUIZ.length} · Score : ${qs}`);stage.appendChild(prog);
+  const card=el('div','card');
+  const pr=el('p','prompt');pr.textContent=it.q;card.appendChild(pr);
+  const fb=el('div');
+  const next=el('button','primary',qi===QUIZ.length-1?'Voir le score':'Question suivante');next.disabled=true;
+  const btns=it.o.map((o,i)=>{
+    const b=el('button','option');b.textContent=o;
+    b.onclick=()=>{if(qAns)return;qAns=true;const ok=i===it.c;if(ok)qs++;
+      btns.forEach((x,j)=>{x.disabled=true;if(j===it.c)x.classList.add('correct');else if(j===i)x.classList.add('incorrect');});
+      fb.innerHTML=`<div class="feedback ${ok?'correct':'incorrect'}"><strong>${ok?'Exact !':'Pas tout à fait.'}</strong>${it.e}</div>`;
+      next.disabled=false;prog.textContent=`Question ${qi+1} / ${QUIZ.length} · Score : ${qs}`;};
+    card.appendChild(b);return b;
+  });
+  card.appendChild(fb);
+  next.onclick=()=>{qAns=false;if(qi===QUIZ.length-1)qDone=true;else qi++;render();};
+  const row=el('div','footer-row');row.appendChild(next);card.appendChild(row);stage.appendChild(card);
+}
+
+/* ================= EXOS DISSOLUTION ================= */
+let dType='eq', dEx=null;
+const VOLS=[50.0,100.0,150.0,200.0,250.0,500.0];
+const CONCS=[0.050,0.10,0.15,0.20,0.25,0.30,0.40];
+function newDiss(){
+  const s=pick(SOLIDS);
+  if(dType==='eq') dEx={s};
+  else if(dType==='mass'){ const m=Math.round((1+Math.random()*8.9)*100)/100; dEx={s,m,V:pick(VOLS)}; }
+  else { dEx={s,V:pick(VOLS),C:pick(CONCS),ion:Math.floor(Math.random()*s.i.length)}; }
+  dEx.done=false; dEx.type=dType;
+}
+function volTxt(V){return fr(V.toFixed(1))+' mL';}
+function dataBlock(s){
+  const els=Object.keys(s.c).map(k=>`M(${k}) = ${fr(MM[k].toFixed(1))}`).join(' ; ');
+  return `<div class="data"><b>Données</b> : masses molaires en g·mol<sup>−1</sup> : ${els}</div>`;
+}
+function eqHtml(s){return `${s.f}(s) <span style="font-size:13px">—eau→</span> ${s.i.map(([k,a])=>coefTxt(a)+IONS[k].h+'(aq)').join(' + ')}`;}
+
+function renderDiss(){
+  stage.appendChild(el('div','streak',`Exercices réussis : ${ST.diss.g} / ${ST.diss.t}`));
+  const toc=el('div','toc');
+  [['eq','① Écrire l\'équation'],['mass','② Masse → concentrations'],['conc','③ Concentration → masse à peser']].forEach(([k,t])=>{
+    const b=el('button','chip'+(dType===k?' active':''),t);b.onclick=()=>{dType=k;newDiss();render();};toc.appendChild(b);});
+  stage.appendChild(toc);
+  if(!dEx || dEx.type!==dType) newDiss();
+  const s=dEx.s, card=el('div','card');
+  const inputs=[];
+  const addQ=(label,unit,exp,ref)=>{const q=el('div','q');q.appendChild(el('label','',label));const inp=el('input');inp.inputMode='decimal';inp.placeholder='ex. 2,5e-3';q.appendChild(inp);q.appendChild(el('span','unit',unit));card.appendChild(q);inputs.push({inp,exp,ref});return inp;};
+
+  if(dType==='eq'){
+    card.appendChild(el('h2','',`Dissolution du ${s.n}`));
+    card.appendChild(el('p','',`Complète les coefficients de l'équation de dissolution de <b>${s.f}(s)</b>, puis la somme des charges des ions formés.`));
+    const q=el('div','eq');q.innerHTML=`${s.f}(s) <span style="font-size:13px">—eau→</span> `;
+    s.i.forEach(([k,a],j)=>{const inp=el('input','coef');inp.inputMode='numeric';inp.style.cssText='width:52px;font-size:17px;padding:6px;border:1.5px solid rgba(0,0,0,.25);border-radius:6px;text-align:center';q.appendChild(inp);q.appendChild(el('span','',' '+IONS[k].h+'(aq)'+(j<s.i.length-1?' + ':'')));inputs.push({inp,exp:a,int:true});});
+    card.appendChild(q);
+    const qc=el('div','q');qc.appendChild(el('label','','Somme des charges des ions formés :'));const ic=el('input');ic.inputMode='numeric';qc.appendChild(ic);card.appendChild(qc);inputs.push({inp:ic,exp:0,int:true});
+  } else if(dType==='mass'){
+    const M=molar(s), n0=dEx.m/M, Vl=dEx.V/1000;
+    card.appendChild(el('h2','',`Solution de ${s.n}`));
+    card.appendChild(el('p','',`On dissout une masse <b>m = ${fr(dEx.m.toFixed(2))} g</b> de ${s.n} ${s.f}(s) dans l'eau pour obtenir <b>V = ${volTxt(dEx.V)}</b> de solution.`));
+    card.insertAdjacentHTML('beforeend',dataBlock(s));
+    addQ(`1. Masse molaire M(${s.f})`,'g·mol⁻¹',M);
+    addQ(`2. Quantité dissoute n₀`,'mol',n0);
+    s.i.forEach(([k,a],j)=>addQ(`${3+j}. Concentration [${IONS[k].h}]`,'mol·L⁻¹',a*n0/Vl));
+  } else {
+    const M=molar(s), Vl=dEx.V/1000, [k,a]=s.i[dEx.ion], nIon=dEx.C*Vl, n0=nIon/a, m0=n0*M;
+    card.appendChild(el('h2','',`Préparer une solution de ${s.n}`));
+    card.appendChild(el('p','',`On veut préparer <b>V = ${volTxt(dEx.V)}</b> d'une solution de ${s.n} ${s.f}(s) telle que <b>[${IONS[k].h}] = ${fr(dEx.C.toFixed(dEx.C<0.1?3:2))} mol·L<sup>−1</sup></b>.`));
+    card.insertAdjacentHTML('beforeend',dataBlock(s));
+    addQ(`1. Quantité n(${IONS[k].h}) dans la solution`,'mol',nIon);
+    addQ(`2. Quantité de solide n₀ à dissoudre`,'mol',n0);
+    addQ(`3. Masse m₀ à peser`,'g',m0);
+  }
+  card.appendChild(el('p','small','Tu peux écrire 0,0125 ou 1,25e-2 ou 1,25×10^-2. Tolérance : 2 %.'));
+  const fb=el('div');card.appendChild(fb);
+  const corr=el('div');card.appendChild(corr);
+  const row=el('div','footer-row');
+  const bC=el('button','primary','Vérifier'), bS=el('button','secondary','Voir la correction'), bN=el('button','secondary','Nouvel exercice');
+  bC.onclick=()=>{
+    let all=true;
+    inputs.forEach(o=>{const v=(o.int&&o.exp===1&&o.inp.value.trim()==='')?1:parseNum(o.inp.value);const ok=o.int?v===o.exp:close(v,o.exp,o.ref);mark(o.inp,ok);if(!ok)all=false;});
+    if(!dEx.done){ST.diss.t++;if(all)ST.diss.g++;dEx.done=true;save();stage.querySelector('.streak').textContent=`Exercices réussis : ${ST.diss.g} / ${ST.diss.t}`;}
+    fb.innerHTML=all?`<div class="feedback correct"><strong>Tout est juste !</strong>Passe à un nouvel exercice ou change de type.</div>`:`<div class="feedback incorrect"><strong>Il y a des erreurs (en rouge).</strong>Corrige-les, ou regarde la correction détaillée.</div>`;
+  };
+  bS.onclick=()=>{corr.innerHTML=dissCorrection();};
+  bN.onclick=()=>{newDiss();render();};
+  row.append(bN,bS,bC);card.appendChild(row);stage.appendChild(card);
+}
+function dissCorrection(){
+  const s=dEx.s,M=molar(s);
+  if(dType==='eq'){
+    const ch=s.i.map(([k,a])=>`${a} × (${IONS[k].z>0?'+':'−'}${Math.abs(IONS[k].z)})`).join(' + ');
+    return `<div class="corr"><b>Correction</b><div class="eq">${eqHtml(s)}</div>
+    Les indices de la formule deviennent les coefficients des ions. Vérification des charges : ${ch} = 0 ✔ (la solution est neutre, comme le solide).</div>`;
+  }
+  if(dType==='mass'){
+    const n0=dEx.m/M,Vl=dEx.V/1000;
+    let h=`<div class="corr"><b>Correction</b><ol>
+    <li>Équation : ${eqHtml(s)}</li>
+    <li>M(${s.f}) = ${molarDetail(s)} = <b>${fr(M)} g·mol<sup>−1</sup></b></li>
+    <li>n₀ = m / M = ${fr(dEx.m.toFixed(2))} / ${fr(M)} = <b>${sci(n0)} mol</b></li>
+    <li>V = ${volTxt(dEx.V)} = ${fr(Vl.toFixed(4))} L</li>`;
+    s.i.forEach(([k,a])=>{h+=`<li>1 ${s.f} libère ${a} ${IONS[k].h} → n(${IONS[k].h}) = ${a>1?a+' × ':''}n₀ = ${sci(a*n0)} mol → [${IONS[k].h}] = ${sci(a*n0)} / ${fr(Vl.toFixed(4))} = <b>${sci(a*n0/Vl)} mol·L<sup>−1</sup></b></li>`;});
+    return h+'</ol></div>';
+  }
+  const Vl=dEx.V/1000,[k,a]=s.i[dEx.ion],nIon=dEx.C*Vl,n0=nIon/a,m0=n0*M;
+  return `<div class="corr"><b>Correction</b><ol>
+   <li>Équation : ${eqHtml(s)}</li>
+   <li>n(${IONS[k].h}) = [${IONS[k].h}] × V = ${fr(dEx.C)} × ${fr(Vl.toFixed(4))} = <b>${sci(nIon)} mol</b></li>
+   <li>1 ${s.f} libère ${a} ${IONS[k].h}, donc n(${IONS[k].h}) = ${a>1?a+' n₀':'n₀'} → n₀ = ${a>1?'n('+IONS[k].h+') / '+a:'n('+IONS[k].h+')'} = <b>${sci(n0)} mol</b></li>
+   <li>M(${s.f}) = ${molarDetail(s)} = ${fr(M)} g·mol<sup>−1</sup> → m₀ = n₀ × M = ${sci(n0)} × ${fr(M)} = <b>${sci(m0)} g</b></li>
+  </ol></div>`;
+}
+
+/* ================= EXOS AVANCEMENT ================= */
+const REACTIONS=[
+ {ctx:'Combustion du dihydrogène',r:[['H<sub>2</sub>',2],['O<sub>2</sub>',1]],p:[['H<sub>2</sub>O',2]],u:'mol',tot:true},
+ {ctx:'Combustion du méthane',r:[['CH<sub>4</sub>',1],['O<sub>2</sub>',2]],p:[['CO<sub>2</sub>',1],['H<sub>2</sub>O',2]],u:'mol',tot:true},
+ {ctx:'Combustion du propane',r:[['C<sub>3</sub>H<sub>8</sub>',1],['O<sub>2</sub>',5]],p:[['CO<sub>2</sub>',3],['H<sub>2</sub>O',4]],u:'mol',tot:true},
+ {ctx:"Combustion de l'aluminium",r:[['Al',4],['O<sub>2</sub>',3]],p:[['Al<sub>2</sub>O<sub>3</sub>',2]],u:'mol',tot:true},
+ {ctx:"Action d'un acide sur le fer",r:[['Fe',1],['H<sup>+</sup>',2]],p:[['Fe<sup>2+</sup>',1],['H<sub>2</sub>',1]],u:'mmol',tot:true},
+ {ctx:"Précipitation de l'hydroxyde de cuivre",r:[['Cu<sup>2+</sup>',1],['HO<sup>−</sup>',2]],p:[['Cu(OH)<sub>2</sub>',1]],u:'mmol',tot:true},
+ {ctx:"Synthèse de l'ammoniac",r:[['N<sub>2</sub>',1],['H<sub>2</sub>',3]],p:[['NH<sub>3</sub>',2]],u:'mol',tot:false},
+ {ctx:'Estérification (acide + alcool)',r:[['CH<sub>3</sub>COOH',1],['C<sub>2</sub>H<sub>5</sub>OH',1]],p:[['CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>',1],['H<sub>2</sub>O',1]],u:'mol',tot:false}
+];
+let tEx=null;
+function r1(x){return Math.round(x*1000)/1000;}
+function newTab(){
+  const R=pick(REACTIONS);
+  let n=R.r.map(()=>Math.round((1+Math.random()*5)*2)/2); // 1,0 à 6,0 par pas de 0,5
+  if(Math.random()<0.12){ const base=Math.round((0.5+Math.random()*1.5)*2)/2; n=R.r.map(([,a])=>base*a); } // parfois stœchiométrique
+  const xs=R.r.map(([,a],i)=>n[i]/a);
+  const xmax=Math.min(...xs);
+  const lim=xs.map((x,i)=>Math.abs(x-xmax)<1e-9?i:-1).filter(i=>i>=0);
+  const tau=R.tot?1:Math.round((0.3+Math.random()*0.5)*100)/100;
+  const xf=r1(xmax*tau);
+  tEx={R,n,xmax,lim,xf,tau,done:false};
+}
+function fmtq(x){return fr(Number(x.toPrecision(3)));}
+function renderTab(){
+  if(!tEx) newTab();
+  const {R,n,xmax,lim}=tEx, u=R.u;
+  stage.appendChild(el('div','streak',`Exercices réussis : ${ST.tab.g} / ${ST.tab.t}`));
+  const card=el('div','card');
+  const eq=[R.r.map(([s,a])=>coefTxt(a)+s).join(' + '),'→',R.p.map(([s,b])=>coefTxt(b)+s).join(' + ')].join(' ');
+  card.appendChild(el('h2','',R.ctx));
+  card.appendChild(el('div','eq',eq));
+  card.appendChild(el('p','',`État initial : ${R.r.map(([s],i)=>`<b>${fr(n[i].toFixed(1))} ${u}</b> de ${s}`).join(' et ')} ; pas de produit au départ.`));
+  const inputs=[];
+  // Partie A
+  card.appendChild(el('h3','','A. Avancement maximal'));
+  const q1=el('div','q');q1.appendChild(el('label','','1. Avancement maximal x<sub>max</sub>'));const ix=el('input');ix.inputMode='decimal';q1.appendChild(ix);q1.appendChild(el('span','unit',u));card.appendChild(q1);
+  inputs.push({inp:ix,exp:xmax,ref:xmax});
+  const q2=el('div','q');q2.appendChild(el('label','','2. Réactif limitant'));const sel=el('select');
+  sel.innerHTML='<option value="">— choisir —</option>'+R.r.map(([s],i)=>`<option value="${i}">${s.replace(/<[^>]+>/g,'')}</option>`).join('')+'<option value="all">Mélange stœchiométrique</option>';
+  q2.appendChild(sel);card.appendChild(q2);
+  // Tableau
+  card.appendChild(el('h3','','B. Complète la ligne de l\'état final (en '+u+')'));
+  const sp=[...R.r.map(([s,a],i)=>({s,a,n0:n[i],re:true})),...R.p.map(([s,b])=>({s,a:b,n0:0,re:false}))];
+  const wrap=el('div','scroll');const tb=el('table','av');
+  tb.innerHTML=`<tr><th>État</th><th>Avanc.</th>${sp.map(o=>`<th>${o.s}</th>`).join('')}</tr>
+  <tr><td class="lab">Initial</td><td>0</td>${sp.map(o=>`<td>${o.re?fr(o.n0.toFixed(1)):'0'}</td>`).join('')}</tr>
+  <tr><td class="lab">En cours</td><td>x</td>${sp.map(o=>`<td>${o.re?fr(o.n0.toFixed(1))+' − '+(o.a>1?o.a:'')+'x':(o.a>1?o.a:'')+'x'}</td>`).join('')}</tr>`;
+  const trF=el('tr');trF.appendChild(el('td','lab','Final'));trF.appendChild(el('td','','x<sub>max</sub>'));
+  sp.forEach(o=>{const td=el('td');const inp=el('input');inp.inputMode='decimal';td.appendChild(inp);trF.appendChild(td);
+    const exp=o.re?o.n0-o.a*xmax:o.a*xmax; inputs.push({inp,exp:r1(exp),ref:Math.max(...n)});});
+  tb.appendChild(trF);wrap.appendChild(tb);card.appendChild(wrap);
+  // Partie C
+  const P=R.p[0], nfP=r1(P[1]*tEx.xf);
+  card.appendChild(el('h3','','C. Taux d\'avancement'));
+  card.appendChild(el('p','',`En fin de réaction, on mesure n<sub>f</sub>(${P[0]}) = <b>${fmtq(nfP)} ${u}</b>.`));
+  const q3=el('div','q');q3.appendChild(el('label','','3. Avancement final x<sub>f</sub>'));const ixf=el('input');ixf.inputMode='decimal';q3.appendChild(ixf);q3.appendChild(el('span','unit',u));card.appendChild(q3);
+  inputs.push({inp:ixf,exp:tEx.xf,ref:xmax});
+  const q4=el('div','q');q4.appendChild(el('label','','4. Taux d\'avancement τ (entre 0 et 1)'));const it=el('input');it.inputMode='decimal';q4.appendChild(it);q4.appendChild(el('span','unit','sans unité'));card.appendChild(q4);
+  inputs.push({inp:it,exp:tEx.xf/xmax,ref:0});
+  const q5=el('div','q');q5.appendChild(el('label','','5. La réaction est…'));const s2=el('select');s2.innerHTML='<option value="">— choisir —</option><option value="t">totale</option><option value="l">limitée</option>';q5.appendChild(s2);card.appendChild(q5);
+  card.appendChild(el('p','small','Écris 0,25 ou 2,5e-1. Tolérance : 2 %.'));
+  const fb=el('div');card.appendChild(fb);const corr=el('div');card.appendChild(corr);
+  const row=el('div','footer-row');
+  const bC=el('button','primary','Vérifier'),bS=el('button','secondary','Voir la correction'),bN=el('button','secondary','Nouvel exercice');
+  bC.onclick=()=>{
+    let all=true;
+    inputs.forEach(o=>{const ok=close(parseNum(o.inp.value),o.exp,o.ref);mark(o.inp,ok);if(!ok)all=false;});
+    const limOk=lim.length>1?sel.value==='all':sel.value===String(lim[0]);mark(sel,limOk);if(!limOk)all=false;
+    const tOk=s2.value===(R.tot?'t':'l');mark(s2,tOk);if(!tOk)all=false;
+    if(!tEx.done){ST.tab.t++;if(all)ST.tab.g++;tEx.done=true;save();stage.querySelector('.streak').textContent=`Exercices réussis : ${ST.tab.g} / ${ST.tab.t}`;}
+    fb.innerHTML=all?`<div class="feedback correct"><strong>Bravo, tout est juste !</strong>Tu maîtrises le tableau d'avancement.</div>`:`<div class="feedback incorrect"><strong>Il y a des erreurs (en rouge).</strong>Rappel : x<sub>max</sub> = plus petite valeur de n<sub>i</sub> / a ; une quantité finale n'est jamais négative.</div>`;
+  };
+  bS.onclick=()=>{corr.innerHTML=tabCorrection(sp,nfP,P);};
+  bN.onclick=()=>{newTab();render();};
+  row.append(bN,bS,bC);card.appendChild(row);stage.appendChild(card);
+}
+function tabCorrection(sp,nfP,P){
+  const {R,n,xmax,lim,xf}=tEx,u=R.u;
+  const tests=R.r.map(([s,a],i)=>`${s} : ${fmtq(n[i])}${a>1?' / '+a:''} = ${fmtq(n[i]/a)} ${u}`).join('<br>');
+  const limTxt=lim.length>1?'tous les réactifs s\'épuisent en même temps : <b>mélange stœchiométrique</b>':`le réactif limitant est <b>${R.r[lim[0]][0]}</b>`;
+  const fin=sp.map(o=>`${o.s} : ${o.re?fmtq(o.n0)+' − '+(o.a>1?o.a+' × ':'')+fmtq(xmax):(o.a>1?o.a+' × ':'')+fmtq(xmax)} = <b>${fmtq(r1(o.re?o.n0-o.a*xmax:o.a*xmax))}</b>`).join(' ; ');
+  const tau=xf/xmax;
+  return `<div class="corr"><b>Correction</b><ol>
+   <li>Chaque réactif disparaîtrait pour x = n<sub>i</sub> / a :<br>${tests}<br>→ x<sub>max</sub> = la plus petite valeur = <b>${fmtq(xmax)} ${u}</b>, et ${limTxt}.</li>
+   <li>État final (x = x<sub>max</sub>), en ${u} : ${fin}.</li>
+   <li>n<sub>f</sub>(${P[0]}) = ${P[1]>1?P[1]+' ':''}x<sub>f</sub> → x<sub>f</sub> = ${fmtq(nfP)}${P[1]>1?' / '+P[1]:''} = <b>${fmtq(xf)} ${u}</b></li>
+   <li>τ = x<sub>f</sub> / x<sub>max</sub> = ${fmtq(xf)} / ${fmtq(xmax)} = <b>${fr(Number(tau.toPrecision(2)))}</b></li>
+   <li>${R.tot?'τ = 1 : la réaction est <b>totale</b> (le réactif limitant est entièrement consommé). La ligne « final » du tableau correspond bien à la réalité.':'τ &lt; 1 : la réaction est <b>limitée</b>. En réalité, il reste du réactif limitant : les vraies quantités finales se calculent avec x<sub>f</sub> et non x<sub>max</sub>.'}</li>
+  </ol></div>`;
+}
+
+render();
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return; // non disponible (ex. iPhone) : on laisse le bouton caché
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = b.ariaLabel = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>
