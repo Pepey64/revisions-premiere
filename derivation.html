@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dérivation (1) — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EC; --surface:#FFFFFF; --surface-2:#EEF2F8; --ink:#1D2733; --muted:#5B6776;
+  --line:#D9DEE6; --accent:#2457A6; --accent-ink:#FFFFFF; --accent-soft:#E3ECFA;
+  --ok:#2E7D4F; --ok-soft:#E4F2E9; --ko:#B3412F; --ko-soft:#F8E6E2; --hl:#FFF1B8;
+  --sin:#B3412F; --axis:#8592A3; --shadow:0 10px 30px rgba(29,39,51,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161D; --surface:#19212B; --surface-2:#202A36; --ink:#E6EAEF; --muted:#9AA6B4;
+    --line:#2D3946; --accent:#7EA6EE; --accent-ink:#0E1620; --accent-soft:#22324A;
+    --ok:#6FCB94; --ok-soft:#1C3328; --ko:#F08C7A; --ko-soft:#3A221E; --hl:#4A4220;
+    --sin:#F08C7A; --axis:#6C7A8B; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;
+  font-size:16px;line-height:1.55;padding:28px 16px 64px}
+.wrap{max-width:760px;margin:0 auto}
+header{margin-bottom:18px}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.eyebrow a{color:var(--accent)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:15px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;
+  padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+a.tab.ds{border-style:dashed;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 10px}
+h3{font-size:16px;margin:14px 0 6px;color:var(--accent)}
+.formula{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;
+  margin:10px 0;font-size:17px;overflow-x:auto}
+.warn{background:var(--hl);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px}
+.muted{color:var(--muted)}
+.vid{display:inline-block;font-size:14px;color:var(--accent);margin-top:6px}
+/* fraction */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+table.t{border-collapse:collapse;margin:10px 0;font-size:16px;width:100%}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.t th{background:var(--surface-2);font-weight:700}
+.tablewrap{overflow-x:auto}
+svg text{font-family:'Atkinson Hyperlegible',sans-serif}
+svg .ax{stroke:var(--axis);stroke-width:1.2}
+svg .circ{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .lbl{fill:var(--muted);font-size:12px}
+svg .lblb{fill:var(--ink);font-size:14px;font-weight:700}
+svg .cosc{stroke:var(--accent);stroke-width:2.6;fill:none}
+svg .sinc{stroke:var(--sin);stroke-width:2.6;fill:none}
+svg .dash{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+svg .arc{stroke:var(--ok);stroke-width:2;fill:none}
+svg .pt{fill:var(--ink)}
+svg .hit{fill:var(--surface);stroke:var(--accent);stroke-width:2;cursor:pointer}
+svg .hit:hover{fill:var(--accent-soft)}
+svg .hit.good{fill:var(--ok);stroke:var(--ok)}
+svg .hit.bad{fill:var(--ko);stroke:var(--ko)}
+.circlebox{max-width:380px;margin:0 auto}
+.circlebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.readout small{display:block;color:var(--muted);font-size:12.5px}
+.readout b{font-size:19px}
+.readout .c b{color:var(--accent)} .readout .s b{color:var(--sin)}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.btn{border:none;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:15px;
+  padding:9px 18px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.seg button{border:none;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.center{text-align:center}
+/* flashcards */
+.flash{perspective:1200px;min-height:250px;cursor:pointer;margin-bottom:12px}
+.flash-in{position:relative;min-height:250px;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);padding:28px 24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .tag{position:absolute;top:12px;left:16px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.face p{margin:0;font-size:19px}
+.face .ex{font-size:15px;color:var(--muted);margin-top:10px}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:17px;padding:11px 14px;border-radius:10px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.bad{background:var(--ko-soft);border-color:var(--ko);font-weight:700}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px}
+.fb.good{background:var(--ok-soft)} .fb.bad{background:var(--ko-soft)}
+.fb b.t{display:block}
+.progress{font-size:14px;color:var(--muted);margin-bottom:8px}
+.big{font-family:'Fraunces',serif;font-size:52px;font-weight:700;color:var(--accent);margin:4px 0}
+.qtxt{font-size:18px;margin-top:0}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--accent)}
+@media (max-width:560px){ .card{padding:16px 14px} .face p{font-size:17px} }
+svg .curve{stroke:var(--accent);stroke-width:2.6;fill:none}
+svg .sec{stroke:var(--sin);stroke-width:2.2}
+svg .tan{stroke:var(--ok);stroke-width:2.4}
+svg .gridl{stroke:var(--line);stroke-width:1}
+svg .ptA{fill:var(--ink)} svg .ptM{fill:var(--sin)}
+.readout .t b{color:var(--ok)}
+.lbl2{font-size:14px;color:var(--muted);display:block;margin-top:10px}
+.graphbox{max-width:420px;margin:0 auto}
+.graphbox svg{width:100%;height:auto;display:block}
+.steps{background:var(--surface-2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto}
+.steps p{margin:4px 0}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
+.lim small{font-size:.62em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><a href="index.html">← Révisions</a> · MATHS · PREMIÈRE SPÉCIALITÉ</div>
+    <h1>Dérivation — chapitre 1</h1>
+    <div class="sub">Limite en zéro, nombre dérivé, valeur absolue, tangente à une courbe. D'après le cours d'Yvan Monka (maths-et-tiques).</div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="fiche" role="tab">Fiche de cours</button>
+    <button class="tab" data-tab="anim" role="tab">Sécante → tangente</button>
+    <button class="tab" data-tab="flash" role="tab">Flashcards</button>
+    <button class="tab" data-tab="quiz" role="tab">Quiz noté</button>
+    <button class="tab" data-tab="train" role="tab">Entraînement</button>
+  </nav>
+  <main id="view"></main>
+  <footer>Cours et vidéos : <a href="https://youtu.be/uMSNllPBFhQ" target="_blank" rel="noopener">vidéo du cours</a> · <a href="https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-premiere" target="_blank" rel="noopener">maths-et-tiques.fr</a> · Scores enregistrés sur cet appareil.</footer>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('deriv_' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('deriv_' + k, JSON.stringify(v)); } catch(e){} }
+};
+const F = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const LIM = (v = 'h') => `<span class="lim">lim<small>${v}→0</small></span>`;
+const TAUX = (a = 'a') => F(`f(${a}+h) − f(${a})`, 'h');
+/* nombre écrit à la française */
+const num = v => { const r = Math.round(v * 100) / 100; return (r < 0 ? '−' : '') + String(Math.abs(r)).replace('.', ','); };
+const par = v => v < 0 ? `(${num(v)})` : num(v);
+/* trinôme αx² + bx + c écrit proprement (variable x) */
+function tri(a, b, c, x = 'x'){
+  let s = '';
+  const term = (k, t, first) => {
+    if (k === 0) return '';
+    const sg = k < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ');
+    const ak = Math.abs(k);
+    return sg + (t && ak === 1 ? '' : String(ak).replace('.', ',')) + t;
+  };
+  s += term(a, x + '²', true);
+  s += term(b, x, s === '');
+  s += term(c, '', s === '');
+  return s || '0';
+}
+/* p + q·h */
+function lin(p, q, v = 'h'){
+  if (q === 0) return num(p);
+  const qs = Math.abs(q) === 1 ? v : num(Math.abs(q)) + v;
+  if (p === 0) return (q < 0 ? '−' : '') + qs;
+  return num(p) + (q < 0 ? ' − ' : ' + ') + qs;
+}
+const cf = m => m === 1 ? '' : m === -1 ? '−' : num(m);
+/* droite y = m x + p */
+function droite(m, p){
+  let s = 'y = ';
+  if (m === 0) return s + num(p);
+  s += (m === -1 ? '−' : m === 1 ? '' : num(m)) + 'x';
+  if (p !== 0) s += (p < 0 ? ' − ' : ' + ') + num(Math.abs(p));
+  return s;
+}
+
+/* ---------- FICHE ---------- */
+function renderFiche(){
+  $('#view').innerHTML = `
+  <div class="card">
+    <h2>1. Limite en zéro d'une fonction</h2>
+    <p>Soit f(x) = ${F('(x + 1)² − 1', 'x')} pour x ≠ 0. f(0) n'existe pas, mais on regarde f(x) quand x se rapproche de 0 :</p>
+    <div class="tablewrap"><table class="t">
+      <tr><th>x</th><td>−0,5</td><td>−0,1</td><td>−0,01</td><td>−0,001</td><td>…</td><td>0,001</td><td>0,01</td><td>0,1</td><td>0,5</td></tr>
+      <tr><th>f(x)</th><td>1,5</td><td>1,9</td><td>1,99</td><td>1,999</td><td>?</td><td>2,001</td><td>2,01</td><td>2,1</td><td>2,5</td></tr>
+    </table></div>
+    <p>f(x) se rapproche de 2 : on note ${LIM('x')} f(x) = 2.</p>
+    <p>Pour g(x) = ${F('1', 'x²')}, g(x) devient de plus en plus grand quand x se rapproche de 0 : ${LIM('x')} g(x) = +∞.</p>
+    <div class="formula"><b>Définition.</b> f a pour limite L quand x tend vers 0 si f(x) est aussi proche de L que l'on veut, pourvu que x soit suffisamment proche de 0. On note ${LIM('x')} f(x) = L.</div>
+    <div class="warn">Astuce : souvent, on <b>simplifie d'abord</b> l'expression (pour x ≠ 0), puis on remplace x par 0. Ici (x + 1)² − 1 = x² + 2x = x(x + 2), donc f(x) = x + 2 → 0 + 2 = 2.</div>
+  </div>
+
+  <div class="card">
+    <h2>2. Nombre dérivé</h2>
+    <h3>Pente d'une droite (rappel)</h3>
+    <p>La pente de la sécante (AB), avec A(a ; f(a)) et B(b ; f(b)), est le <b>taux d'accroissement</b> :</p>
+    <div class="formula">${F('f(b) − f(a)', 'b − a')}</div>
+    <h3>Fonction dérivable</h3>
+    <p>On prend M(a + h ; f(a + h)) avec h ≠ 0. La pente de (AM) est ${F('f(a+h) − f(a)', '(a+h) − a')} = ${TAUX()}.</p>
+    <p>Quand M se rapproche de A, h tend vers 0 et la sécante (AM) se rapproche d'une position limite : la tangente.</p>
+    <div class="formula"><b>Définition.</b> f est <b>dérivable en a</b> s'il existe un réel L tel que ${LIM()} ${TAUX()} = L.<br>L est le <b>nombre dérivé</b> de f en a, noté <b>f′(a)</b>.</div>
+    <div class="warn">Si cette limite n'est pas un nombre, f n'est pas dérivable en a. Par exemple ${LIM()} ${F('1', 'h')} n'est pas un nombre : ${F('1', 'h')} devient de plus en plus grand.</div>
+    <h3>Méthode : démontrer qu'une fonction est dérivable</h3>
+    <p>f(x) = x² + 2x − 3. Montrer que f est dérivable en a = 2.</p>
+    <div class="steps">
+      <p>${TAUX('2')} = ${F('(2+h)² + 2(2+h) − 3 − (2² + 2×2 − 3)', 'h')}</p>
+      <p>= ${F('4 + 4h + h² + 4 + 2h − 3 − 5', 'h')} = ${F('6h + h²', 'h')} = ${F('h(6 + h)', 'h')} = 6 + h</p>
+      <p>Donc ${LIM()} ${TAUX('2')} = ${LIM()} (6 + h) = 6 + 0 = 6.</p>
+      <p><b>f est dérivable en 2 et f′(2) = 6.</b></p>
+    </div>
+    <p class="muted" style="font-size:14px">Les 4 étapes : ① écrire le taux d'accroissement ② développer ③ factoriser par h et simplifier ④ faire tendre h vers 0.</p>
+    <a class="vid" href="https://youtu.be/UmT0Gov6yyE" target="_blank" rel="noopener">▶ Vidéo de la méthode</a>
+  </div>
+
+  <div class="card">
+    <h2>3. La fonction valeur absolue</h2>
+    <div class="formula">f(x) = |x| &nbsp;·&nbsp; si x ≥ 0, |x| = x &nbsp;·&nbsp; si x ≤ 0, |x| = −x</div>
+    <p>Exemples : |−5| = 5 et |4| = 4. Une valeur absolue est toujours positive ou nulle.</p>
+    <p>La fonction valeur absolue est <b>strictement décroissante sur ]−∞ ; 0]</b> et <b>strictement croissante sur [0 ; +∞[</b> (sur chaque intervalle, c'est une fonction affine : −x puis x).</p>
+    <h3>Elle n'est pas dérivable en 0</h3>
+    <div class="steps">
+      <p>${F('f(0+h) − f(0)', 'h')} = ${F('|h|', 'h')} = 1 si h &gt; 0 &nbsp; et &nbsp; = −1 si h &lt; 0.</p>
+      <p>La limite dépend du signe de h : elle ne peut pas valoir à la fois 1 et −1. Elle n'existe pas.</p>
+      <p><b>La fonction valeur absolue n'est pas dérivable en 0</b> (sa courbe fait un « pic » : pas de tangente en 0).</p>
+    </div>
+    <p class="muted" style="font-size:14px">Elle est en revanche dérivable en tout nombre différent de 0.</p>
+  </div>
+
+  <div class="card">
+    <h2>4. Tangente à une courbe</h2>
+    <div class="formula"><b>Définition.</b> La tangente à la courbe au point A d'abscisse a est la droite passant par A de <b>pente f′(a)</b>.</div>
+    <h3>Lire f′(a) sur un graphique</h3>
+    <p>On part d'un point de la tangente, on avance de <b>1 vers la droite</b> : la tangente monte (ou descend) de f′(a). Plus généralement, pente = ${F('déplacement vertical', 'déplacement horizontal')}.</p>
+    <p>Tangente horizontale (parallèle à l'axe des abscisses) ⇒ <b>f′(a) = 0</b>.</p>
+    <h3>Équation de la tangente</h3>
+    <div class="formula" style="font-size:19px"><b>y = f′(a)(x − a) + f(a)</b></div>
+    <p><b>Démonstration (au programme).</b> La tangente a pour pente f′(a), donc y = f′(a)x + p. Elle passe par A(a ; f(a)) : f(a) = f′(a) × a + p, donc p = f(a) − f′(a) × a. D'où y = f′(a)x + f(a) − f′(a) × a = f′(a)(x − a) + f(a).</p>
+    <h3>Méthode : équation d'une tangente</h3>
+    <p>f(x) = x² − 5x + 2, au point d'abscisse 1.</p>
+    <div class="steps">
+      <p>● f′(1) : ${TAUX('1')} = ${F('(1+h)² − 5(1+h) + 2 − (1 − 5 + 2)', 'h')} = ${F('1 + 2h + h² − 5 − 5h + 2 + 2', 'h')} = ${F('−3h + h²', 'h')} = −3 + h → <b>f′(1) = −3</b></p>
+      <p>● f(1) = 1 − 5 + 2 = <b>−2</b></p>
+      <p>● y = −3(x − 1) + (−2) = −3x + 3 − 2, soit <b>y = −3x + 1</b>.</p>
+    </div>
+    <a class="vid" href="https://youtu.be/fKEGoo50Xmo" target="_blank" rel="noopener">▶ Vidéo de la méthode</a>
+  </div>`;
+}
+
+/* ---------- SÉCANTE → TANGENTE ---------- */
+const FUNCS = [
+  { n: 'x²', f: x => x * x, d: a => 2 * a, b: 0, xr: [-3, 3], yr: [-2, 9], t: a => [2 * a, 1] },
+  { n: 'x² + 2x − 3', f: x => x * x + 2 * x - 3, d: a => 2 * a + 2, xr: [-4.5, 2.5], yr: [-5, 7], t: a => [2 * a + 2, 1] },
+  { n: 'x² − 5x + 2', f: x => x * x - 5 * x + 2, d: a => 2 * a - 5, xr: [-0.5, 5.5], yr: [-5, 6], t: a => [2 * a - 5, 1] },
+  { n: '|x|', f: x => Math.abs(x), d: a => a === 0 ? null : Math.sign(a), xr: [-4, 4], yr: [-1.5, 5], t: null },
+];
+const A0 = [1, 0, 1, 0];
+let an = { fi: store.get('fi', 1), a: 0, h: 1.5, tan: true };
+an.a = A0[an.fi] ?? 0;
+const W = 360, H = 300;
+function svgPlot(fn, a, h, showTan){
+  const [x0, x1] = fn.xr, [y0, y1] = fn.yr;
+  const X = x => (x - x0) / (x1 - x0) * W, Y = y => H - (y - y0) / (y1 - y0) * H;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe, sécante et tangente"><defs><clipPath id="cl"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#cl)">`;
+  for (let x = Math.ceil(x0); x <= x1; x++) s += `<line class="gridl" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}"/>`;
+  for (let y = Math.ceil(y0); y <= y1; y++) s += `<line class="gridl" x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}"/>`;
+  s += `<line class="ax" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}"/>`;
+  s += `<text class="lbl" x="${X(1) - 3}" y="${Y(0) + 14}">1</text><text class="lbl" x="${X(0) + 4}" y="${Y(1) + 4}">1</text>`;
+  let path = '';
+  for (let i = 0; i <= 240; i++) { const x = x0 + (x1 - x0) * i / 240; path += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(fn.f(x)).toFixed(1); }
+  s += `<path class="curve" d="${path}"/>`;
+  const line = (m, xa, ya, cls) => `<line class="${cls}" x1="${X(x0 - 1)}" y1="${Y(ya + m * (x0 - 1 - xa))}" x2="${X(x1 + 1)}" y2="${Y(ya + m * (x1 + 1 - xa))}"/>`;
+  const fa = fn.f(a), d = fn.d(a);
+  if (showTan && d !== null) s += line(d, a, fa, 'tan');
+  if (h !== 0) {
+    const m = (fn.f(a + h) - fa) / h;
+    s += line(m, a, fa, 'sec');
+    s += `<line class="dash" x1="${X(a + h)}" y1="${Y(0)}" x2="${X(a + h)}" y2="${Y(fn.f(a + h))}"/>`;
+    s += `<circle class="ptM" cx="${X(a + h)}" cy="${Y(fn.f(a + h))}" r="6"/><text class="lblb" x="${X(a + h) + 8}" y="${Y(fn.f(a + h)) - 8}" style="fill:var(--sin)">M</text>`;
+  }
+  s += `<line class="dash" x1="${X(a)}" y1="${Y(0)}" x2="${X(a)}" y2="${Y(fa)}"/>`;
+  s += `<circle class="ptA" cx="${X(a)}" cy="${Y(fa)}" r="6"/><text class="lblb" x="${X(a) - 18}" y="${Y(fa) - 8}">A</text>`;
+  return s + '</g></svg>';
+}
+function renderAnim(){
+  const fn = FUNCS[an.fi];
+  const [x0, x1] = fn.xr;
+  an.a = Math.min(Math.max(an.a, Math.ceil(x0 + 0.5)), Math.floor(x1 - 0.5));
+  $('#view').innerHTML = `
+  <div class="card">
+    <p style="margin-top:0">Choisis une fonction, place A, puis rapproche M de A en faisant tendre <b>h vers 0</b> : la sécante <span style="color:var(--sin);font-weight:700">(AM)</span> se rapproche de la <span style="color:var(--ok);font-weight:700">tangente</span>.</p>
+    <div class="row" style="margin-bottom:10px"><span class="muted" style="font-size:14px">f(x) =</span><div class="seg">${FUNCS.map((g, i) => `<button data-f="${i}" aria-pressed="${i === an.fi}">${g.n}</button>`).join('')}</div></div>
+    <div class="graphbox" id="plot"></div>
+    <label class="lbl2">Abscisse de A : a = <b id="av"></b></label>
+    <input type="range" id="ar" min="${Math.ceil(x0 + 0.5)}" max="${Math.floor(x1 - 0.5)}" step="0.5" value="${an.a}">
+    <label class="lbl2">h = <b id="hv"></b> &nbsp;(M a pour abscisse a + h)</label>
+    <input type="range" id="hr" min="-2" max="2" step="0.05" value="${an.h}">
+    <div class="row" style="margin-top:4px"><button class="btn ghost small" id="h0">h → 0 (animation)</button><button class="btn ghost small" id="tg">${an.tan ? 'Masquer' : 'Afficher'} la tangente</button></div>
+    <div class="readout" id="ro"></div>
+    <div id="note"></div>
+  </div>`;
+  const upd = () => {
+    const a = an.a, h = Math.round(an.h * 100) / 100, d = fn.d(a);
+    $('#plot').innerHTML = svgPlot(fn, a, h, an.tan);
+    $('#av').textContent = num(a); $('#hv').textContent = num(h);
+    let taux = '—', alg = '';
+    if (h !== 0) {
+      const m = (fn.f(a + h) - fn.f(a)) / h;
+      taux = num(m);
+      if (fn.t) alg = `<small>soit ${lin(fn.t(a)[0], 1)} pour cette fonction</small>`;
+      if (!fn.t && a === 0) alg = `<small>${F('|h|', 'h')} = ${h > 0 ? '1 car h > 0' : '−1 car h < 0'}</small>`;
+    }
+    $('#ro').innerHTML = `<div><small>A</small><b>(${num(a)} ; ${num(fn.f(a))})</b></div>
+      <div class="s"><small>Pente de (AM) = taux d'accroissement</small><b>${taux}</b>${alg}</div>
+      <div class="t"><small>Pente de la tangente</small><b>${d === null ? 'pas de tangente' : "f′(" + num(a) + ") = " + num(d)}</b></div>`;
+    let note = '';
+    if (h === 0) note = `<div class="warn">h = 0 est interdit : on ne peut pas diviser par 0. C'est pour cela qu'on calcule une <b>limite</b> quand h tend vers 0.</div>`;
+    else if (d === null) note = `<div class="warn">En 0, le taux vaut 1 si h &gt; 0 et −1 si h &lt; 0 : pas de limite, donc |x| n'est <b>pas dérivable en 0</b>. Essaie h positif puis négatif.</div>`;
+    else if (Math.abs(h) <= 0.1) note = `<div class="fb good">h est tout proche de 0 : la pente de la sécante (${taux}) est presque égale à f′(${num(a)}) = ${num(d)}.</div>`;
+    $('#note').innerHTML = note;
+  };
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { an.fi = +b.dataset.f; store.set('fi', an.fi); an.a = A0[an.fi]; an.h = 1.5; renderAnim(); });
+  $('#ar').oninput = e => { an.a = +e.target.value; upd(); };
+  $('#hr').oninput = e => { an.h = +e.target.value; upd(); };
+  $('#tg').onclick = () => { an.tan = !an.tan; $('#tg').textContent = (an.tan ? 'Masquer' : 'Afficher') + ' la tangente'; upd(); };
+  let timer = null;
+  $('#h0').onclick = () => {
+    clearInterval(timer);
+    let h = an.h === 0 || Math.abs(an.h) < 0.06 ? 2 : an.h;
+    const sg = Math.sign(h);
+    timer = setInterval(() => {
+      if (!document.body.contains($('#hr'))) { clearInterval(timer); return; }
+      h = h * 0.9;
+      if (Math.abs(h) < 0.05) { h = 0.05 * sg; clearInterval(timer); }
+      an.h = h; $('#hr').value = h; upd();
+    }, 60);
+  };
+  upd();
+}
+
+/* ---------- FLASHCARDS ---------- */
+const CARDS = [
+  ['Que signifie ' + LIM('x') + ' f(x) = L ?', 'f(x) est aussi proche de L que l\'on veut quand x est assez proche de 0.', 'f(0) peut ne pas exister !'],
+  [LIM('x') + ' ' + F('1', 'x²') + ' = ?', '+∞', F('1', 'x²') + ' devient de plus en plus grand quand x s\'approche de 0.'],
+  ['Pente de la droite (AB) avec A(a ; f(a)) et B(b ; f(b)) ?', F('f(b) − f(a)', 'b − a'), 'C\'est le taux d\'accroissement de f entre a et b.'],
+  ['Taux d\'accroissement de f entre a et a + h ?', TAUX(), 'avec h ≠ 0'],
+  ['Quand dit-on que f est dérivable en a ?', 'Quand ' + LIM() + ' ' + TAUX() + ' existe et est un nombre réel L.', 'Ce nombre L est noté f′(a).'],
+  ['Comment s\'appelle f′(a) ?', 'Le nombre dérivé de f en a.', 'C\'est la pente de la tangente au point d\'abscisse a.'],
+  [LIM() + ' ' + F('1', 'h') + ' est-il un nombre ?', 'Non', F('1', 'h') + ' devient de plus en plus grand : pas de limite finie.'],
+  ['Les 4 étapes pour calculer f′(a) avec la définition ?', '① taux ' + TAUX() + ' ② développer ③ factoriser par h et simplifier ④ faire tendre h vers 0', 'Ex. : x² + 2x − 3 en 2 → 6 + h → f′(2) = 6'],
+  ['|x| = ? si x ≥ 0 et si x ≤ 0', 'x si x ≥ 0 &nbsp;·&nbsp; −x si x ≤ 0', '|−5| = 5, |4| = 4'],
+  ['Variations de la fonction valeur absolue ?', 'Strictement décroissante sur ]−∞ ; 0], strictement croissante sur [0 ; +∞[.', 'Minimum 0 atteint en 0.'],
+  ['La fonction valeur absolue est-elle dérivable en 0 ?', 'Non', F('|h|', 'h') + ' vaut 1 si h > 0 et −1 si h < 0 : pas de limite. Pas de tangente en 0.'],
+  ['Définition de la tangente en A d\'abscisse a ?', 'La droite passant par A de pente f′(a).', 'Limite des sécantes (AM) quand M se rapproche de A.'],
+  ['Équation de la tangente au point d\'abscisse a ?', 'y = f′(a)(x − a) + f(a)', 'Il faut donc f′(a) ET f(a).'],
+  ['La tangente en a est parallèle à l\'axe des abscisses. f′(a) = ?', '0', 'Une droite horizontale a une pente nulle.'],
+  ['Lire f′(a) sur un graphique ?', 'Sur la tangente : on avance de 1 vers la droite, on lit de combien on monte (+) ou descend (−).', 'pente = déplacement vertical ÷ déplacement horizontal'],
+];
+let fi = 0, flipped = false;
+function renderFlash(){
+  const [f, b, e] = CARDS[fi];
+  $('#view').innerHTML = `
+    <div class="progress center">Carte ${fi + 1} / ${CARDS.length}</div>
+    <div class="flash${flipped ? ' flipped' : ''}" id="fc" role="button" tabindex="0" aria-label="Retourner la carte">
+      <div class="flash-in">
+        <div class="face"><span class="tag">QUESTION</span><p>${f}</p></div>
+        <div class="face back"><span class="tag">RÉPONSE</span><p>${b}</p><div class="ex">${e}</div></div>
+      </div>
+    </div>
+    <p class="center muted" style="font-size:14px">${flipped ? '&nbsp;' : 'Touche la carte pour voir la réponse'}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost small" id="fp" ${fi === 0 ? 'disabled' : ''}>‹ Précédente</button>
+      <button class="btn ghost small" id="fs">Mélanger</button>
+      <button class="btn small" id="fn" ${fi === CARDS.length - 1 ? 'disabled' : ''}>Suivante ›</button>
+    </div>`;
+  const flip = () => { flipped = !flipped; $('#fc').classList.toggle('flipped', flipped); };
+  $('#fc').onclick = flip;
+  $('#fc').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+  $('#fp').onclick = () => { fi--; flipped = false; renderFlash(); };
+  $('#fn').onclick = () => { fi++; flipped = false; renderFlash(); };
+  $('#fs').onclick = () => { CARDS.splice(0, CARDS.length, ...shuffle(CARDS)); fi = 0; flipped = false; renderFlash(); };
+}
+
+/* ---------- QUIZ ---------- */
+const QUIZ = [
+  { q: `Pour x ≠ 0, f(x) = ${F('(x + 3)² − 9', 'x')}. Alors ${LIM('x')} f(x) =`, o: ['6', '0', '9', '3'], c: 0, e: `(x + 3)² − 9 = x² + 6x = x(x + 6), donc f(x) = x + 6, qui tend vers 6.` },
+  { q: `${LIM('x')} ${F('1', 'x²')} =`, o: ['+∞', '0', '1', '−∞'], c: 0, e: `x² est tout petit et positif, donc ${F('1', 'x²')} devient de plus en plus grand.` },
+  { q: 'Pente de la droite passant par A(1 ; 3) et B(4 ; 9) :', o: ['2', F('1', '2'), '6', '3'], c: 0, e: `${F('9 − 3', '4 − 1')} = ${F('6', '3')} = 2.` },
+  { q: `Le taux d'accroissement de f entre a et a + h est :`, o: [TAUX(), F('f(a+h) − f(a)', 'a'), F('f(a) − f(h)', 'h'), F('h', 'f(a+h) − f(a)')], c: 0, e: `C'est la pente de (AM) : ${F('f(a+h) − f(a)', '(a+h) − a')} = ${TAUX()}.` },
+  { q: `Pour f(x) = x², ${TAUX('3')} se simplifie en :`, o: ['6 + h', '9 + h', '6', '3 + h'], c: 0, e: `${F('(3+h)² − 9', 'h')} = ${F('9 + 6h + h² − 9', 'h')} = ${F('h(6 + h)', 'h')} = 6 + h.` },
+  { q: `Pour f(x) = x², f′(3) =`, o: ['6', '9', '3', '6 + h'], c: 0, e: `${LIM()} (6 + h) = 6. (Attention : la réponse ne contient plus de h !)` },
+  { q: `Si ${TAUX('2')} = −4 + 3h, alors :`, o: ['f′(2) = −4', 'f′(2) = 3', 'f′(2) = −1', 'f n\'est pas dérivable en 2'], c: 0, e: `Quand h tend vers 0, −4 + 3h tend vers −4.` },
+  { q: `${LIM()} ${F('1', 'h')} :`, o: ['n\'est pas un nombre', '= 0', '= 1', '= h'], c: 0, e: `${F('1', 'h')} devient de plus en plus grand quand h s'approche de 0.` },
+  { q: '|−7| + |3| =', o: ['10', '−4', '4', '−10'], c: 0, e: '|−7| = 7 et |3| = 3, donc 7 + 3 = 10.' },
+  { q: 'Sur ]−∞ ; 0], la fonction valeur absolue est :', o: ['strictement décroissante', 'strictement croissante', 'constante', 'négative'], c: 0, e: 'Sur ]−∞ ; 0], |x| = −x : fonction affine de pente −1.' },
+  { q: `Pour f(x) = |x|, le taux ${F('f(0+h) − f(0)', 'h')} vaut, pour h < 0 :`, o: ['−1', '1', '0', 'h'], c: 0, e: `Si h < 0, |h| = −h, donc ${F('−h', 'h')} = −1.` },
+  { q: 'La fonction valeur absolue est dérivable :', o: ['en tout nombre sauf 0', 'partout', 'seulement en 0', 'nulle part'], c: 0, e: 'En 0, le taux vaut 1 ou −1 selon le signe de h : pas de limite.' },
+  { q: 'Le nombre dérivé f′(a) est :', o: ['la pente de la tangente au point d\'abscisse a', 'l\'ordonnée du point d\'abscisse a', 'l\'ordonnée à l\'origine de la tangente', 'l\'image de a par f'], c: 0, e: 'Par définition, la tangente en A est la droite passant par A de pente f′(a).' },
+  { q: 'La tangente en a est parallèle à l\'axe des abscisses. Alors :', o: ['f′(a) = 0', 'f(a) = 0', 'f′(a) = 1', 'a = 0'], c: 0, e: 'Une droite horizontale a une pente nulle.' },
+  { q: 'Équation de la tangente au point d\'abscisse a :', o: ['y = f′(a)(x − a) + f(a)', 'y = f(a)(x − a) + f′(a)', 'y = f′(a)(x + a) + f(a)', 'y = f′(a)x + a'], c: 0, e: 'À connaître par cœur… et à savoir démontrer !' },
+  { q: 'f(2) = 5 et f′(2) = −3. Tangente au point d\'abscisse 2 :', o: ['y = −3x + 11', 'y = −3x + 5', 'y = 5x − 13', 'y = −3x − 1'], c: 0, e: 'y = −3(x − 2) + 5 = −3x + 6 + 5 = −3x + 11.' },
+];
+let qz = null;
+function newQuiz(){ qz = { list: shuffle(QUIZ).map(it => { const ord = shuffle(it.o.map((_, i) => i)); return { q: it.q, o: ord.map(i => it.o[i]), c: ord.indexOf(it.c), e: it.e }; }), i: 0, score: 0, answered: false, done: false }; }
+function renderQuiz(){
+  if (!qz) newQuiz();
+  const best = store.get('best', null);
+  if (qz.done) {
+    const n = qz.list.length, pct20 = Math.round(qz.score / n * 20 * 10) / 10;
+    if (best === null || qz.score > best) store.set('best', qz.score);
+    $('#view').innerHTML = `<div class="card center">
+      <div class="muted">Score final</div>
+      <div class="big">${qz.score} / ${n}</div>
+      <p>soit <b>${String(pct20).replace('.', ',')} / 20</b>${best !== null ? ` · meilleur score : ${Math.max(best, qz.score)} / ${n}` : ''}</p>
+      <p class="muted">${qz.score === n ? 'Parfait, tu es prêt pour l\'évaluation.' : qz.score >= n * 0.7 ? 'Bien ! Revois les questions ratées dans la fiche.' : 'Reprends la fiche de cours, puis recommence.'}</p>
+      <button class="btn" id="qr">Recommencer</button></div>`;
+    $('#qr').onclick = () => { newQuiz(); renderQuiz(); };
+    return;
+  }
+  const it = qz.list[qz.i];
+  $('#view').innerHTML = `
+    <div class="progress">Question ${qz.i + 1} / ${qz.list.length} · Score : ${qz.score}</div>
+    <div class="card">
+      <p class="qtxt">${it.q}</p>
+      <div id="opts">${it.o.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div id="qfb"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px">
+        <button class="btn" id="qn" disabled>${qz.i === qz.list.length - 1 ? 'Voir le score' : 'Question suivante'}</button>
+      </div>
+    </div>`;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (qz.answered) return;
+    qz.answered = true;
+    const i = +b.dataset.i, ok = i === it.c;
+    if (ok) qz.score++;
+    document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; if (j === it.c) x.classList.add('good'); else if (j === i) x.classList.add('bad'); });
+    $('#qfb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><b class="t">${ok ? 'Exact !' : 'Pas tout à fait.'}</b>${it.e}</div>`;
+    $('#qn').disabled = false;
+  });
+  $('#qn').onclick = () => { qz.answered = false; if (qz.i === qz.list.length - 1) qz.done = true; else qz.i++; renderQuiz(); };
+}
+
+/* ---------- ENTRAÎNEMENT (exercices générés) ---------- */
+function build(q, correct, cands, e){
+  const seen = new Set([correct]), opts = [correct];
+  for (const c of shuffle(cands)) { if (opts.length >= 4) break; if (!seen.has(c)) { seen.add(c); opts.push(c); } }
+  const o = shuffle(opts);
+  return { q, o, c: o.indexOf(correct), e };
+}
+const nz = a => { let v; do { v = rnd(-a, a); } while (v === 0); return v; };
+/* trinôme au hasard : α ∈ {1, 1, 2, −1}, b, c */
+function randTri(){ return [pick([1, 1, 1, 2, -1]), nz(5), rnd(-6, 6)]; }
+const ev = (a, b, c, x) => a * x * x + b * x + c;
+function genLim(){
+  const k = nz(5), t = rnd(0, 2);
+  if (t === 0) {
+    const k2 = k * k;
+    return build(`Pour x ≠ 0, f(x) = ${F(`(x ${k < 0 ? '−' : '+'} ${Math.abs(k)})² − ${k2}`, 'x')}. Que vaut ${LIM('x')} f(x) ?`, num(2 * k), [num(k), num(k2), '0', num(-2 * k), '+∞'],
+      `(x ${k < 0 ? '−' : '+'} ${Math.abs(k)})² − ${k2} = x² ${2 * k < 0 ? '−' : '+'} ${Math.abs(2 * k)}x = x(x ${2 * k < 0 ? '−' : '+'} ${Math.abs(2 * k)}). Donc f(x) = x ${2 * k < 0 ? '−' : '+'} ${Math.abs(2 * k)}, qui tend vers ${num(2 * k)}.`);
+  }
+  if (t === 1) {
+    const a = pick([1, 2, 3, -1]);
+    return build(`Pour x ≠ 0, f(x) = ${F(tri(a, k, 0), 'x')}. Que vaut ${LIM('x')} f(x) ?`, num(k), [num(a), '0', num(-k), '+∞', num(a + k)],
+      `On factorise par x : ${tri(a, k, 0)} = x(${tri(0, a, k)}). Donc f(x) = ${tri(0, a, k)}, qui tend vers ${num(k)}.`);
+  }
+  const c = pick([1, 2, 3, 5]);
+  return build(`Que vaut ${LIM('x')} ${F(c, 'x²')} ?`, '+∞', ['0', num(c), '−∞', '1'],
+    `x² est positif et tout petit, donc ${F(c, 'x²')} devient de plus en plus grand : la limite est +∞.`);
+}
+function genTaux(){
+  const [a, b, c] = randTri(), x = rnd(-3, 3);
+  const p = 2 * a * x + b;
+  return build(`f(x) = ${tri(a, b, c)}. Pour h ≠ 0, ${TAUX(num(x))} se simplifie en :`, lin(p, a),
+    [lin(p, -a), lin(-p, a), lin(p + a, a), lin(a * x + b, a), lin(p, 2 * a), lin(ev(a, b, c, x), a), num(p)],
+    `On développe f(${num(x)} + h) − f(${num(x)}) : les termes sans h s'annulent et il reste ${h2(p, a)}. On factorise par h : h(${lin(p, a)}), puis on simplifie par h : <b>${lin(p, a)}</b>.`);
+}
+/* p·h + α·h² écrit proprement */
+function h2(p, a){
+  const sq = (Math.abs(a) === 1 ? '' : num(Math.abs(a))) + 'h²';
+  if (p === 0) return (a < 0 ? '−' : '') + sq;
+  return lin(0, p) + (a < 0 ? ' − ' : ' + ') + sq;
+}
+function genDer(){
+  const [a, b, c] = randTri(), x = rnd(-3, 3);
+  const p = 2 * a * x + b;
+  return build(`f(x) = ${tri(a, b, c)}. On a trouvé ${TAUX(num(x))} = ${lin(p, a)}. Que vaut f′(${num(x)}) ?`, num(p),
+    [num(a), num(p + a), lin(p, a), num(-p), num(ev(a, b, c, x)), num(p - a), num(2 * p || 1), num(p + 1)],
+    `${LIM()} (${lin(p, a)}) = ${num(p)} + ${par(a)} × 0 = ${num(p)}. Donc f′(${num(x)}) = ${num(p)}.`);
+}
+function genTan(){
+  if (Math.random() < .5) {
+    const x = nz(4), fa = rnd(-6, 6), m = nz(5), p = fa - m * x;
+    return build(`On sait que f(${num(x)}) = ${num(fa)} et f′(${num(x)}) = ${num(m)}. Équation de la tangente au point d'abscisse ${num(x)} :`, droite(m, p),
+      [droite(m, fa + m * x), droite(fa, m - fa * x), droite(m, fa), droite(-m, fa + m * x), droite(m, p + 2 * m), droite(m + 1, p), droite(m, p - 1), droite(-m, p)],
+      `y = f′(a)(x − a) + f(a) = ${cf(m)}(x ${x < 0 ? '+' : '−'} ${Math.abs(x)}) + ${par(fa)} = ${droite(m, -m * x).slice(4)} ${fa < 0 ? '−' : '+'} ${Math.abs(fa)}, soit <b>${droite(m, p)}</b>.`);
+  }
+  const [a, b, c] = randTri(), x = rnd(-2, 2), m = 2 * a * x + b, fa = ev(a, b, c, x), p = fa - m * x;
+  return build(`f(x) = ${tri(a, b, c)}. On a trouvé f′(${num(x)}) = ${num(m)}. Équation de la tangente au point d'abscisse ${num(x)} :`, droite(m, p),
+    [droite(m, fa), droite(m, fa + m * x), droite(fa, p), droite(m, c), droite(m + a, p), droite(m, p + 1), droite(-m, p), droite(m - 1, p)],
+    `f(${num(x)}) = ${num(fa)}. y = ${cf(m)}(x ${x < 0 ? '+' : '−'} ${Math.abs(x)}) + ${par(fa)}, soit <b>${droite(m, p)}</b>.`.replace('(x − 0)', 'x').replace('(x + 0)', 'x'));
+}
+/* lecture graphique d'un nombre dérivé */
+function genGraph(){
+  const k = pick([1, -1, 0.5, -0.5]), d = rnd(-2, 2), a = rnd(-2, 2), Ay = rnd(-2, 2);
+  const p = a - d, q = Ay - k * d * d, m = 2 * k * d;
+  const f = x => k * (x - p) ** 2 + q;
+  const U = 22, O = 132, X = x => O + x * U, Y = y => O - y * U;
+  let s = `<div class="graphbox" style="max-width:300px"><svg viewBox="0 0 264 264"><defs><clipPath id="cg"><rect width="264" height="264"/></clipPath></defs><g clip-path="url(#cg)">`;
+  for (let i = -6; i <= 6; i++) s += `<line class="gridl" x1="${X(i)}" y1="0" x2="${X(i)}" y2="264"/><line class="gridl" x1="0" y1="${Y(i)}" x2="264" y2="${Y(i)}"/>`;
+  s += `<line class="ax" x1="0" y1="${O}" x2="264" y2="${O}"/><line class="ax" x1="${O}" y1="0" x2="${O}" y2="264"/><text class="lbl" x="${X(1) - 3}" y="${O + 14}">1</text><text class="lbl" x="${O + 4}" y="${Y(1) + 4}">1</text>`;
+  let path = ''; for (let i = 0; i <= 200; i++) { const x = -6.5 + 13 * i / 200; path += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1); }
+  s += `<path class="curve" d="${path}"/><line class="tan" x1="${X(-7)}" y1="${Y(Ay + m * (-7 - a))}" x2="${X(7)}" y2="${Y(Ay + m * (7 - a))}"/>`;
+  s += `<circle class="ptA" cx="${X(a)}" cy="${Y(Ay)}" r="5"/><text class="lblb" x="${X(a) - 16}" y="${Y(Ay) - 7}">A</text></g></svg></div>`;
+  const e = m === 0 ? `La tangente en A est horizontale : sa pente est nulle, donc f′(${num(a)}) = 0.`
+    : `Depuis A(${num(a)} ; ${num(Ay)}), on avance de 1 vers la droite : la tangente ${m > 0 ? 'monte' : 'descend'} de ${num(Math.abs(m))}. Donc f′(${num(a)}) = ${num(m)}.`;
+  return build(`La droite verte est la tangente à la courbe de f au point A. Lire <b>f′(${num(a)})</b>.${s}`, num(m),
+    [num(-m), num(m + 1), num(m - 1), num(Ay), num(a), num(2 * m || 2)], e);
+}
+function genAbs(){
+  const t = rnd(0, 2);
+  if (t === 0) {
+    const x = nz(9), y = nz(9);
+    const r = Math.abs(x) + Math.abs(y);
+    return build(`Calculer |${num(x)}| + |${num(y)}|.`, num(r), [num(x + y), num(-r), num(Math.abs(x + y)), num(Math.abs(x) - Math.abs(y)), num(r + 1), num(r - 2), num(r + 2)],
+      `|${num(x)}| = ${num(Math.abs(x))} et |${num(y)}| = ${num(Math.abs(y))}, donc la somme vaut ${num(r)}.`);
+  }
+  if (t === 1) {
+    const x = nz(8), y = nz(8);
+    const r = Math.abs(x - y);
+    return build(`Calculer |${num(x)} − ${par(y)}|.`, num(r), [num(x - y), num(-r), num(Math.abs(x) - Math.abs(y)), num(Math.abs(x) + Math.abs(y)), num(x + y), num(r + 1), num(r + 2)],
+      `${num(x)} − ${par(y)} = ${num(x - y)}, et |${num(x - y)}| = ${num(r)}.`);
+  }
+  const pos = Math.random() < .5;
+  return build(`Pour f(x) = |x| et h ${pos ? '> 0' : '< 0'}, le taux ${F('f(0+h) − f(0)', 'h')} vaut :`, pos ? '1' : '−1', [pos ? '−1' : '1', '0', 'h', '+∞'],
+    `${F('|h|', 'h')} avec ${pos ? `h > 0 : |h| = h, donc ${F('h', 'h')} = 1` : `h < 0 : |h| = −h, donc ${F('−h', 'h')} = −1`}. Comme le résultat dépend du signe de h, |x| n'est pas dérivable en 0.`);
+}
+const GENS = { lim: ['Limites en 0', genLim], taux: ['Taux d\'accroissement', genTaux], der: ['Nombre dérivé', genDer], graph: ['Lecture graphique', genGraph], tan: ['Équation de tangente', genTan], abs: ['Valeur absolue', genAbs], mix: ['Tout mélangé', null] };
+let tr = { type: store.get('type', 'mix'), ex: null, answered: false, ok: store.get('ok', 0), tot: store.get('tot', 0) };
+function newEx(){
+  const key = tr.type === 'mix' ? pick(['lim', 'taux', 'der', 'graph', 'tan', 'abs', 'graph', 'tan']) : tr.type;
+  tr.ex = GENS[key][1](); tr.ex.kind = GENS[key][0]; tr.answered = false;
+}
+function renderTrain(){
+  if (!tr.ex) newEx();
+  const it = tr.ex;
+  $('#view').innerHTML = `
+    <div class="row" style="margin-bottom:12px"><div class="seg">${Object.entries(GENS).map(([k, [l]]) => `<button data-k="${k}" aria-pressed="${tr.type === k}">${l}</button>`).join('')}</div></div>
+    <div class="progress">${it.kind} · Réussis : ${tr.ok} / ${tr.tot} <button class="btn ghost small" id="rz" style="margin-left:8px;padding:2px 10px;font-size:12px">remettre à 0</button></div>
+    <div class="card">
+      <div class="qtxt">${it.q}</div>
+      <div>${it.o.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div id="tfb"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="tn" ${tr.answered ? '' : 'disabled'}>Exercice suivant</button></div>
+    </div>
+    <p class="muted center" style="font-size:14px">Les exercices sont tirés au hasard : il y en a à l'infini. Cherche sur un brouillon avant de cliquer !</p>`;
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { tr.type = b.dataset.k; store.set('type', tr.type); newEx(); renderTrain(); });
+  $('#rz').onclick = () => { tr.ok = 0; tr.tot = 0; store.set('ok', 0); store.set('tot', 0); renderTrain(); };
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (tr.answered) return;
+    tr.answered = true;
+    const i = +b.dataset.i, ok = i === it.c;
+    tr.tot++; if (ok) tr.ok++;
+    store.set('ok', tr.ok); store.set('tot', tr.tot);
+    document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; if (j === it.c) x.classList.add('good'); else if (j === i) x.classList.add('bad'); });
+    $('#tfb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><b class="t">${ok ? 'Exact !' : 'Pas tout à fait.'}</b>${it.e}</div>`;
+    $('#tn').disabled = false;
+    document.querySelector('.progress').firstChild.textContent = `${it.kind} · Réussis : ${tr.ok} / ${tr.tot} `;
+  });
+  $('#tn').onclick = () => { newEx(); renderTrain(); };
+}
+
+/* ---------- onglets ---------- */
+const VIEWS = { fiche: renderFiche, anim: renderAnim, flash: renderFlash, quiz: renderQuiz, train: renderTrain };
+function show(tab){
+  if (!VIEWS[tab]) tab = 'fiche';
+  document.querySelectorAll('.tab[data-tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tab));
+  store.set('tab', tab);
+  VIEWS[tab]();
+}
+document.querySelectorAll('.tab[data-tab]').forEach(t => t.onclick = () => show(t.dataset.tab));
+show(store.get('tab', 'fiche'));
+</script>
+</body>
+</html>
