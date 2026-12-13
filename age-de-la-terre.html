@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'âge de la Terre — Enseignement scientifique</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F3EC;--card:#fff;--ink:#1D2733;--muted:#5B6776;--line:#D9DEE6;--accent:#2457A6;--accent-soft:#E3EBF8;
+  --ok:#2E7D4F;--ok-soft:#E4F2E9;--ko:#B3363B;--ko-soft:#F8E1E2;
+  --c1:#7A5BA6;--c2:#B7791F;--c3:#2E7D4F}
+@media (prefers-color-scheme:dark){:root{--bg:#11161D;--card:#19212B;--ink:#E6EAEF;--muted:#9AA6B4;--line:#2D3946;--accent:#7EA6EE;--accent-soft:#1E2B40;
+  --ok:#6FCB94;--ok-soft:#1C3328;--ko:#F08A8F;--ko-soft:#3A2124;--c1:#B9A0DA;--c2:#E2B15C;--c3:#6FCB94}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:16px;line-height:1.5;padding:20px 14px 80px;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto}
+.top{font-size:14px}.top a{color:var(--accent)}
+h1{font-family:'Fraunces',serif;font-size:clamp(30px,7vw,44px);margin:8px 0 4px;line-height:1.05}
+.sub{color:var(--muted);margin:0 0 16px}
+nav{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;margin-bottom:12px;overflow-x:auto}
+nav button{flex:1 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px;cursor:pointer;min-height:44px}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}.panel.on{display:block}
+h2{font-family:'Fraunces',serif;font-size:24px;margin:6px 0 6px}
+.lede{color:var(--muted);font-size:15px;margin:0 0 14px}
+.btn{appearance:none;border:none;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:46px}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.ok{background:var(--ok)}.btn.ko{background:var(--ko)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px;margin:14px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:6px 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* frise */
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid var(--line)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+.ev::before{content:"";position:absolute;left:-31px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.ev .h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev .n{font-family:'Fraunces',serif;font-size:20px;font-weight:700}
+.ev .d{font-weight:700;color:var(--c)}
+.ev .i{font-size:22px;margin-left:auto}
+.ev .f{margin-top:6px;font-size:15px}
+.ev .f b{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.hide .ev:not(.shown) .f .v{filter:blur(6px);user-select:none}
+.hide .ev:not(.shown) .d{filter:blur(5px)}
+/* cartes */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:19px}
+.card .q{font-weight:700}
+.card .a{margin-top:16px;color:var(--ok);font-weight:700;display:none}
+.card.flip .a{display:block}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:14px}
+.prog{font-size:14px;color:var(--muted)}
+/* ordre */
+.pool,.done{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.done{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:10px;margin:10px 0}
+.tag{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.tag.good{border-color:var(--ok);background:var(--ok-soft)}
+.tag.bad{border-color:var(--ko);background:var(--ko-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* quiz */
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.qtxt{font-size:18px;font-weight:700;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{appearance:none;text-align:left;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15.5px;padding:12px 14px;border-radius:10px;cursor:pointer;min-height:48px}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.fb{margin-top:12px;font-size:15px;display:none}
+.fb.on{display:block}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar div{height:100%;background:var(--accent);transition:width .3s}
+.big{font-family:'Fraunces',serif;font-size:52px;font-weight:700;margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">← Révisions de première</a></div>
+  <h1>L'âge de la Terre</h1>
+  <p class="sub">Enseignement scientifique · La frise chronologique, d'Aristote à Darwin</p>
+
+  <nav role="tablist">
+    <button role="tab" data-p="frise" aria-selected="true">📜 Frise</button>
+    <button role="tab" data-p="cartes" aria-selected="false">🃏 Cartes</button>
+    <button role="tab" data-p="ordre" aria-selected="false">🔢 Ordre</button>
+    <button role="tab" data-p="quiz" aria-selected="false">✅ Quiz</button>
+  </nav>
+
+  <!-- FRISE -->
+  <section class="panel on" id="frise">
+    <h2>La frise à connaître</h2>
+    <p class="lede">Pour chaque savant, il faut retenir : sa <b>place dans l'ordre</b>, l'<b>âge de la Terre</b> qu'il propose et la <b>démarche</b> qu'il utilise.</p>
+    <div class="row"><button class="btn ghost" id="hideBtn">🙈 Mode auto-test : cacher les réponses</button></div>
+    <div class="legend"><span><i style="background:var(--c1)"></i>Réflexion philosophique</span><span><i style="background:var(--c2)"></i>Textes religieux (la Bible)</span><span><i style="background:var(--c3)"></i>Démarche scientifique</span></div>
+    <ol class="tl" id="tl"></ol>
+    <div class="note">
+      <b>L'idée à retenir.</b> Kepler, Ussher et Newton utilisent la même source, la Bible : ils trouvent tous environ <b>6 000 ans</b>. À partir de Buffon, les savants s'appuient sur des <b>expériences et des observations de la nature</b> (refroidissement, sédiments, évolution des êtres vivants) : l'âge proposé devient beaucoup plus grand, car ces phénomènes sont très lents.
+    </div>
+    <p class="lede">Les 3 savants suivants seront vus en cours lundi.</p>
+  </section>
+
+  <!-- CARTES -->
+  <section class="panel" id="cartes">
+    <h2>Flashcards</h2>
+    <p class="lede">Lis la question, réponds dans ta tête, puis touche la carte pour vérifier. Les cartes « À revoir » reviennent.</p>
+    <div class="prog" id="cProg"></div>
+    <div class="card" id="card"><div class="q" id="cQ"></div><div class="a" id="cA"></div><small id="cHint">Touche pour voir la réponse</small></div>
+    <div class="row" id="cBtns" style="justify-content:center;visibility:hidden">
+      <button class="btn ko" id="cKo">🔁 À revoir</button>
+      <button class="btn ok" id="cOk">✔ Je savais</button>
+    </div>
+  </section>
+
+  <!-- ORDRE -->
+  <section class="panel" id="ordre">
+    <h2>Remets dans l'ordre</h2>
+    <p class="lede">Touche les savants du <b>plus ancien</b> au <b>plus récent</b>. La date s'affiche quand c'est juste.</p>
+    <div class="done" id="oDone"></div>
+    <div class="pool" id="oPool"></div>
+    <p id="oMsg" class="prog"></p>
+    <div class="row"><button class="btn ghost" id="oNew">↻ Recommencer</button></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz">
+    <h2>Quiz — 12 questions</h2>
+    <div id="qStart">
+      <p class="lede">Des questions sur l'ordre, les dates, les âges et les démarches, tirées au hasard. Correction immédiate.</p>
+      <p class="prog" id="qBest"></p>
+      <button class="btn" id="qGo">Commencer</button>
+    </div>
+    <div id="qRun" hidden>
+      <div class="prog" id="qProg"></div><div class="bar"><div id="qBar"></div></div>
+      <div class="qbox"><p class="qtxt" id="qT"></p><div class="opts" id="qO"></div><div class="fb" id="qF"></div></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn" id="qNext" hidden>Suivant →</button></div>
+    </div>
+    <div id="qEnd" hidden style="text-align:center">
+      <p class="lede">Ton score</p><div class="big" id="qScore"></div><p id="qMsg"></p>
+      <div class="row" style="justify-content:center"><button class="btn" id="qAgain">Rejouer</button></div>
+      <div id="qErr" style="text-align:left"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const S=[
+ {n:"Aristote",d:"350 av. J.-C.",i:"🏛️",c:1,age:"Pas d'âge : la Terre n'a ni début ni fin",ageC:"pas d'âge (ni début ni fin)",dem:"Vision cyclique des événements terrestres : ils n'ont ni début ni fin",demC:"une vision cyclique des événements terrestres"},
+ {n:"Kepler",d:"1596",i:"📜",c:2,age:"Création de la Terre vers 3993 av. J.-C.",ageC:"une création vers 3993 av. J.-C.",dem:"Textes bibliques et calculs chronologiques",demC:"les textes bibliques et des calculs chronologiques"},
+ {n:"Ussher",d:"1650",i:"📖",c:2,age:"Création en 4004 av. J.-C.",ageC:"une création en 4004 av. J.-C.",dem:"S'appuie sur la Bible et étudie la généalogie des personnages",demC:"la généalogie des personnages de la Bible"},
+ {n:"Newton",d:"vers 1700",i:"🔭",c:2,age:"Création en 3998 av. J.-C.",ageC:"une création en 3998 av. J.-C.",dem:"Calculs bibliques et observations astronomiques",demC:"des calculs bibliques et des observations astronomiques"},
+ {n:"Buffon",d:"vers 1770",i:"🔥",c:3,age:"Environ 92 000 ans",ageC:"environ 92 000 ans",dem:"Pense que la Terre était au départ une boule de roche en fusion ; expérience avec des boulets de fer chauffés pour étudier leur refroidissement",demC:"une expérience de refroidissement de boulets de fer chauffés"},
+ {n:"Lyell",d:"1830",i:"🪨",c:3,age:"De 96 millions à 1,2 milliard d'années",ageC:"de 96 millions à 1,2 milliard d'années",dem:"Étudie les couches de sédiments et utilise leur vitesse de dépôt pour estimer le temps de leur formation",demC:"l'étude des couches de sédiments et de leur vitesse de dépôt"},
+ {n:"Darwin",d:"1859",i:"🐢",c:3,age:"Plus de 300 millions d'années",ageC:"plus de 300 millions d'années",dem:"Développe la théorie de l'évolution des espèces : l'évolution nécessite énormément de temps",demC:"la théorie de l'évolution des espèces"}
+];
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* onglets */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  window.scrollTo({top:0});
+});
+
+/* frise */
+$('tl').innerHTML=S.map((s,k)=>`<li class="ev" style="--c:var(--c${s.c})" data-k="${k}">
+  <div class="h"><span class="n">${k+1}. ${s.n}</span><span class="d">${s.d}</span><span class="i">${s.i}</span></div>
+  <div class="f"><b>Âge de la Terre</b><span class="v">${s.age}</span></div>
+  <div class="f"><b>Démarche</b><span class="v">${s.dem}</span></div></li>`).join('');
+let hidden=false;
+$('hideBtn').onclick=()=>{hidden=!hidden;$('tl').classList.toggle('hide',hidden);document.querySelectorAll('.ev').forEach(e=>e.classList.remove('shown'));
+  $('hideBtn').textContent=hidden?'👀 Tout afficher':'🙈 Mode auto-test : cacher les réponses';};
+$('tl').onclick=e=>{const ev=e.target.closest('.ev');if(ev&&hidden)ev.classList.toggle('shown');};
+
+/* cartes */
+function makeCards(){const c=[];S.forEach((s,k)=>{
+  c.push({q:`Quel âge de la Terre propose ${s.n} ?`,a:s.age});
+  c.push({q:`Quelle démarche utilise ${s.n} ?`,a:s.dem});
+  c.push({q:`À quelle date situe-t-on ${s.n} sur la frise ?`,a:`${s.d} (${k+1}ᵉ sur la frise)`});
+  c.push({q:`Qui propose : « ${s.age} » ?`,a:s.n});
+});
+c.push({q:"Pourquoi Kepler, Ussher et Newton trouvent-ils des âges très proches ?",a:"Ils utilisent tous la même source : la Bible (≈ 6 000 ans)."});
+c.push({q:"Quel est le premier savant de la frise à utiliser une expérience ?",a:"Buffon (boulets de fer chauffés)"});
+return shuffle(c);}
+let deck=makeCards(),cur=0,known=0,total=deck.length;
+function showCard(){
+  if(!deck.length){$('cQ').textContent='🎉 Bravo, tu as révisé toutes les cartes !';$('cA').textContent='';$('cHint').innerHTML='<button class="btn" id="cRe">Recommencer</button>';
+    $('card').classList.remove('flip');$('cBtns').style.visibility='hidden';$('cProg').textContent='';$('cRe').onclick=e=>{e.stopPropagation();deck=makeCards();total=deck.length;known=0;showCard();};return;}
+  const c=deck[0];$('cQ').textContent=c.q;$('cA').textContent=c.a;$('cHint').textContent='Touche pour voir la réponse';
+  $('card').classList.remove('flip');$('cBtns').style.visibility='hidden';
+  $('cProg').textContent=`Cartes sues : ${known} / ${total} · restantes : ${deck.length}`;
+}
+$('card').onclick=()=>{if(!deck.length)return;$('card').classList.add('flip');$('cHint').textContent='';$('cBtns').style.visibility='visible';};
+$('cOk').onclick=()=>{deck.shift();known++;showCard();};
+$('cKo').onclick=()=>{const c=deck.shift();deck.splice(Math.min(3,deck.length),0,c);showCard();};
+showCard();
+
+/* ordre */
+let oNext=0,oErr=0;
+function newOrder(){oNext=0;oErr=0;$('oDone').innerHTML='';$('oMsg').textContent='';
+  $('oPool').innerHTML=shuffle(S.map((s,k)=>k)).map(k=>`<button class="tag" data-k="${k}">${S[k].i} ${S[k].n}</button>`).join('');}
+$('oPool').onclick=e=>{const b=e.target.closest('.tag');if(!b)return;const k=+b.dataset.k;
+  if(k===oNext){b.remove();const g=document.createElement('span');g.className='tag good';g.textContent=`${k+1}. ${S[k].n} · ${S[k].d}`;$('oDone').appendChild(g);oNext++;
+    if(oNext===S.length)$('oMsg').innerHTML=oErr?`✅ Terminé avec ${oErr} erreur${oErr>1?'s':''}. Recommence pour faire un sans-faute !`:'🏆 Sans-faute ! Tu connais l\'ordre.';}
+  else{oErr++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('oMsg').textContent=`Non : avant ${S[k].n}, il y a un autre savant.`;}};
+$('oNew').onclick=newOrder;newOrder();
+
+/* quiz */
+const fixed=[
+ {q:"Pour Aristote, les événements terrestres…",good:"suivent un cycle sans début ni fin",bad:["ont commencé il y a 6 000 ans","ont commencé par une boule en fusion","dépendent de la vitesse des sédiments"],ex:"Aristote a une vision cyclique : la Terre n'a pas d'âge."},
+ {q:"Quelle source commune utilisent Kepler, Ussher et Newton ?",good:"La Bible",bad:["Les sédiments","Des boulets de fer","Les fossiles"],ex:"Ils datent la création à partir des textes bibliques : environ 4000 av. J.-C."},
+ {q:"Buffon pense qu'au départ la Terre était…",good:"une boule de roche en fusion",bad:["une boule de glace","un océan","un nuage de gaz froid"],ex:"D'où son expérience : il chauffe des boulets de fer et mesure leur refroidissement."},
+ {q:"Pourquoi Darwin a-t-il besoin d'une Terre très ancienne ?",good:"Parce que l'évolution des espèces nécessite énormément de temps",bad:["Parce que la Bible l'indique","Parce que les boulets refroidissent lentement","Parce que les étoiles sont lointaines"],ex:"L'évolution est très lente : il faut plus de 300 millions d'années."},
+ {q:"Qui est le premier savant de la frise à réaliser une expérience ?",good:"Buffon",bad:["Newton","Kepler","Lyell"],ex:"Vers 1770, Buffon fait chauffer des boulets de fer pour étudier leur refroidissement."},
+ {q:"Comment évolue l'âge de la Terre proposé, d'Ussher à Darwin ?",good:"Il augmente énormément",bad:["Il diminue","Il reste à peu près le même","Il augmente puis diminue"],ex:"≈ 6 000 ans → 92 000 ans → des centaines de millions d'années."}
+];
+function genQ(){
+  const qs=[];const ks=shuffle(S.map((s,k)=>k));
+  const others=(k,f)=>shuffle(S.filter((s,j)=>j!==k).map(s=>s[f])).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+  ks.slice(0,2).forEach(k=>qs.push({q:`Quel âge de la Terre propose ${S[k].n} ?`,good:S[k].ageC,bad:others(k,'ageC'),ex:`${S[k].n} (${S[k].d}) : ${S[k].age}.`}));
+  ks.slice(2,4).forEach(k=>qs.push({q:`Quelle démarche utilise ${S[k].n} ?`,good:S[k].demC,bad:others(k,'demC'),ex:`${S[k].n} : ${S[k].dem}.`}));
+  ks.slice(4,6).forEach(k=>qs.push({q:`Quel savant propose ${S[k].ageC} ?`,good:S[k].n,bad:others(k,'n'),ex:`C'est ${S[k].n}, ${S[k].d}.`}));
+  ks.slice(6,7).forEach(k=>qs.push({q:`À quelle date situe-t-on ${S[k].n} ?`,good:S[k].d,bad:others(k,'d'),ex:`${S[k].n} : ${S[k].d}.`}));
+  // ordre : qui vient juste après X ?
+  const a=Math.floor(Math.random()*(S.length-1));
+  qs.push({q:`Sur la frise, quel savant vient juste après ${S[a].n} ?`,good:S[a+1].n,bad:shuffle(S.filter((x,j)=>j!==a&&j!==a+1).map(x=>x.n)).slice(0,3),ex:`Ordre : ${S.map(s=>s.n).join(' → ')}.`});
+  return shuffle(qs.concat(shuffle(fixed).slice(0,4))).slice(0,12);
+}
+let Q=[],qi=0,sc=0,errs=[];
+function showBest(){const b=store.get('ageTerreBest');$('qBest').textContent=b?`Meilleur score : ${b} / 12`:'';}
+function startQ(){Q=genQ();qi=0;sc=0;errs=[];$('qStart').hidden=true;$('qEnd').hidden=true;$('qRun').hidden=false;showQ();}
+function showQ(){const q=Q[qi];$('qProg').textContent=`Question ${qi+1} / ${Q.length} · score ${sc}`;$('qBar').style.width=(qi/Q.length*100)+'%';
+  $('qT').textContent=q.q;$('qF').className='fb';$('qNext').hidden=true;
+  $('qO').innerHTML=shuffle([q.good,...q.bad]).map(o=>`<button class="opt">${o}</button>`).join('');
+  $('qO').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if($('qNext').hidden===false)return;
+    const ok=b.textContent===q.good;if(ok)sc++;else errs.push(q);
+    $('qO').querySelectorAll('.opt').forEach(x=>{if(x.textContent===q.good)x.classList.add('good');else if(x===b)x.classList.add('bad');x.disabled=true;});
+    $('qF').innerHTML=(ok?'✅ <b>Exact.</b> ':'❌ <b>Non.</b> ')+q.ex;$('qF').className='fb on';$('qNext').hidden=false;$('qNext').focus();
+  });}
+$('qNext').onclick=()=>{qi++;if(qi<Q.length)showQ();else endQ();};
+function endQ(){$('qRun').hidden=true;$('qEnd').hidden=false;$('qScore').textContent=`${sc} / ${Q.length}`;
+  $('qMsg').textContent=sc===12?'🏆 Parfait, tu es prêt pour le test !':sc>=9?'👍 Très bien, revois les erreurs ci-dessous.':'Relis la frise en mode auto-test, puis rejoue.';
+  const b=+(store.get('ageTerreBest')||0);if(sc>b)store.set('ageTerreBest',sc);
+  $('qErr').innerHTML=errs.length?'<h2 style="font-size:19px">À revoir</h2>'+errs.map(q=>`<div class="note"><b>${q.q}</b><br>→ ${q.good}</div>`).join(''):'';}
+$('qGo').onclick=startQ;$('qAgain').onclick=startQ;showBest();
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return;
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>
