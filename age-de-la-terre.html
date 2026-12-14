@@ -76,7 +76,7 @@ h2{font-family:'Fraunces',serif;font-size:24px;margin:6px 0 6px}
 <div class="wrap">
   <div class="top"><a href="index.html">← Révisions de première</a></div>
   <h1>L'âge de la Terre</h1>
-  <p class="sub">Enseignement scientifique · La frise chronologique, d'Aristote à Darwin</p>
+  <p class="sub">Enseignement scientifique · La frise chronologique, d'Aristote à Patterson</p>
 
   <nav role="tablist">
     <button role="tab" data-p="frise" aria-selected="true">📜 Frise</button>
@@ -93,9 +93,8 @@ h2{font-family:'Fraunces',serif;font-size:24px;margin:6px 0 6px}
     <div class="legend"><span><i style="background:var(--c1)"></i>Réflexion philosophique</span><span><i style="background:var(--c2)"></i>Textes religieux (la Bible)</span><span><i style="background:var(--c3)"></i>Démarche scientifique</span></div>
     <ol class="tl" id="tl"></ol>
     <div class="note">
-      <b>L'idée à retenir.</b> Kepler, Ussher et Newton utilisent la même source, la Bible : ils trouvent tous environ <b>6 000 ans</b>. À partir de Buffon, les savants s'appuient sur des <b>expériences et des observations de la nature</b> (refroidissement, sédiments, évolution des êtres vivants) : l'âge proposé devient beaucoup plus grand, car ces phénomènes sont très lents.
+      <b>L'idée à retenir.</b> Kepler, Ussher et Newton utilisent la même source, la Bible : ils trouvent tous environ <b>6 000 ans</b>. À partir de Buffon, les savants s'appuient sur des <b>expériences et des observations de la nature</b> (refroidissement, sédiments, évolution des êtres vivants) : l'âge proposé devient beaucoup plus grand, car ces phénomènes sont très lents. Kelvin et Joly utilisent des méthodes physiques mais trouvent un âge trop faible. C'est la <b>radioactivité</b> qui permet à Patterson de donner l'âge actuel : <b>4,55 milliards d'années</b>.
     </div>
-    <p class="lede">Les 3 savants suivants seront vus en cours lundi.</p>
   </section>
 
   <!-- CARTES -->
@@ -149,7 +148,10 @@ const S=[
  {n:"Newton",d:"vers 1700",i:"🔭",c:2,age:"Création en 3998 av. J.-C.",ageC:"une création en 3998 av. J.-C.",dem:"Calculs bibliques et observations astronomiques",demC:"des calculs bibliques et des observations astronomiques"},
  {n:"Buffon",d:"vers 1770",i:"🔥",c:3,age:"Environ 92 000 ans",ageC:"environ 92 000 ans",dem:"Pense que la Terre était au départ une boule de roche en fusion ; expérience avec des boulets de fer chauffés pour étudier leur refroidissement",demC:"une expérience de refroidissement de boulets de fer chauffés"},
  {n:"Lyell",d:"1830",i:"🪨",c:3,age:"De 96 millions à 1,2 milliard d'années",ageC:"de 96 millions à 1,2 milliard d'années",dem:"Étudie les couches de sédiments et utilise leur vitesse de dépôt pour estimer le temps de leur formation",demC:"l'étude des couches de sédiments et de leur vitesse de dépôt"},
- {n:"Darwin",d:"1859",i:"🐢",c:3,age:"Plus de 300 millions d'années",ageC:"plus de 300 millions d'années",dem:"Développe la théorie de l'évolution des espèces : l'évolution nécessite énormément de temps",demC:"la théorie de l'évolution des espèces"}
+ {n:"Darwin",d:"1859",i:"🐢",c:3,age:"Plus de 300 millions d'années",ageC:"plus de 300 millions d'années",dem:"Développe la théorie de l'évolution des espèces : l'évolution nécessite énormément de temps",demC:"la théorie de l'évolution des espèces"},
+ {n:"Kelvin",d:"1862",i:"🌡️",c:3,age:"Entre 20 et 400 millions d'années",ageC:"entre 20 et 400 millions d'années",dem:"Calcule le temps de refroidissement d'une Terre au départ en fusion, avec les lois de la conduction thermique",demC:"le calcul du refroidissement de la Terre par conduction thermique"},
+ {n:"Joly",d:"1899",i:"🌊",c:3,age:"Environ 100 millions d'années",ageC:"environ 100 millions d'années",dem:"Mesure la salinité des océans et la quantité de sel apportée chaque année par les fleuves",demC:"la salinité des océans et l'apport de sel par les fleuves"},
+ {n:"Patterson",d:"1956",i:"☢️",c:3,age:"4,55 milliards d'années (âge actuel)",ageC:"4,55 milliards d'années",dem:"Radioactivité : datation de météorites par radiochronologie (plomb)",demC:"la radioactivité (datation de météorites)"}
 ];
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -212,7 +214,10 @@ const fixed=[
  {q:"Buffon pense qu'au départ la Terre était…",good:"une boule de roche en fusion",bad:["une boule de glace","un océan","un nuage de gaz froid"],ex:"D'où son expérience : il chauffe des boulets de fer et mesure leur refroidissement."},
  {q:"Pourquoi Darwin a-t-il besoin d'une Terre très ancienne ?",good:"Parce que l'évolution des espèces nécessite énormément de temps",bad:["Parce que la Bible l'indique","Parce que les boulets refroidissent lentement","Parce que les étoiles sont lointaines"],ex:"L'évolution est très lente : il faut plus de 300 millions d'années."},
  {q:"Qui est le premier savant de la frise à réaliser une expérience ?",good:"Buffon",bad:["Newton","Kepler","Lyell"],ex:"Vers 1770, Buffon fait chauffer des boulets de fer pour étudier leur refroidissement."},
- {q:"Comment évolue l'âge de la Terre proposé, d'Ussher à Darwin ?",good:"Il augmente énormément",bad:["Il diminue","Il reste à peu près le même","Il augmente puis diminue"],ex:"≈ 6 000 ans → 92 000 ans → des centaines de millions d'années."}
+ {q:"Comment évolue l'âge de la Terre proposé, d'Ussher à Patterson ?",good:"Il augmente énormément",bad:["Il diminue","Il reste à peu près le même","Il augmente puis diminue"],ex:"≈ 6 000 ans → 92 000 ans → des centaines de millions d'années → 4,55 milliards d'années."},
+ {q:"Quelle méthode a permis de trouver l'âge actuel de la Terre ?",good:"La radioactivité (radiochronologie)",bad:["La salinité des océans","Le refroidissement par conduction","La vitesse de dépôt des sédiments"],ex:"En 1956, Patterson date des météorites grâce à la radioactivité : 4,55 milliards d'années."},
+ {q:"Kelvin pense, comme Buffon, que la Terre était au départ…",good:"en fusion, et qu'elle s'est refroidie",bad:["couverte d'océans salés","une boule de glace","formée de sédiments"],ex:"Kelvin calcule le refroidissement par conduction thermique : 20 à 400 millions d'années."},
+ {q:"Joly estime l'âge de la Terre à partir…",good:"du sel des océans apporté par les fleuves",bad:["de boulets de fer chauffés","de la généalogie biblique","des météorites"],ex:"Joly (1899) : environ 100 millions d'années."}
 ];
 function genQ(){
   const qs=[];const ks=shuffle(S.map((s,k)=>k));
