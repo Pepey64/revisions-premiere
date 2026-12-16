@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Healthy Lifestyle &amp; Food Security — Anglais</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥦</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EC;--card:#fff;--card2:#EFEBE1;--ink:#1F2A24;--muted:#5E6A63;--line:#DCD6C8;
+  --accent:#1E6B57;--accent-soft:#DDEFE8;--green:#2F7A4F;--green-soft:#E0F0E6;--ko:#B23A3A;--ko-soft:#F7E1E1;
+  --gold:#B7791F;--gold-soft:#FAEBD0;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121613;--card:#1B211D;--card2:#232B26;--ink:#E7ECE8;--muted:#9DAAA2;--line:#2F3A33;
+  --accent:#7FD0B5;--accent-soft:#1B3830;--green:#76CC98;--green-soft:#1A3326;--ko:#EE8A8A;--ko-soft:#3A1C22;
+  --gold:#E8B45A;--gold-soft:#3A2F1A;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+header{padding:22px 16px 10px;max-width:820px;margin:0 auto}
+.back{font-size:14px;text-decoration:none;color:var(--muted)}
+h1{font-family:'Fraunces',serif;font-size:clamp(28px,6.5vw,44px);line-height:1.05;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0;font-size:15px}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:820px;margin:0 auto;display:flex;gap:6px;padding:10px 16px;overflow-x:auto}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:820px;margin:0 auto;padding:18px 16px 70px}
+section[hidden]{display:none}
+h2{font-family:'Fraunces',serif;font-size:clamp(22px,4.5vw,30px);margin:6px 0 6px;line-height:1.15}
+h3{font-size:19px;margin:20px 0 8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .ok{color:var(--green)}
+.ex{display:block;background:var(--card2);border-radius:8px;padding:8px 12px;margin:6px 0}
+.ex i{display:block;color:var(--muted);font-size:14.5px}
+.k{color:var(--accent);font-weight:700}
+.trap{background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0}
+.trap b.t{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--gold)}
+.formula{font-size:18px;font-weight:700;background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:8px 0;text-align:center}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+ul{padding-left:20px;margin:6px 0} li{margin-bottom:5px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q .n{font-size:12px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.q .s{margin:4px 0 10px;font-size:17.5px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opt{font:inherit;font-size:16px;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{border-color:var(--green);background:var(--green-soft)}
+.opt.bad{border-color:var(--ko);background:var(--ko-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15.5px}
+.fb.good{background:var(--green-soft)} .fb.bad{background:var(--ko-soft)}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;cursor:pointer;min-height:48px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.score{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
+/* flashcards */
+.flash{perspective:1000px;margin:14px 0}
+.fc{position:relative;height:200px;cursor:pointer;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;border:1px solid var(--line)}
+.front{background:var(--card)} .backf{background:var(--accent-soft);transform:rotateY(180deg)}
+.face .w{font-family:'Fraunces',serif;font-size:clamp(24px,6vw,34px);line-height:1.15}
+.face .h{font-size:14px;color:var(--muted);margin-top:10px}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}}
+.vlist td:first-child{font-weight:700}
+input[type=search]{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .big{font-family:'Fraunces',serif;font-size:28px;color:var(--accent);line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.lv{border-radius:10px;padding:10px;font-size:14px;color:#fff}
+.lv b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:560px){.levels{grid-template-columns:1fr 1fr}}
+.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress div{height:100%;background:var(--accent);transition:width .3s}
+.result{text-align:center;padding:24px 16px}
+.result .big{font-family:'Fraunces',serif;font-size:54px;color:var(--accent)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+
+:root{--on:#fff} @media (prefers-color-scheme:dark){:root{--on:#10201A}}
+.tab[aria-selected="true"],.btn{color:var(--on)} .btn.alt{color:var(--ink)} .btn:disabled{opacity:.45;cursor:default}
+.note,.hint{color:var(--muted);font-size:15px;margin:4px 0}
+.gap b{color:var(--accent)} .line{min-height:56px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;margin-bottom:12px}
+textarea,input[type=text]{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:0 0 10px;display:block;min-height:46px}
+.sub-q{border:0;padding:10px 0 0;margin:0} .sub-q .s:empty{display:none} .fb+.btn{margin-top:10px}
+.self{margin-top:10px} .text p{max-width:65ch} .text h3{margin-top:0} s{color:var(--ko)} main{padding-bottom:90px}
+.chip,.opt{min-height:44px} section>ul,.card ul{padding-left:20px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← Révisions de première</a>
+  <h1>Healthy Lifestyle &amp; Food Security</h1>
+  <p class="sub">Vocabulaire du cahier, donner des conseils, documents du cours, fiche corrigée et évaluation blanche. La première partie du chapitre est dans <a href="food-issues-uk.html">Food Issues in the UK</a>.</p>
+</header>
+<nav class="tabs" aria-label="Rubriques"><div class="tabs-in" role="tablist">
+  <button class="tab" role="tab" data-tab="vocab" aria-selected="true">🗂️ Vocabulaire</button>
+  <button class="tab" role="tab" data-tab="gram" aria-selected="false">💬 Conseiller</button>
+  <button class="tab" role="tab" data-tab="docs" aria-selected="false">📄 Documents</button>
+  <button class="tab" role="tab" data-tab="fiche" aria-selected="false">✏️ Fiche corrigée</button>
+  <button class="tab" role="tab" data-tab="exam" aria-selected="false">🎯 Éval blanche</button>
+</div></nav>
+<main>
+<section id="vocab">
+  <h2>Vocabulaire</h2>
+  <p class="lead">Les mots du cahier (orthographe et sens vérifiés) et ceux des trois documents.</p>
+  <div class="chips" id="vMode">
+    <button class="chip" data-m="cards" aria-pressed="true">Cartes</button>
+    <button class="chip" data-m="list" aria-pressed="false">Liste</button>
+    <button class="chip" data-m="test" aria-pressed="false">Test express</button>
+    <button class="chip" data-m="write" aria-pressed="false">Écrire le mot</button>
+  </div>
+  <div class="chips" id="vCat"></div>
+  <div id="vZone"></div>
+  <div class="trap"><b class="t">⚠ À corriger dans le cahier</b><ul>
+    <li><s>get ride of</s> → get <b>rid</b> of &nbsp;·&nbsp; <s>10 Drowning Street</s> → 10 <b>Downing</b> Street (<i>drowning</i> = la noyade)</li>
+    <li><s>World Healthy Organisation</s> → World <b>Health</b> Organization &nbsp;·&nbsp; <s>yougster</s> → yo<b>un</b>gster</li>
+    <li><s>bring up = rise</s> → bring up = <b>raise</b> (élever). <i>Rise</i> = augmenter, sans complément.</li>
+    <li><s>overwhelm = pas bonne</s> → overwhelm = <b>submerger, dépasser</b></li>
+    <li>breakdown = le <b>détail, la répartition</b> (plutôt que « bilan »)</li>
+    <li>drought = la sécheresse (manque de pluie) ; dryness = le fait d'être sec</li>
+  </ul></div>
+</section>
+
+<section id="gram" hidden>
+  <h2>Donner des conseils</h2>
+  <p class="lead">Ces structures servent à l'oral comme à l'écrit. Tout se joue sur la forme du verbe qui suit.</p>
+  <div class="card"><div class="tw"><table>
+    <tr><th>Structure</th><th>Suivie de</th><th>Exemple</th></tr>
+    <tr><td><b>Rather than</b> …, it is better to …</td><td>nom ou <b>V-ing</b>, puis <b>BV</b></td><td>Rather than <b>eating</b> junk food, it is better to <b>eat</b> locally grown fruit.</td></tr>
+    <tr><td><b>Instead of</b> …</td><td>nom ou <b>V-ing</b></td><td>Instead of <b>drinking</b> smoothies, we'd better drink water.</td></tr>
+    <tr><td><b>We should</b></td><td><b>BV</b></td><td>We should <b>eat</b> at least 5 portions of fruit and vegetables every day.</td></tr>
+    <tr><td><b>We'd better</b> (= had better)</td><td><b>BV</b></td><td>We'd better <b>drink</b> water. / We'd better <b>not overeat</b>.</td></tr>
+    <tr><td><b>It is highly recommended</b></td><td><b>(not) to + BV</b></td><td>It is highly recommended <b>not to overeat</b> and <b>not to underexercise</b>.</td></tr>
+  </table></div>
+  <div class="trap"><b class="t">💡 Le truc à retenir</b>Après une <b>préposition</b> (of, about, for…), le verbe prend toujours <b>-ing</b>. Après <b>should</b> et <b>'d better</b>, il n'y a <b>jamais de to</b>.</div>
+  <h3>Expliquer un but, un mécanisme</h3>
+  <ul>
+    <li>an app <b>whose goal is to</b> + BV : une appli dont le but est de…</li>
+    <li>to <b>incite / urge / encourage</b> people <b>to</b> + BV : inciter les gens à…</li>
+    <li>to <b>teach</b> people <b>how to</b> + BV : apprendre aux gens à…</li>
+    <li><b>The better</b> the food is, <b>the higher</b> the score is : plus l'aliment est bon, plus le score est élevé.</li>
+    <li>to <b>make</b> a choice (et pas <s>do</s>) &nbsp;·&nbsp; to <b>advise</b> (verbe, son [z]) ≠ <b>advice</b> (nom, indénombrable, son [s])</li>
+  </ul></div>
+  <h3>Entraînement 1 : choisis la bonne forme</h3><div id="gQ"></div>
+  <h3>Entraînement 2 : remets la phrase dans l'ordre</h3><div id="gO"></div>
+</section>
+
+<section id="docs" hidden>
+  <h2>Les documents du cours</h2>
+  <p class="lead">L'essentiel à savoir redire sans la feuille.</p>
+  <details open><summary>1. Fooducate: an app to track bad fat?</summary>
+    <p><b>Nature:</b> an online article (hellotech.com, 2020) presenting a mobile app.</p>
+    <p><b>What it promotes:</b> an app whose goal is to help people eat more healthily and make healthier choices.</p>
+    <p><b>The name is a pun:</b> <span class="k">food + educate</span>. The app educates people about food.</p>
+    <p><b>How it works:</b></p><ul>
+      <li>you track what you eat and the app gives each item a <b>grade</b>;</li>
+      <li>the less processed the food is, the higher the score is;</li>
+      <li>it tells you if a product contains harmful ingredients;</li>
+      <li>if the grade is low, it suggests healthier alternatives;</li>
+      <li>the paid version is ad-free and gives a breakdown of your intake (proteins, carbs, fibre…).</li></ul>
+  </details>
+  <details open><summary>2. The British Eatwell Guide</summary>
+    <p><b>Nature:</b> a pie chart published by the British health authorities. <b>Goal:</b> to advise people on a <span class="k">balanced diet</span> that is healthier and more sustainable.</p>
+    <div class="tw"><table><tr><th>Group</th><th>Advice</th></tr>
+      <tr><td>Fruit and vegetables</td><td>at least 5 portions a day (a bit more than a third of the plate)</td></tr>
+      <tr><td>Starchy food (potatoes, bread, rice, pasta)</td><td>choose wholegrain versions (a bit more than a third)</td></tr>
+      <tr><td>Beans, pulses, fish, eggs, meat</td><td>2 portions of fish a week, one of them oily; less red and processed meat</td></tr>
+      <tr><td>Dairy and alternatives</td><td>choose lower fat and lower sugar options</td></tr>
+      <tr><td>Oils and spreads</td><td>unsaturated, in small amounts</td></tr>
+      <tr><td>Drinks</td><td>6 to 8 glasses a day; juice or smoothies: 150 ml maximum</td></tr>
+      <tr><td>Crisps, cakes, sauces</td><td>less often and in small amounts</td></tr></table></div>
+    <p>Per day, food and drinks included: 2,000 kcal for a woman, 2,500 kcal for a man.</p>
+  </details>
+  <details open><summary>3. Food security in the UK (The Guardian)</summary>
+    <p><b>Nature:</b> an opinion piece. <b>Main idea:</b> the British food system is too fragile, and the government, not only supermarkets, must prepare for a crisis.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">40 %</div><span>of the UK's food is imported</span></div>
+      <div class="stat"><div class="big">85 %</div><span>of their income: what the poorest fifth would need to spend to eat healthily</span></div>
+      <div class="stat"><div class="big">1 / 10</div><span>households is already food-insecure (almost)</span></div>
+      <div class="stat"><div class="big">1990s</div><span>when the UK gave up its food stockpile</span></div></div>
+    <p><b>The shocks:</b> Covid, Brexit, climate stress, wars, cyberattacks.</p>
+    <p><b>Just-in-time:</b> shops hold very little stock, deliveries arrive exactly when they are needed. It is cheap but fragile.<br><b>Just-in-case:</b> you keep reserves, in case something goes wrong. It costs more but it is safer.</p>
+    <p><b>“Leave it to Tesco”:</b> a criticism. The government relies too much on supermarkets (Tesco is the biggest chain).</p>
+  </details>
+</section>
+
+<section id="fiche" hidden>
+  <h2>La fiche « Food Insecurity » corrigée</h2>
+  <p class="lead">Prends la feuille du cours : les numéros de ligne renvoient au texte. Réponds d'abord, la correction s'affiche ensuite.</p>
+  <div id="fZone"></div>
+</section>
+
+<section id="exam" hidden>
+  <h2>Évaluation blanche</h2>
+  <p class="lead">Même format que la fiche du cours, avec un nouveau texte (inventé pour s'entraîner). Compte 45 minutes. Note sur 20.</p>
+  <details><summary>La méthode en 5 réflexes</summary><ol>
+    <li>Lis le <b>titre</b> et les <b>questions</b> avant le texte.</li>
+    <li>Vrai/Faux : surligne la preuve, puis recopie <b>seulement</b> les mots utiles, entre guillemets.</li>
+    <li>« Full sentence » : reprends le sujet et le <b>temps</b> de la question. <i>What did…?</i> appelle une réponse au prétérit.</li>
+    <li>Texte à trous : cherche d'abord la <b>nature</b> du mot manquant. Après <i>cannot</i>, un verbe ; après <i>a serious</i>, un nom.</li>
+    <li>Expression : deux ou trois idées, un exemple chacune, au moins trois structures de conseil.</li></ol></details>
+  <div class="card text" id="eText"></div>
+  <div id="eZone"></div>
+  <div id="eRes"></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("food-sec-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("food-sec-"+k,JSON.stringify(v))}catch(e){}}};
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+
+/* ===== DONNÉES ===== */
+// catégorie, anglais, français, exemple
+const VOCAB=[
+["Santé","harmful","nocif, dangereux","Trans fats are harmful."],
+["Santé","an intake","un apport","your daily intake of proteins"],
+["Santé","carbs","les glucides","carbs = carbohydrates"],
+["Santé","starchy food","les féculents","Pasta and potatoes are starchy food."],
+["Santé","a balanced diet","une alimentation équilibrée","It is better to have a balanced diet."],
+["Santé","nutritious","nourrissant, nutritif","a cheap but nutritious meal"],
+["Santé","to overeat","trop manger","We'd better not overeat."],
+["Santé","pulses","les légumes secs","Lentils and chickpeas are pulses."],
+["Santé","dairy","les produits laitiers","milk, cheese and other dairy products"],
+["Santé","wholegrain","complet (pain, céréales)","wholegrain bread"],
+["Santé","processed food","les aliments transformés","Avoid processed food."],
+["Santé","home-made","fait maison","home-made meals"],
+["Santé","World Health Organization","Organisation mondiale de la santé","WHO (OMS en français)"],
+["Consommer","to purchase","acheter","to purchase = to buy"],
+["Consommer","to consume","consommer","We consume too much sugar."],
+["Consommer","consumption","la consommation","Meat consumption is falling."],
+["Consommer","an ad","une pub","an ad-free app: sans publicité"],
+["Consommer","to go shopping","faire les magasins","I go shopping for clothes."],
+["Consommer","to do the shopping","faire les courses","We do the shopping at Tesco."],
+["Consommer","a label","une étiquette","Read the nutrition labels."],
+["Consommer","a grade","une note","The app gives a food grade."],
+["Consommer","to track","suivre, surveiller","Track what you eat."],
+["Consommer","a breakdown","le détail, la répartition","a breakdown of your intake"],
+["Consommer","available","disponible","The app is available for free."],
+["Réserves et crises","a supply","un approvisionnement, des provisions","Food supplies are limited."],
+["Réserves et crises","to stockpile","faire des réserves, stocker","to stockpile = to store, to hoard"],
+["Réserves et crises","to hoard","accumuler, stocker à l'excès","Some people hoarded pasta."],
+["Réserves et crises","preserves","les conserves faites maison","Grandma's preserves"],
+["Réserves et crises","tinned food","les conserves (en boîte)","Keep some tinned food at home."],
+["Réserves et crises","bottled water","l'eau en bouteille","several days' worth of bottled water"],
+["Réserves et crises","a shortage","une pénurie","a shortage of fresh vegetables"],
+["Réserves et crises","a disruption","une perturbation","a disruption to food deliveries"],
+["Réserves et crises","a drought","une sécheresse","The drought destroyed the crops."],
+["Réserves et crises","waste","le gaspillage, les déchets","to reduce food waste"],
+["Réserves et crises","to get rid of","se débarrasser de, supprimer","We should get rid of junk food ads."],
+["Réserves et crises","self-sufficient","autosuffisant","to become more self-sufficient"],
+["Réserves et crises","sustainable","durable","sustainable food (adverb: sustainably)"],
+["Société","a household","un foyer, un ménage","low-income households"],
+["Société","low-income","à faibles revenus","low-income families"],
+["Société","to afford","avoir les moyens de","They cannot afford fresh fruit."],
+["Société","affordable","abordable","Healthy food must be affordable."],
+["Société","to rely on","compter sur, dépendre de","The UK relies on imports."],
+["Société","vulnerable","vulnérable, fragile","vulnerable to cyberattacks"],
+["Société","a policy","une politique, une mesure","a new health policy"],
+["Société","to implement","mettre en œuvre, appliquer","to implement a policy"],
+["Société","10 Downing Street","la résidence officielle du Premier ministre","the Prime Minister's official residence"],
+["Société","a youngster","un jeune","youngsters = young people"],
+["Société","a grown-up","un adulte","grown-ups = adults"],
+["Société","to bring up","élever (un enfant)","to bring up = to raise"],
+["Décrire, argumenter","a concern","une préoccupation","Food security is a major concern."],
+["Décrire, argumenter","to worry about","s'inquiéter de","Parents worry about prices."],
+["Décrire, argumenter","to be at stake","être en jeu","Our health is at stake."],
+["Décrire, argumenter","a rate","un taux","the obesity rate"],
+["Décrire, argumenter","an uptick","une hausse","an uptick in food prices"],
+["Décrire, argumenter","steep","raide, fort (hausse)","the steepest rise in ten years"],
+["Décrire, argumenter","tough","dur, strict","tougher laws on advertising"],
+["Décrire, argumenter","to overwhelm","submerger, dépasser","Hospitals are overwhelmed."],
+["Décrire, argumenter","surrounded by","entouré de","We are surrounded by ads."],
+["Décrire, argumenter","relentlessly","sans relâche","Ads target us relentlessly."],
+["Décrire, argumenter","to urge","inciter vivement, exhorter","The app urges people to cook."],
+["Décrire, argumenter","advice","des conseils (nom)","a piece of advice"],
+["Décrire, argumenter","to advise","conseiller (verbe)","Doctors advise us to eat less salt."],
+["Décrire, argumenter","a pun","un jeu de mots","“Fooducate” is a pun."],
+["Décrire, argumenter","a pie chart","un diagramme circulaire","The Eatwell Guide is a pie chart."]
+];
+const GRAM=[
+["Rather than ___ ready meals, it is better to cook.",["buying","to buy","bought"],0,"rather than + V-ing dans la structure vue en cours."],
+["Instead of ___ soda, you could have water.",["drinking","drink","to drink"],0,"« of » est une préposition : V-ing."],
+["We should ___ more pulses.",["eat","to eat","eating"],0,"Modal + base verbale, jamais de « to »."],
+["You'd better ___ the labels before you buy.",["read","to read","reading"],0,"had better + base verbale."],
+["We'd better ___ too much salt.",["not add","don't add","not to add"],0,"La négation : had better NOT + base verbale."],
+["It is highly recommended ___ wholegrain bread.",["to choose","choose","choosing"],0,"recommended + to + base verbale."],
+["It is highly recommended ___ meals.",["not to skip","to not skipping","don't skip"],0,"La négation se place avant « to »."],
+["It is better to ___ locally.",["eat","eating","eats"],0,"it is better to + base verbale."],
+["It is an app ___ goal is to help you eat healthily.",["whose","who","which"],0,"whose = dont le/la/les, il marque la possession."],
+["The app urges people ___ better food.",["to purchase","purchase","purchasing"],0,"to urge somebody TO do something."],
+["The healthier the food is, ___ the score is.",["the higher","higher","the highest"],0,"The + comparatif…, the + comparatif…"],
+["Fooducate helps you ___ healthier choices.",["make","do","take the"],0,"On dit « make a choice »."],
+["My doctor gave me some good ___ .",["advice","advise","advices"],0,"advice est un nom indénombrable : jamais de -s."],
+["Nutritionists ___ us to eat five portions a day.",["advise","advice","advises"],0,"advise avec un S : c'est le verbe. Sujet pluriel, pas de -s final."]
+];
+const ORDER=[
+["Rather than eating junk food, it is better to cook.","Plutôt que de manger de la malbouffe, il vaut mieux cuisiner."],
+["Instead of throwing leftovers away, we should share them.","Au lieu de jeter les restes, nous devrions les partager."],
+["We'd better not drink sugary drinks every day.","Nous ferions mieux de ne pas boire de boissons sucrées tous les jours."],
+["It is highly recommended not to skip breakfast.","Il est fortement recommandé de ne pas sauter le petit déjeuner."],
+["The less we waste, the more we can share.","Moins on gaspille, plus on peut partager."],
+["It is an app whose goal is to educate people.","C'est une appli dont le but est d'éduquer les gens."]
+];
+const BOX=["stockpile","vulnerable","disruption","afford","supply","waste"];
+const FICHE=[
+{t:"Exercise 1: True or False?",n:"Trouve aussi la ligne qui le prouve avant de répondre.",items:[
+ {k:"tf",s:"The British government already has a detailed plan to feed the population in an emergency.",a:false,e:"Lignes 4-5. Les experts préviennent que le gouvernement n'a pas de plan."},
+ {k:"tf",s:"The Covid pandemic showed that food supply systems can be fragile.",a:true,e:"Ligne 7. Dans le texte, le synonyme de <i>fragile</i> est <b>vulnerable</b>."},
+ {k:"tf",s:"The UK produces all the food it needs.",a:false,e:"Ligne 9. Le pays importe environ 40 % de sa nourriture."},
+ {k:"tf",s:"Low-income households choose less healthy food options.",a:true,e:"Lignes 14-15. Les fruits et légumes laissent place à des aliments plus nourrissants mais moins nutritifs."},
+ {k:"tf",s:"The government has advised people to keep some food and water at home.",a:true,e:"Lignes 16-17. <i>Advised</i> reprend <b>encouraged</b>, et <i>keep some food</i> reprend <b>stockpile</b>."},
+ {k:"tf",s:"The UK still has a strategic food stockpile.",a:false,e:"Lignes 21-22. Il a été abandonné dans les années 1990."},
+ {k:"tf",s:"Supermarkets alone can guarantee food security.",a:false,e:"Lignes 24-25. Le problème ne peut pas être laissé au marché."}]},
+{t:"Exercise 2: Multiple choice",items:[
+ {k:"mcq",s:"Why is food security becoming a major concern?",o:["People no longer want to buy imported food.","Modern food supply systems are vulnerable to different crises.","Supermarkets are closing all their stores."],a:1,e:"Lignes 7 à 9."},
+ {k:"mcq",s:"What percentage of its food does the UK import?",o:["About 10%.","About 25%.","About 40%."],a:2,e:"Ligne 9."},
+ {k:"mcq",s:"What does the expression “leave it to Tesco” suggest?",o:["The government relies too much on supermarkets.","Supermarkets should stop selling imported food.","Too many people go to Tesco."],a:0,e:"Ligne 18."},
+ {k:"mcq",s:"What do experts suggest the UK should consider?",o:["Importing even more food.","Creating a strategic food stockpile again.","Closing smaller supermarkets."],a:1,e:"Lignes 21-22 : <i>think again</i> = revenir sur sa décision."}]},
+{t:"Exercise 3: Answer with a full sentence",items:[
+ {k:"open",s:"What did hackers do to refrigerators in hundreds of French food stores?",m:"Hackers raised the temperature of the refrigerators to 50°C, which caused waste and fires. (l. 2-3)"},
+ {k:"open",s:"What three major events have highlighted the risks to food supplies?",m:"The Covid pandemic, Brexit and the wars in Ukraine and Iran have highlighted the risks. (l. 7-8 ; climate stress est accepté aussi)"},
+ {k:"open",s:"Why is food security about more than simply having enough food?",m:"Because food must also be affordable, nutritious and properly distributed. (l. 10)"},
+ {k:"open",s:"What would the poorest fifth of the population need to spend to follow a healthy diet?",m:"They would need to spend 85% of their income on food. (l. 12-14)"},
+ {k:"open",s:"Why could a problem affecting just one supermarket chain have serious consequences?",m:"Because millions of people rely on a few big chains, so a single disruption could have a huge impact on the whole country. (l. 19-20)"}]},
+{t:"Exercise 4: Quote from the text",n:"Cherche la phrase sur ta feuille, puis vérifie la ligne.",items:[
+ {k:"open",s:"Modern consumers are not used to food shortages.",m:"Lignes 7-8 : recopie à partir de « a shock for consumers… ». La fin de la ligne 23 (« Others have become… ») convient aussi."},
+ {k:"open",s:"The British government is not sufficiently prepared for a food crisis.",m:"Lignes 4-5 : recopie à partir de « it does not have a plan… »."},
+ {k:"open",s:"The government should take responsibility instead of relying entirely on businesses.",m:"Lignes 24-25 : recopie à partir de « None can count on… », ou seulement la fin, « this problem can't be left to the market »."}]},
+{t:"Exercise 5: Complete the sentences",n:"Trois noms se confondent facilement : <b>supply</b> = l'approvisionnement, <b>stockpile</b> = la réserve, <b>disruption</b> = la perturbation.",items:[
+ {k:"gap",s:"Many families cannot ___ healthy food because it is too expensive.",o:BOX,a:3,e:"Après cannot, il faut un verbe : afford = avoir les moyens."},
+ {k:"gap",s:"Modern food systems are ___ to cyberattacks.",o:BOX,a:1,e:"Après are, un adjectif : vulnerable to."},
+ {k:"gap",s:"The government should create a food ___ for emergencies.",o:BOX,a:0,e:"On crée une réserve : a food stockpile. Créer une « disruption » serait provoquer une crise !"},
+ {k:"gap",s:"A natural disaster could cause a serious ___ to food deliveries.",o:BOX,a:2,e:"Une catastrophe cause une perturbation : a disruption to."},
+ {k:"gap",s:"Supermarkets must avoid food ___ .",o:BOX,a:5,e:"food waste = le gaspillage alimentaire."},
+ {k:"gap",s:"The UK depends on other countries for part of its food ___ .",o:BOX,a:4,e:"food supply = l'approvisionnement. Le Royaume-Uni n'a justement plus de stockpile."}]},
+{t:"Exercise 6: Explain “just-in-time” and “just-in-case”",items:[
+ {k:"open",rows:4,s:"Explain the 2 expressions in the title.",m:"“Just-in-time” means that supermarkets keep very little stock: food is delivered exactly when it is needed. It is cheap, but any disruption can empty the shelves. “Just-in-case” means keeping reserves in case there is a crisis. The journalist thinks the UK should change from the first system to the second one."}]},
+{t:"Exercise 7: Reduce waste, become more self-sufficient",items:[
+ {k:"open",rows:7,s:"What could individuals do to reduce food waste and become more self-sufficient?",m:"First, we should plan our meals and write a shopping list, so that we only purchase what we need. Instead of throwing leftovers away, we'd better freeze them or share them with neighbours. It is also highly recommended to check the dates on the labels. To become more self-sufficient, people could grow vegetables in a garden or on a balcony, and make their own preserves. Rather than buying imported strawberries in winter, it is better to eat local, seasonal food. The less we waste, the less we depend on supermarkets."}]}
+];
+const ETITLE="“Best before”, not “bad after”";
+const ETEXT=[
+"Every evening, the supermarkets of Harwick Bay used to throw away hundreds of kilos of food that was still good to eat. Bread, salads and yoghurts went straight into the bin because of the date on the label.",
+"Eighteen-year-old Priya Nolan found this unacceptable. Two years ago, she created ShareShelf, a free app that tells residents which shops are giving away unsold food. Today, one household in five uses it.",
+"The app does more than cut waste. It also gives each product a health grade and suggests a balanced recipe. “Many of my users live on a tight budget,” Priya explains. “They fill up on cheap ready meals because fresh food is too expensive. I want them to be able to choose.”",
+"Not everybody is convinced. Some shop owners are worried about safety, and the local food bank points out that an app cannot help people who have no smartphone. The town council has promised to buy two community fridges, but it has not given a date.",
+"Priya knows that her project has limits. “An app is a good start,” she says, “but we had better change our habits too. The less we waste, the more we can share.”"];
+const EXAM=[
+{t:"Exercise 1: True or False? Justify with a quotation",n:"1 point par phrase : ½ pour True/False, ½ pour la citation.",items:[
+ {k:"tf",p:1,s:"The food that supermarkets threw away was dangerous to eat.",a:false,q:["food that was still good to eat","went straight into the bin","because of the date on the label"],c:0,e:"still good to eat = encore bon."},
+ {k:"tf",p:1,s:"People have to pay to use ShareShelf.",a:false,q:["giving away unsold food","a free app","one household in five uses it"],c:1,e:"free = gratuit. « giving away » concerne la nourriture, pas l'appli."},
+ {k:"tf",p:1,s:"The app also helps people to eat more healthily.",a:true,q:["The app does more than cut waste","cheap ready meals","gives each product a health grade and suggests a balanced recipe"],c:2,e:"La citation doit contenir l'idée de santé : health grade, balanced recipe."},
+ {k:"tf",p:1,s:"All the shop owners support Priya's project.",a:false,q:["Some shop owners are worried about safety","The town council has promised to buy","her project has limits"],c:0,e:"Some… are worried : certains s'inquiètent."},
+ {k:"tf",p:1,s:"The community fridges have already been installed.",a:false,q:["two community fridges","it has not given a date","An app is a good start"],c:1,e:"Le conseil a promis, mais sans donner de date."}]},
+{t:"Exercise 2: Multiple choice",n:"½ point par réponse.",items:[
+ {k:"mcq",p:.5,s:"How many households use the app?",o:["5%","20%","50%"],a:1,e:"one household in five = un foyer sur cinq = 20 %."},
+ {k:"mcq",p:.5,s:"“To live on a tight budget” means…",o:["to have little money","to spend a lot on food","to save money for a project"],a:0,e:"tight = serré."},
+ {k:"mcq",p:.5,s:"What does the food bank criticise?",o:["The app is too expensive.","The food is not fresh.","Some people cannot use the app."],a:2,e:"Les personnes sans smartphone sont exclues."},
+ {k:"mcq",p:.5,s:"What is Priya's opinion of her own project?",o:["It is useful but not sufficient.","It has solved the problem.","It was a mistake."],a:0,e:"a good start, but…"}]},
+{t:"Exercise 3: Answer with a full sentence",n:"1 point par réponse. Compare avec la réponse proposée et note-toi honnêtement.",items:[
+ {k:"open",p:1,s:"What did supermarkets use to do every evening?",m:"They used to throw away hundreds of kilos of food that was still good to eat."},
+ {k:"open",p:1,s:"What is the goal of ShareShelf?",m:"Its goal is to tell residents which shops are giving away unsold food, in order to reduce waste."},
+ {k:"open",p:1,s:"Why do many users eat ready meals?",m:"They eat ready meals because they cannot afford fresh food."},
+ {k:"open",p:1,s:"What has the town council promised to do?",m:"The town council has promised to buy two community fridges."}]},
+{t:"Exercise 4: Quote from the text",n:"1 point par citation.",items:[
+ {k:"open",p:1,s:"Priya could not accept the situation.",m:"“Eighteen-year-old Priya Nolan found this unacceptable.”"},
+ {k:"open",p:1,s:"Reducing waste allows people to help each other.",m:"“The less we waste, the more we can share.”"}]},
+{t:"Exercise 5: Complete the sentences",n:"½ point par phrase. Chaque mot sert une seule fois.",items:[
+ {k:"gap",p:.5,s:"A strike caused a long ___ to food deliveries.",o:BOX,a:2,e:"a disruption to deliveries = une perturbation des livraisons."},
+ {k:"gap",p:.5,s:"The village keeps a ___ of tinned food in the town hall, only for emergencies.",o:BOX,a:0,e:"Une réserve gardée pour les urgences : a stockpile."},
+ {k:"gap",p:.5,s:"Fresh fish is so expensive that they can't ___ it.",o:BOX,a:3,e:"Après can't, un verbe : afford."},
+ {k:"gap",p:.5,s:"The frozen pipes cut off the town's water ___ .",o:BOX,a:4,e:"water supply = l'approvisionnement en eau."},
+ {k:"gap",p:.5,s:"Old people who live alone are particularly ___ .",o:BOX,a:1,e:"Après are + adverbe, un adjectif."},
+ {k:"gap",p:.5,s:"Buying food and never eating it is a ___ of money.",o:BOX,a:5,e:"a waste of money = du gaspillage d'argent."}]},
+{t:"Exercise 6: Explain the title",n:"1 point.",items:[
+ {k:"open",p:1,rows:4,s:"Explain the expressions “best before” and “bad after”.",m:"“Best before” is the date printed on a label: until then, the product has its best quality. “Bad after” would mean that the food is dangerous after that date. The title explains that these are two different things: many products are still good to eat after the “best before” date."}]},
+{t:"Exercise 7: Writing (about 80 words)",n:"3 points : idées, structures de conseil, correction de la langue.",items:[
+ {k:"open",p:3,rows:8,s:"What advice would you give to teenagers who want to eat better and waste less food? Use at least three advice structures.",m:"First, teenagers should eat at least five portions of fruit and vegetables every day. Rather than buying ready meals, it is better to cook simple home-made dishes, because they are cheaper and more nutritious. Instead of drinking soda, they'd better drink water. To waste less, it is highly recommended to write a list before doing the shopping and to keep leftovers for the next day. Finally, they could use an app to track what they eat. The less they waste, the more money they save!"}]}
+];
+
+/* ===== ONGLETS ===== */
+$$(".tab").forEach(t=>t.onclick=()=>{$$(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));$$("main>section").forEach(s=>s.hidden=s.id!==t.dataset.tab);store.set("tab",t.dataset.tab);window.scrollTo(0,0);t.scrollIntoView({inline:"center",block:"nearest"})});
+
+/* ===== QUESTION À CHOIX ===== */
+function choice(stem,opts,a,expl,num,cb,mix){
+  const d=el("div","q");d.append(el("div","n",num),el("p","s",stem.replace("___","<span class='gap'>……</span>")));
+  const o=el("div","opts"),idx=opts.map((_,i)=>i),bs=[];
+  (mix?shuffle(idx):idx).forEach(i=>{const b=el("button","opt",opts[i]);b._i=i;bs.push(b);o.append(b);
+    b.onclick=()=>{bs.forEach(x=>{x.disabled=true;if(x._i===a)x.classList.add("good")});const ok=i===a;if(!ok)b.classList.add("bad");
+      const g=d.querySelector(".gap");if(g)g.innerHTML="<b>"+opts[a]+"</b>";
+      d.append(el("div","fb "+(ok?"good":"bad"),"<b>"+(ok?"Exact. ":"Non. ")+"</b>"+expl));cb&&cb(ok,d)}});
+  d.append(o);return d}
+
+/* ===== VOCABULAIRE ===== */
+let vm="cards",vc="Tout",toEn=store.get("dir",false);const known=new Set(store.get("known",[]));
+const words=()=>VOCAB.filter(v=>vc==="Tout"||v[0]===vc);
+["Tout",...new Set(VOCAB.map(v=>v[0]))].forEach(c=>{const b=el("button","chip",c);b.setAttribute("aria-pressed",c===vc);b.onclick=()=>{vc=c;[...$("#vCat").children].forEach(x=>x.setAttribute("aria-pressed",x===b));vRender()};$("#vCat").append(b)});
+$$("#vMode .chip").forEach(b=>b.onclick=()=>{vm=b.dataset.m;$$("#vMode .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));vRender()});
+function vRender(){const z=$("#vZone");z.innerHTML="";({cards:vCards,list:vList,test:vTest,write:vWrite})[vm](z)}
+function vList(z){const c=el("div","tw"),t=el("table","vlist");t.innerHTML="<tr><th>English</th><th>Français</th><th>Exemple</th></tr>"+words().map(v=>`<tr><td>${v[1]}</td><td>${v[2]}</td><td><i>${v[3]}</i></td></tr>`).join("");c.append(t);z.append(c)}
+function vCards(z){
+  let deck=shuffle(words().filter(v=>!known.has(v[1])));
+  const draw=()=>{z.innerHTML="";
+    const top=el("div","row"),dir=el("button","chip",toEn?"Sens : français → anglais":"Sens : anglais → français");dir.onclick=()=>{toEn=!toEn;store.set("dir",toEn);draw()};
+    const k=words().filter(v=>known.has(v[1])).length;top.append(dir,el("span","score",`${k} / ${words().length} mots sus`));z.append(top);
+    if(!deck.length){const r=el("div","card result","<p><b>Tous les mots de cette liste sont sus.</b></p>"),b=el("button","btn","Recommencer la liste");b.onclick=()=>{words().forEach(v=>known.delete(v[1]));store.set("known",[...known]);deck=shuffle(words());draw()};r.append(b);z.append(r);return}
+    const w=deck[0],f=toEn?w[2]:w[1],r=toEn?w[1]:w[2];
+    const p=el("div","flash"),c=el("div","fc",`<div class="face front"><div class="w">${f}</div><div class="h">Touche pour retourner</div></div><div class="face backf"><div class="w">${r}</div><div class="h">${w[3]}</div></div>`);
+    c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Retourner la carte");c.onclick=()=>c.classList.toggle("flip");c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.click()}};p.append(c);z.append(p);
+    const row=el("div","row"),ko=el("button","btn alt","À revoir"),ok=el("button","btn","Je sais");
+    ko.onclick=()=>{deck.push(deck.shift());draw()};ok.onclick=()=>{known.add(w[1]);store.set("known",[...known]);deck.shift();draw()};row.append(ko,ok);z.append(row)};draw()}
+function end(z,s,n,again){const r=el("div","card result",`<div class="big">${s} / ${n}</div>`),b=el("button","btn","Recommencer");b.onclick=again;r.append(b);z.append(r);r.scrollIntoView({block:"center",behavior:"smooth"})}
+function vTest(z){const qs=shuffle(words()).slice(0,10);let done=0,s=0;qs.forEach((w,i)=>{const fr=Math.random()<.5,A=fr?2:1,Q=fr?1:2;
+  const o=[w,...shuffle(VOCAB.filter(v=>v!==w)).slice(0,3)].map(v=>v[A]);
+  z.append(choice("<b>"+w[Q]+"</b>",o,0,w[1]+" = "+w[2]+". <i>"+w[3]+"</i>",`${i+1} / ${qs.length}`,ok=>{s+=ok;if(++done===qs.length)end(z,s,qs.length,vRender)},true))})}
+const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/^(to be|to|a|an|the)\s+/,"").replace(/organisation/g,"organization").replace(/[-\s]+/g," ").trim();
+function vWrite(z){const qs=shuffle(words()).slice(0,10);let i=0,s=0;const next=()=>{z.innerHTML="";if(i===qs.length){end(z,s,qs.length,vRender);return}
+  const w=qs[i],d=el("form","q");d.append(el("div","n",`${i+1} / ${qs.length}`),el("p","s","Écris en anglais : <b>"+w[2]+"</b>"));
+  const bare=w[1].replace(/^(to be|to|a|an)\s+/,"");d.append(el("p","hint","Indice : "+bare.split(" ").map(x=>x[0]+" _".repeat(x.length-1)).join(" &nbsp; ")));
+  const inp=el("input");inp.type="text";inp.autocapitalize="off";inp.autocomplete="off";inp.spellcheck=false;inp.setAttribute("aria-label","Ta réponse");const b=el("button","btn","Valider");d.append(inp,b);z.append(d);let done=false;
+  d.onsubmit=e=>{e.preventDefault();if(done){i++;next();return}if(!inp.value.trim())return;done=true;inp.readOnly=true;const ok=norm(inp.value)===norm(w[1]);s+=ok;d.insertBefore(el("div","fb "+(ok?"good":"bad"),`<b>${ok?"Exact.":"La bonne réponse :"}</b> ${w[1]}. <i>${w[3]}</i>`),b);b.textContent=i===qs.length-1?"Voir le score":"Mot suivant"}};next()}
+
+/* ===== CONSEILLER ===== */
+GRAM.forEach((q,i)=>$("#gQ").append(choice(q[0],q[1],q[2],q[3],`${i+1} / ${GRAM.length}`,null,true)));
+ORDER.forEach(([en,fr],n)=>{const d=el("div","q");d.append(el("div","n",`${n+1} / ${ORDER.length}`),el("p","s",fr));const line=el("div","line"),pool=el("div","chips"),act=el("div","row");d.append(line,pool,act);
+  const toks=en.split(" ");let sh=shuffle(toks);while(sh.join(" ")===en)sh=shuffle(toks);
+  const chk=el("button","btn","Vérifier");chk.disabled=true;act.append(chk);
+  sh.forEach(t=>{const b=el("button","chip",t);b.onclick=()=>{(b.parentNode===pool?line:pool).append(b);chk.disabled=pool.children.length>0};pool.append(b)});
+  chk.onclick=()=>{const f=d.querySelector(".fb");f&&f.remove();const ok=[...line.children].map(x=>x.textContent).join(" ")===en;
+    d.append(el("div","fb "+(ok?"good":"bad"),ok?"<b>Exact.</b> "+en:"<b>Pas encore.</b> Touche un mot pour le retirer, puis replace-le."));
+    if(ok){chk.remove();[...line.children].forEach(x=>x.disabled=true)}else if(!act.querySelector(".see")){const s=el("button","btn alt see","Voir la réponse");s.onclick=()=>{d.querySelector(".fb").innerHTML="<b>Réponse :</b> "+en;s.remove()};act.append(s)}}
+  $("#gO").append(d)});
+
+/* ===== FICHE ET ÉVAL ===== */
+const fmt=n=>String(n).replace(".",",");
+function sheet(z,data,graded,onAll){z.innerHTML="";let left=data.reduce((a,x)=>a+x.items.length,0);const tot=data.map(()=>0);
+  data.forEach((ex,xi)=>{z.append(el("h3","",ex.t));if(ex.n)z.append(el("p","note",ex.n));
+    const add=p=>{tot[xi]+=p;if(--left===0&&onAll)onAll(tot)};
+    ex.items.forEach((it,i)=>{const num=`${i+1} / ${ex.items.length}`;
+      if(it.k==="tf"){const d=choice(it.s,["True","False"],it.a?0:1,it.q?"":it.e,num,(ok)=>{if(!it.q){add(0);return}
+          const f=d.querySelector(".fb");f.innerHTML="<b>"+(ok?"Exact.":"Non, c'est "+(it.a?"True":"False")+".")+"</b> Quelle citation le prouve ?";
+          const c=choice("",it.q.map(x=>"“"+x+"”"),it.c,it.e,"Justification",ok2=>add((ok?.5:0)+(ok2?.5:0)),true);c.classList.add("sub-q");d.append(c)});z.append(d)}
+      else if(it.k!=="open"){z.append(choice(it.s,it.o,it.a,it.e,num,ok=>add(ok&&graded?it.p:0)))}
+      else{const d=el("div","q");d.append(el("div","n",num),el("p","s",it.s));const t=el("textarea");t.rows=it.rows||2;t.spellcheck=false;t.setAttribute("aria-label","Ta réponse");const b=el("button","btn alt","Comparer avec la correction");d.append(t,b);
+        b.onclick=()=>{b.remove();d.append(el("div","fb good","<b>Réponse possible : </b>"+it.m));if(!graded){add(0);return}
+          const r=el("div","row self");r.append(el("span","","Ma note :"));const st=it.p===3?[0,1,2,3]:[0,it.p/2,it.p];st.forEach(p=>{const c=el("button","chip",fmt(p)+" / "+it.p);c.onclick=()=>{[...r.querySelectorAll(".chip")].forEach(x=>{x.disabled=true;x.setAttribute("aria-pressed",x===c)});add(p)};r.append(c)});d.append(r)};z.append(d)}
+    })})}
+sheet($("#fZone"),FICHE,false);
+$("#eText").innerHTML="<h3>"+ETITLE+"</h3>"+ETEXT.map(p=>"<p>"+p+"</p>").join("")+"<p class='note'>a label : une étiquette · a council : un conseil municipal</p>";
+function startExam(){$("#eRes").innerHTML="";sheet($("#eZone"),EXAM,true,t=>{const s=t.reduce((a,b)=>a+b,0),best=Math.max(s,store.get("best",0));store.set("best",best);
+  const max=EXAM.map(x=>x.items.reduce((a,i)=>a+i.p,0));
+  const r=el("div","card result",`<div class="big">${fmt(s)} / 20</div><p>Meilleure note : ${fmt(best)} / 20</p><div class="tw"><table><tr><th>Exercice</th><th>Points</th></tr>${EXAM.map((x,i)=>`<tr><td>${x.t}</td><td>${fmt(t[i])} / ${fmt(max[i])}</td></tr>`).join("")}</table></div>`),b=el("button","btn","Refaire l'évaluation");b.onclick=()=>{startExam();$("#exam").scrollIntoView()};r.append(b);$("#eRes").append(r);r.scrollIntoView({behavior:"smooth"})})}
+startExam();vRender();
+const lt=store.get("tab","vocab"),lb=$(`.tab[data-tab="${lt}"]`);if(lb&&lt!=="vocab")lb.click();
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return; // non disponible (ex. iPhone) : on laisse le bouton caché
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = b.ariaLabel = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>
