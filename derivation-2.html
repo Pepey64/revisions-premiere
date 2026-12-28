@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dérivation (2) — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EC; --surface:#FFFFFF; --surface-2:#EEF2F8; --ink:#1D2733; --muted:#5B6776;
+  --line:#D9DEE6; --accent:#2457A6; --accent-ink:#FFFFFF; --accent-soft:#E3ECFA;
+  --ok:#2E7D4F; --ok-soft:#E4F2E9; --ko:#B3412F; --ko-soft:#F8E6E2; --hl:#FFF1B8;
+  --sin:#B3412F; --axis:#8592A3; --shadow:0 10px 30px rgba(29,39,51,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11161D; --surface:#19212B; --surface-2:#202A36; --ink:#E6EAEF; --muted:#9AA6B4;
+    --line:#2D3946; --accent:#7EA6EE; --accent-ink:#0E1620; --accent-soft:#22324A;
+    --ok:#6FCB94; --ok-soft:#1C3328; --ko:#F08C7A; --ko-soft:#3A221E; --hl:#4A4220;
+    --sin:#F08C7A; --axis:#6C7A8B; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;
+  font-size:16px;line-height:1.55;padding:28px 16px 64px}
+.wrap{max-width:760px;margin:0 auto}
+header{margin-bottom:18px}
+.eyebrow{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.eyebrow a{color:var(--accent)}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(28px,6vw,40px);line-height:1.1;margin:4px 0 6px}
+.sub{color:var(--muted);font-size:15px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;
+  padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+a.tab.ds{border-style:dashed;color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 10px}
+h3{font-size:16px;margin:14px 0 6px;color:var(--accent)}
+.formula{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;
+  margin:10px 0;font-size:17px;overflow-x:auto}
+.warn{background:var(--hl);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px}
+.muted{color:var(--muted)}
+.vid{display:inline-block;font-size:14px;color:var(--accent);margin-top:6px}
+/* fraction */
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+table.t{border-collapse:collapse;margin:10px 0;font-size:16px;width:100%}
+table.t td,table.t th{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.t th{background:var(--surface-2);font-weight:700}
+.tablewrap{overflow-x:auto}
+svg text{font-family:'Atkinson Hyperlegible',sans-serif}
+svg .ax{stroke:var(--axis);stroke-width:1.2}
+svg .circ{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg .grid{stroke:var(--line);stroke-width:1}
+svg .lbl{fill:var(--muted);font-size:12px}
+svg .lblb{fill:var(--ink);font-size:14px;font-weight:700}
+svg .cosc{stroke:var(--accent);stroke-width:2.6;fill:none}
+svg .sinc{stroke:var(--sin);stroke-width:2.6;fill:none}
+svg .dash{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
+svg .arc{stroke:var(--ok);stroke-width:2;fill:none}
+svg .pt{fill:var(--ink)}
+svg .hit{fill:var(--surface);stroke:var(--accent);stroke-width:2;cursor:pointer}
+svg .hit:hover{fill:var(--accent-soft)}
+svg .hit.good{fill:var(--ok);stroke:var(--ok)}
+svg .hit.bad{fill:var(--ko);stroke:var(--ko)}
+.circlebox{max-width:380px;margin:0 auto}
+.circlebox svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.readout div{background:var(--surface-2);border-radius:10px;padding:8px 12px}
+.readout small{display:block;color:var(--muted);font-size:12.5px}
+.readout b{font-size:19px}
+.readout .c b{color:var(--accent)} .readout .s b{color:var(--sin)}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}
+.btn{border:none;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:15px;
+  padding:9px 18px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--surface)}
+.seg button{border:none;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.center{text-align:center}
+/* flashcards */
+.flash{perspective:1200px;min-height:250px;cursor:pointer;margin-bottom:12px}
+.flash-in{position:relative;min-height:250px;transition:transform .5s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);padding:28px 24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--accent-soft)}
+.face .tag{position:absolute;top:12px;left:16px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.face p{margin:0;font-size:19px}
+.face .ex{font-size:15px;color:var(--muted);margin-top:10px}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:17px;padding:11px 14px;border-radius:10px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.good{background:var(--ok-soft);border-color:var(--ok);font-weight:700}
+.opt.bad{background:var(--ko-soft);border-color:var(--ko);font-weight:700}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px}
+.fb.good{background:var(--ok-soft)} .fb.bad{background:var(--ko-soft)}
+.fb b.t{display:block}
+.progress{font-size:14px;color:var(--muted);margin-bottom:8px}
+.big{font-family:'Fraunces',serif;font-size:52px;font-weight:700;color:var(--accent);margin:4px 0}
+.qtxt{font-size:18px;margin-top:0}
+footer{margin-top:30px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--accent)}
+@media (max-width:560px){ .card{padding:16px 14px} .face p{font-size:17px} }
+svg .curve{stroke:var(--accent);stroke-width:2.6;fill:none}
+svg .sec{stroke:var(--sin);stroke-width:2.2}
+svg .tan{stroke:var(--ok);stroke-width:2.4}
+svg .gridl{stroke:var(--line);stroke-width:1}
+svg .ptA{fill:var(--ink)} svg .ptM{fill:var(--sin)}
+.readout .t b{color:var(--ok)}
+.lbl2{font-size:14px;color:var(--muted);display:block;margin-top:10px}
+.graphbox{max-width:420px;margin:0 auto}
+.graphbox svg{width:100%;height:auto;display:block}
+.steps{background:var(--surface-2);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px;overflow-x:auto}
+.steps p{margin:4px 0}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin-right:3px}
+.lim small{font-size:.62em}
+table.form td{text-align:left}
+table.form td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><a href="index.html">← Révisions</a> · MATHS · PREMIÈRE SPÉCIALITÉ</div>
+    <h1>Dérivation — chapitre 2</h1>
+    <div class="sub">Dérivées des fonctions usuelles, somme, produit, inverse, quotient, approximation affine. D'après le cours d'Yvan Monka (maths-et-tiques).</div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-tab="fiche" role="tab">Fiche de cours</button>
+    <button class="tab" data-tab="form" role="tab">Formulaire</button>
+    <button class="tab" data-tab="approx" role="tab">Approximation affine</button>
+    <button class="tab" data-tab="flash" role="tab">Flashcards</button>
+    <button class="tab" data-tab="quiz" role="tab">Quiz noté</button>
+    <button class="tab" data-tab="train" role="tab">Entraînement</button>
+    <a class="tab ds" href="derivation.html">← Chapitre 1</a>
+  </nav>
+  <main id="view"></main>
+  <footer>Cours : <a href="https://www.maths-et-tiques.fr/telech/19DeriP2M.pdf" target="_blank" rel="noopener">PDF du chapitre 2</a> · <a href="https://www.maths-et-tiques.fr/index.php/cours-maths/niveau-premiere" target="_blank" rel="noopener">maths-et-tiques.fr</a> · Scores enregistrés sur cet appareil.</footer>
+</div>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const nz = a => { let v; do { v = rnd(-a, a); } while (v === 0); return v; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('deriv2_' + k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('deriv2_' + k, JSON.stringify(v)); } catch(e){} }
+};
+const F = (n, d) => `<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const num = v => { const r = Math.round(v * 1e6) / 1e6; return (r < 0 ? '−' : '') + String(Math.abs(r)).replace('.', ','); };
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = n => String(n).split('').map(c => SUP[c]).join('');
+const pw = n => n === 0 ? '' : n === 1 ? 'x' : 'x' + sup(n);
+/* polynôme : tableau de coefficients, arr[i] = coefficient de x^i */
+function poly(arr){
+  let s = '';
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const k = arr[i]; if (!k) continue;
+    const a = Math.abs(k), body = pw(i);
+    s += (s === '' ? (k < 0 ? '−' : '') : (k < 0 ? ' − ' : ' + ')) + (body && a === 1 ? '' : num(a)) + body;
+  }
+  return s || '0';
+}
+const der = arr => arr.slice(1).map((k, i) => k * (i + 1));
+const mul = (a, b) => { const r = Array(a.length + b.length - 1).fill(0); a.forEach((x, i) => b.forEach((y, j) => r[i + j] += x * y)); return r; };
+const add = (a, b) => { const r = Array(Math.max(a.length, b.length)).fill(0); a.forEach((x, i) => r[i] += x); b.forEach((x, i) => r[i] += x); return r; };
+const sc = (k, a) => a.map(x => x * k);
+const trim = a => { a = a.slice(); while (a.length > 1 && !a[a.length - 1]) a.pop(); return a; };
+const nbTerms = a => a.filter(x => x).length;
+const par = s => `(${s})`;
+const pp = a => (nbTerms(a) > 1 || poly(a).startsWith('−')) ? par(poly(a)) : poly(a);
+
+/* ---------- FICHE ---------- */
+function renderFiche(){
+  $('#view').innerHTML = `
+  <div class="card">
+    <h2>1. Dérivées des fonctions usuelles</h2>
+    <p>Si f est dérivable en tout x d'un intervalle I, la fonction x ↦ f′(x) est la <b>fonction dérivée</b> de f, notée f′.</p>
+    <div class="tablewrap"><table class="t form">
+      <tr><th>f(x)</th><th>f′(x)</th><th>dérivable sur</th></tr>
+      <tr><td>k (constante)</td><td>0</td><td>ℝ</td></tr>
+      <tr><td>ax</td><td>a</td><td>ℝ</td></tr>
+      <tr><td>x²</td><td>2x</td><td>ℝ</td></tr>
+      <tr><td>xⁿ (n ≥ 1 entier)</td><td>n xⁿ⁻¹</td><td>ℝ</td></tr>
+      <tr><td>${F('1', 'x')}</td><td>−${F('1', 'x²')}</td><td>]−∞ ; 0[ et ]0 ; +∞[</td></tr>
+      <tr><td>${F('1', 'xⁿ')}</td><td>−${F('n', 'xⁿ⁺¹')}</td><td>]−∞ ; 0[ et ]0 ; +∞[</td></tr>
+      <tr><td>√x</td><td>${F('1', '2√x')}</td><td>]0 ; +∞[</td></tr>
+    </table></div>
+    <h3>Démonstration pour x² (au programme)</h3>
+    <div class="steps">
+      <p>${F('(x+h)² − x²', 'h')} = ${F('x² + 2xh + h² − x²', 'h')} = ${F('h(2x + h)', 'h')} = 2x + h, qui tend vers 2x quand h tend vers 0.</p>
+      <p><b>Donc f′(x) = 2x.</b></p>
+    </div>
+    <h3>Démonstration pour ${F('1', 'x')}</h3>
+    <div class="steps">
+      <p>${F(F('1', 'x+h') + ' − ' + F('1', 'x'), 'h')} = ${F(F('x − (x+h)', 'x(x+h)'), 'h')} = ${F('−h', 'x(x+h) × h')} = −${F('1', 'x(x+h)')}, qui tend vers −${F('1', 'x²')}.</p>
+    </div>
+    <h3>La racine carrée n'est pas dérivable en 0</h3>
+    <div class="steps">
+      <p>Pour h &gt; 0 : ${F('√h − √0', 'h')} = ${F('√h', 'h')} = ${F('1', '√h')}, qui devient de plus en plus grand quand h tend vers 0 : la limite est +∞, ce n'est pas un nombre.</p>
+      <p><b>√x n'est pas dérivable en 0</b> : sa courbe a une <b>tangente verticale</b> à l'origine. Elle est définie sur [0 ; +∞[ mais dérivable seulement sur ]0 ; +∞[.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Opérations sur les fonctions dérivées</h2>
+    <p>u et v sont deux fonctions dérivables sur un intervalle I, k est un réel.</p>
+    <div class="formula">(u + v)′ = u′ + v′ &nbsp;·&nbsp; (ku)′ = ku′ &nbsp;·&nbsp; <b>(uv)′ = u′v + uv′</b></div>
+    <div class="formula">(${F('1', 'v')})′ = −${F('v′', 'v²')} &nbsp;·&nbsp; <b>(${F('u', 'v')})′ = ${F('u′v − uv′', 'v²')}</b> &nbsp;(là où v ne s'annule pas)</div>
+    <div class="warn">Pièges : (uv)′ n'est <b>pas</b> u′v′. Dans le quotient, c'est un <b>moins</b> au numérateur, et v² au dénominateur (on ne développe pas v²).</div>
+    <h3>Démonstration du produit</h3>
+    <div class="steps">
+      <p>${F('u(x+h)v(x+h) − u(x)v(x)', 'h')} = ${F('u(x+h) − u(x)', 'h')} × v(x+h) + u(x) × ${F('v(x+h) − v(x)', 'h')}</p>
+      <p>(on a ajouté et retiré u(x)v(x+h)). Quand h tend vers 0 : → u′(x)v(x) + u(x)v′(x).</p>
+    </div>
+    <h3>Méthode : calculer des dérivées</h3>
+    <div class="steps">
+      <p><b>a)</b> f(x) = 3x² + 4√x sur ]0 ; +∞[ : f′(x) = 3 × 2x + 4 × ${F('1', '2√x')} = 6x + ${F('2', '√x')}</p>
+      <p><b>b)</b> f(x) = 5x³ − 3x² : f′(x) = 5 × 3x² − 3 × 2x = 15x² − 6x</p>
+      <p><b>c)</b> f(x) = (3x² + 4x)(5x − 1). u = 3x² + 4x, u′ = 6x + 4 ; v = 5x − 1, v′ = 5.<br>
+      f′(x) = (6x + 4)(5x − 1) + (3x² + 4x) × 5 = 30x² − 6x + 20x − 4 + 15x² + 20x = <b>45x² + 34x − 4</b></p>
+      <p><b>d)</b> f(x) = ${F('1', '2x² + 5x')}. v = 2x² + 5x, v′ = 4x + 5. f′(x) = −${F('4x + 5', '(2x² + 5x)²')}</p>
+      <p><b>e)</b> f(x) = ${F('6x − 5', 'x² − 2x − 1')}. u′ = 6, v′ = 2x − 2.<br>
+      f′(x) = ${F('6(x² − 2x − 1) − (6x − 5)(2x − 2)', '(x² − 2x − 1)²')} = ${F('6x² − 12x − 6 − 12x² + 22x − 10', '(x² − 2x − 1)²')} = <b>${F('−6x² + 10x − 16', '(x² − 2x − 1)²')}</b></p>
+    </div>
+    <p class="muted" style="font-size:14px">Réflexe : écrire u, u′, v, v′ sur une ligne à part avant d'appliquer la formule.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Approximation affine</h2>
+    <div class="formula">Pour h proche de 0 : &nbsp;<b>f(a + h) ≈ f(a) + f′(a) × h</b></div>
+    <p>On remplace la courbe par sa tangente au point d'abscisse a : près de a, les deux se confondent presque.</p>
+    <h3>Méthode</h3>
+    <p>Valeur approchée de ${F('1', '2,003²')} :</p>
+    <div class="steps">
+      <p>On prend f(x) = ${F('1', 'x²')}, a = 2 et h = 0,003. f′(x) = −${F('2', 'x³')}.</p>
+      <p>f(2) = ${F('1', '4')} = 0,25 &nbsp; et &nbsp; f′(2) = −${F('2', '8')} = −${F('1', '4')} = −0,25.</p>
+      <p>f(2,003) ≈ 0,25 + (−0,25) × 0,003 = 0,25 − 0,00075 = <b>0,24925</b>.</p>
+    </div>
+  </div>`;
+}
+
+/* ---------- FORMULAIRE (fiche à imprimer / mémoriser) ---------- */
+function renderForm(){
+  const rows = [
+    ['k', '0'], ['ax', 'a'], ['x²', '2x'], ['x³', '3x²'], ['xⁿ', 'n xⁿ⁻¹'],
+    [F('1', 'x'), '−' + F('1', 'x²')], [F('1', 'x²'), '−' + F('2', 'x³')], [F('1', 'xⁿ'), '−' + F('n', 'xⁿ⁺¹')], ['√x', F('1', '2√x')],
+    ['u + v', 'u′ + v′'], ['ku', 'ku′'], ['uv', 'u′v + uv′'], [F('1', 'v'), '−' + F('v′', 'v²')], [F('u', 'v'), F('u′v − uv′', 'v²')],
+  ];
+  let hid = store.get('hid', false);
+  const draw = () => {
+    $('#view').innerHTML = `<div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">Formulaire</h2>
+      <button class="btn ghost small" id="hd">${hid ? 'Montrer les dérivées' : 'Cacher les dérivées'}</button></div>
+      <p class="muted" style="font-size:14px;margin-top:0">Cache la colonne de droite, récite, puis touche une case pour vérifier.</p>
+      <table class="t"><tr><th>Fonction</th><th>Dérivée</th></tr>
+      ${rows.map(([a, b], i) => `<tr><td>${a}</td><td class="cell" data-i="${i}" style="cursor:pointer">${hid ? '<span class="muted">?</span>' : b}</td></tr>`).join('')}</table>
+      <div class="formula" style="font-size:16px">Approximation affine : f(a + h) ≈ f(a) + f′(a) × h</div></div>`;
+    $('#hd').onclick = () => { hid = !hid; store.set('hid', hid); draw(); };
+    document.querySelectorAll('.cell').forEach(c => c.onclick = () => { c.innerHTML = rows[+c.dataset.i][1]; });
+  };
+  draw();
+}
+
+/* ---------- APPROXIMATION AFFINE (interactif) ---------- */
+const AF = [
+  { n: '√x en a = 4', f: x => Math.sqrt(Math.max(x, 0)), d: a => 1 / (2 * Math.sqrt(a)), a: 4, xr: [-0.5, 9], yr: [-0.5, 3.6], dom: x => x >= 0 },
+  { n: 'x² en a = 1', f: x => x * x, d: a => 2 * a, a: 1, xr: [-1.5, 3], yr: [-1, 5], dom: () => true },
+  { n: '1/x en a = 1', f: x => 1 / x, d: a => -1 / (a * a), a: 1, xr: [0, 3.5], yr: [-0.5, 3], dom: x => x > 0.05 },
+];
+let ap = { i: store.get('api', 0), h: 1 };
+function renderApprox(){
+  const g = AF[ap.i];
+  $('#view').innerHTML = `<div class="card">
+    <p style="margin-top:0">La <span style="color:var(--ok);font-weight:700">tangente</span> au point d'abscisse a colle à la <span style="color:var(--accent);font-weight:700">courbe</span> près de a. Diminue h : l'approximation f(a) + f′(a) × h devient presque exacte.</p>
+    <div class="seg" style="margin-bottom:10px">${AF.map((x, i) => `<button data-i="${i}" aria-pressed="${i === ap.i}">${x.n}</button>`).join('')}</div>
+    <div class="graphbox" id="plot"></div>
+    <label class="lbl2">h = <b id="hv"></b></label>
+    <input type="range" id="hr" min="-0.9" max="2" step="0.01" value="${ap.h}">
+    <div class="readout" id="ro"></div>
+  </div>`;
+  const W = 360, H = 280;
+  const upd = () => {
+    const [x0, x1] = g.xr, [y0, y1] = g.yr, X = x => (x - x0) / (x1 - x0) * W, Y = y => H - (y - y0) / (y1 - y0) * H;
+    const a = g.a, h = Math.round(ap.h * 100) / 100, fa = g.f(a), m = g.d(a);
+    let s = `<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="ca"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#ca)">`;
+    for (let x = Math.ceil(x0); x <= x1; x++) s += `<line class="gridl" x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}"/>`;
+    for (let y = Math.ceil(y0); y <= y1; y++) s += `<line class="gridl" x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}"/>`;
+    s += `<line class="ax" x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}"/>`;
+    let p = '', first = true;
+    for (let i = 0; i <= 300; i++) { const x = x0 + (x1 - x0) * i / 300; if (!g.dom(x)) { first = true; continue; } p += (first ? 'M' : 'L') + X(x).toFixed(1) + ' ' + Y(g.f(x)).toFixed(1); first = false; }
+    s += `<path class="curve" d="${p}"/><line class="tan" x1="${X(x0)}" y1="${Y(fa + m * (x0 - a))}" x2="${X(x1)}" y2="${Y(fa + m * (x1 - a))}"/>`;
+    const xb = a + h, real = g.f(xb), app = fa + m * h;
+    s += `<line class="dash" x1="${X(xb)}" y1="${Y(0)}" x2="${X(xb)}" y2="${Y(Math.max(real, app))}"/>`;
+    s += `<circle cx="${X(xb)}" cy="${Y(real)}" r="5.5" style="fill:var(--accent)"/><circle cx="${X(xb)}" cy="${Y(app)}" r="5.5" style="fill:var(--ok)"/>`;
+    s += `<circle class="ptA" cx="${X(a)}" cy="${Y(fa)}" r="5"/><text class="lblb" x="${X(a) - 16}" y="${Y(fa) - 8}">A</text></g></svg>`;
+    $('#plot').innerHTML = s; $('#hv').textContent = num(h);
+    const r4 = v => num(Math.round(v * 1e5) / 1e5);
+    $('#ro').innerHTML = `<div class="c"><small>Valeur exacte f(a + h)</small><b>${r4(real)}</b></div>
+      <div class="t"><small>Approximation f(a) + f′(a) × h</small><b>${r4(app)}</b><small>= ${num(fa)} + ${num(Math.round(m * 1e4) / 1e4)} × ${num(h)}</small></div>
+      <div><small>Erreur</small><b>${r4(Math.abs(real - app))}</b></div>`;
+  };
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { ap.i = +b.dataset.i; store.set('api', ap.i); ap.h = 1; renderApprox(); });
+  $('#hr').oninput = e => { ap.h = +e.target.value; upd(); };
+  upd();
+}
+
+/* ---------- FLASHCARDS ---------- */
+const CARDS = [
+  ['Dérivée d\'une constante k ?', '0', 'Ex. : f(x) = 7 → f′(x) = 0'],
+  ['Dérivée de ax ?', 'a', 'Ex. : f(x) = −3x → f′(x) = −3'],
+  ['Dérivée de x² ?', '2x', 'À savoir démontrer avec le taux d\'accroissement.'],
+  ['Dérivée de xⁿ ?', 'n xⁿ⁻¹', 'Ex. : x⁵ → 5x⁴ (l\'exposant descend devant et diminue de 1)'],
+  ['Dérivée de ' + F('1', 'x') + ' ?', '−' + F('1', 'x²'), 'Sur ]−∞ ; 0[ et sur ]0 ; +∞['],
+  ['Dérivée de ' + F('1', 'xⁿ') + ' ?', '−' + F('n', 'xⁿ⁺¹'), 'Ex. : ' + F('1', 'x³') + ' → −' + F('3', 'x⁴')],
+  ['Dérivée de √x ?', F('1', '2√x'), 'Sur ]0 ; +∞[ seulement'],
+  ['√x est-elle dérivable en 0 ?', 'Non', 'Le taux ' + F('1', '√h') + ' tend vers +∞ : tangente verticale en 0.'],
+  ['(u + v)′ = ?', 'u′ + v′', 'et (ku)′ = ku′'],
+  ['(uv)′ = ?', 'u′v + uv′', 'Surtout pas u′v′ !'],
+  ['(' + F('1', 'v') + ')′ = ?', '−' + F('v′', 'v²'), 'Là où v ne s\'annule pas'],
+  ['(' + F('u', 'v') + ')′ = ?', F('u′v − uv′', 'v²'), 'Moins au numérateur, on garde v² au dénominateur'],
+  ['Formule de l\'approximation affine ?', 'f(a + h) ≈ f(a) + f′(a) × h', 'pour h proche de 0'],
+  ['Que représente f(a) + f′(a) × h ?', 'L\'ordonnée du point de la tangente en a d\'abscisse a + h', 'On remplace la courbe par sa tangente.'],
+];
+let fi = 0, flipped = false;
+function renderFlash(){
+  const [f, b, e] = CARDS[fi];
+  $('#view').innerHTML = `
+    <div class="progress center">Carte ${fi + 1} / ${CARDS.length}</div>
+    <div class="flash${flipped ? ' flipped' : ''}" id="fc" role="button" tabindex="0" aria-label="Retourner la carte">
+      <div class="flash-in">
+        <div class="face"><span class="tag">QUESTION</span><p>${f}</p></div>
+        <div class="face back"><span class="tag">RÉPONSE</span><p>${b}</p><div class="ex">${e}</div></div>
+      </div>
+    </div>
+    <p class="center muted" style="font-size:14px">${flipped ? '&nbsp;' : 'Touche la carte pour voir la réponse'}</p>
+    <div class="row" style="justify-content:center">
+      <button class="btn ghost small" id="fp" ${fi === 0 ? 'disabled' : ''}>‹ Précédente</button>
+      <button class="btn ghost small" id="fs">Mélanger</button>
+      <button class="btn small" id="fn" ${fi === CARDS.length - 1 ? 'disabled' : ''}>Suivante ›</button>
+    </div>`;
+  const flip = () => { flipped = !flipped; $('#fc').classList.toggle('flipped', flipped); };
+  $('#fc').onclick = flip;
+  $('#fc').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } };
+  $('#fp').onclick = () => { fi--; flipped = false; renderFlash(); };
+  $('#fn').onclick = () => { fi++; flipped = false; renderFlash(); };
+  $('#fs').onclick = () => { CARDS.splice(0, CARDS.length, ...shuffle(CARDS)); fi = 0; flipped = false; renderFlash(); };
+}
+
+/* ---------- QUIZ ---------- */
+const QUIZ = [
+  { q: 'f(x) = x⁶. f′(x) =', o: ['6x⁵', '6x⁶', 'x⁵', '5x⁶'], c: 0, e: '(xⁿ)′ = n xⁿ⁻¹ avec n = 6.' },
+  { q: `f(x) = ${F('1', 'x')}. f′(x) =`, o: ['−' + F('1', 'x²'), F('1', 'x²'), '−' + F('1', 'x'), '1'], c: 0, e: 'Formule à connaître par cœur.' },
+  { q: `f(x) = ${F('1', 'x⁴')}. f′(x) =`, o: ['−' + F('4', 'x⁵'), '−' + F('4', 'x³'), F('4', 'x⁵'), '−' + F('1', 'x⁵')], c: 0, e: `(${F('1', 'xⁿ')})′ = −${F('n', 'xⁿ⁺¹')} avec n = 4.` },
+  { q: 'f(x) = √x. f′(x) =', o: [F('1', '2√x'), F('1', '√x'), '2√x', F('√x', '2')], c: 0, e: 'Sur ]0 ; +∞[.' },
+  { q: 'La fonction racine carrée est dérivable sur :', o: [']0 ; +∞[', '[0 ; +∞[', 'ℝ', ']−∞ ; 0['], c: 0, e: 'Elle est définie en 0 mais pas dérivable en 0 (tangente verticale).' },
+  { q: 'f(x) = 4x³ − 2x² + 7x − 1. f′(x) =', o: ['12x² − 4x + 7', '12x² − 4x + 7 − 1', '4x² − 2x + 7', '12x³ − 4x² + 7x'], c: 0, e: '4 × 3x² − 2 × 2x + 7 + 0 : la constante a une dérivée nulle.' },
+  { q: 'f(x) = 3x² + 4√x. f′(x) =', o: ['6x + ' + F('2', '√x'), '6x + ' + F('4', '√x'), '6x + ' + F('1', '2√x'), '6x + 2√x'], c: 0, e: `4 × ${F('1', '2√x')} = ${F('4', '2√x')} = ${F('2', '√x')}.` },
+  { q: '(uv)′ =', o: ['u′v + uv′', 'u′v′', 'u′v − uv′', 'uv′'], c: 0, e: 'Le piège classique est u′v′.' },
+  { q: `(${F('u', 'v')})′ =`, o: [F('u′v − uv′', 'v²'), F('u′v + uv′', 'v²'), F('u′', 'v′'), F('uv′ − u′v', 'v²')], c: 0, e: 'Attention à l\'ordre : u′v en premier.' },
+  { q: `(${F('1', 'v')})′ =`, o: ['−' + F('v′', 'v²'), F('1', 'v′'), F('v′', 'v²'), '−' + F('1', 'v²')], c: 0, e: 'C\'est le quotient avec u = 1, u′ = 0.' },
+  { q: 'f(x) = (2x + 1)(x − 3). f′(x) =', o: ['4x − 5', '2', '4x − 6', '2x − 5'], c: 0, e: 'u′v + uv′ = 2(x − 3) + (2x + 1) × 1 = 2x − 6 + 2x + 1 = 4x − 5.' },
+  { q: `f(x) = ${F('1', '3x + 2')}. f′(x) =`, o: ['−' + F('3', '(3x + 2)²'), F('1', '3'), F('3', '(3x + 2)²'), '−' + F('1', '(3x + 2)²')], c: 0, e: 'v = 3x + 2, v′ = 3, donc −v′/v².' },
+  { q: `f(x) = ${F('x + 1', 'x − 1')}. f′(x) =`, o: ['−' + F('2', '(x − 1)²'), F('2', '(x − 1)²'), '1', F('2x', '(x − 1)²')], c: 0, e: 'u′v − uv′ = 1 × (x − 1) − (x + 1) × 1 = −2.' },
+  { q: 'Approximation affine de f(a + h) pour h proche de 0 :', o: ['f(a) + f′(a) × h', 'f(a) + h', 'f′(a) + f(a) × h', 'f(a) × f′(a) × h'], c: 0, e: 'On suit la tangente au lieu de la courbe.' },
+  { q: 'Avec f(x) = √x, a = 4, h = 0,04 : √4,04 ≈', o: ['2,01', '2,04', '2,02', '2,001'], c: 0, e: `f(4) = 2, f′(4) = ${F('1', '4')} = 0,25 : 2 + 0,25 × 0,04 = 2,01.` },
+  { q: 'Avec f(x) = x², 1,02² ≈', o: ['1,04', '1,02', '1,004', '1,4'], c: 0, e: 'f(1) = 1, f′(1) = 2 : 1 + 2 × 0,02 = 1,04 (valeur exacte 1,0404).' },
+];
+let qz = null;
+function newQuiz(){ qz = { list: shuffle(QUIZ).map(it => { const ord = shuffle(it.o.map((_, i) => i)); return { q: it.q, o: ord.map(i => it.o[i]), c: ord.indexOf(it.c), e: it.e }; }), i: 0, score: 0, answered: false, done: false }; }
+function renderQuiz(){
+  if (!qz) newQuiz();
+  const best = store.get('best', null);
+  if (qz.done) {
+    const n = qz.list.length, pct20 = Math.round(qz.score / n * 20 * 10) / 10;
+    if (best === null || qz.score > best) store.set('best', qz.score);
+    $('#view').innerHTML = `<div class="card center">
+      <div class="muted">Score final</div>
+      <div class="big">${qz.score} / ${n}</div>
+      <p>soit <b>${String(pct20).replace('.', ',')} / 20</b>${best !== null ? ` · meilleur score : ${Math.max(best, qz.score)} / ${n}` : ''}</p>
+      <p class="muted">${qz.score === n ? 'Parfait, tu es prêt pour le DS.' : qz.score >= n * 0.7 ? 'Bien ! Revois les questions ratées dans la fiche.' : 'Reprends la fiche et le formulaire, puis recommence.'}</p>
+      <button class="btn" id="qr">Recommencer</button></div>`;
+    $('#qr').onclick = () => { newQuiz(); renderQuiz(); };
+    return;
+  }
+  const it = qz.list[qz.i];
+  $('#view').innerHTML = `
+    <div class="progress">Question ${qz.i + 1} / ${qz.list.length} · Score : ${qz.score}</div>
+    <div class="card">
+      <p class="qtxt">${it.q}</p>
+      <div id="opts">${it.o.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div id="qfb"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px">
+        <button class="btn" id="qn" disabled>${qz.i === qz.list.length - 1 ? 'Voir le score' : 'Question suivante'}</button>
+      </div>
+    </div>`;
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (qz.answered) return;
+    qz.answered = true;
+    const i = +b.dataset.i, ok = i === it.c;
+    if (ok) qz.score++;
+    document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; if (j === it.c) x.classList.add('good'); else if (j === i) x.classList.add('bad'); });
+    $('#qfb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><b class="t">${ok ? 'Exact !' : 'Pas tout à fait.'}</b>${it.e}</div>`;
+    $('#qn').disabled = false;
+  });
+  $('#qn').onclick = () => { qz.answered = false; if (qz.i === qz.list.length - 1) qz.done = true; else qz.i++; renderQuiz(); };
+}
+
+/* ---------- ENTRAÎNEMENT (exercices générés) ---------- */
+function build(q, correct, cands, e){
+  const seen = new Set([correct]), opts = [correct];
+  for (const c of shuffle(cands)) { if (opts.length >= 4) break; if (c && !seen.has(c)) { seen.add(c); opts.push(c); } }
+  const o = shuffle(opts);
+  return { q, o, c: o.indexOf(correct), e };
+}
+function genUsu(){
+  const t = rnd(0, 7), k = nz(9), n = rnd(4, 8);
+  const L = [
+    () => [num(k), '0', ['1', num(k), num(k) + 'x', 'x', num(-k)], 'La dérivée d\'une constante est nulle.'],
+    () => [poly([0, k]), num(k), ['0', poly([0, k]), 'x', '1'], '(ax)′ = a.'],
+    () => ['x²', '2x', ['x', '2', '2x²', 'x³'], '(x²)′ = 2x.'],
+    () => ['x³', '3x²', ['3x', 'x²', '3x³', '2x³'], '(xⁿ)′ = n xⁿ⁻¹ avec n = 3.'],
+    () => ['x' + sup(n), n + 'x' + sup(n - 1), [n + 'x' + sup(n), (n - 1) + 'x' + sup(n - 1), 'x' + sup(n - 1), n + 'x' + sup(n + 1)], `(xⁿ)′ = n xⁿ⁻¹ avec n = ${n}.`],
+    () => [F('1', 'x'), '−' + F('1', 'x²'), [F('1', 'x²'), '−' + F('1', 'x'), '−' + F('2', 'x²'), '0'], `(${F('1', 'x')})′ = −${F('1', 'x²')}.`],
+    () => { const m = rnd(2, 5); return [F('1', pw(m)), '−' + F(m, pw(m + 1)), ['−' + F(m, pw(m - 1)), F(m, pw(m + 1)), '−' + F('1', pw(m + 1)), '−' + F(m + 1, pw(m + 1))], `(${F('1', 'xⁿ')})′ = −${F('n', 'xⁿ⁺¹')} avec n = ${m}.`]; },
+    () => ['√x', F('1', '2√x'), [F('1', '√x'), '2√x', F('√x', '2'), F('2', '√x')], `(√x)′ = ${F('1', '2√x')}, sur ]0 ; +∞[.`],
+  ];
+  const [f, a, c, e] = L[t]();
+  return build(`Dérivée de <b>f(x) = ${f}</b> ?`, a, c, e);
+}
+/* terme bonus : k√x ou k/x */
+function extra(){
+  const k = nz(8), t = rnd(0, 2);
+  if (t === 0) return null;
+  if (t === 1) { // k√x → k/(2√x)
+    const a = Math.abs(k), d = a % 2 === 0 ? F(a / 2, '√x') : F(a, '2√x');
+    return { f: [k, (a === 1 ? '' : a) + '√x'], d: [k, d], wrong: [k, F(a, '√x')] };
+  }
+  const a = Math.abs(k); // k/x → −k/x²
+  return { f: [k, F(a, 'x')], d: [-k, F(a, 'x²')], wrong: [k, F(a, 'x²')] };
+}
+const cat = (s, [k, body]) => (s === '0' ? (k < 0 ? '−' : '') : s + (k < 0 ? ' − ' : ' + ')) + body;
+function genSum(){
+  const deg = rnd(2, 3), P = trim([rnd(-9, 9), nz(7), nz(6), deg === 3 ? nz(5) : 0]);
+  const D = der(P), ex = extra();
+  let f = poly(P), d = poly(D), w1 = poly(add(D, [P[0]])), w2 = poly(P.map((k, i) => k * i)), w3 = poly(der(D).length ? add(D, sc(0, D)) : D);
+  w3 = poly(D.map((k, i) => i === 0 ? -k : k));
+  if (ex) { f = cat(f, ex.f); d = cat(d, ex.d); w1 = cat(w1, ex.d); w2 = cat(w2, ex.d); w3 = cat(poly(D), ex.wrong); }
+  return build(`Dérivée de <b>f(x) = ${f}</b> ?`, d, [w1, w2, w3, cat(poly(D.map((k, i) => i === D.length - 1 ? k + 1 : k)), ex ? ex.d : [0, ''])].map(s => s.replace(/ \+ $/, '')),
+    `On dérive terme à terme : (xⁿ)′ = n xⁿ⁻¹, (ku)′ = ku′, la constante disparaît${ex ? `, et ${ex.f[1].includes('√') ? `(√x)′ = ${F('1', '2√x')}` : `(${F('1', 'x')})′ = −${F('1', 'x²')}`}` : ''}. f′(x) = <b>${d}</b>.`);
+}
+function genProd(){
+  const u = [nz(5), nz(4)], v = Math.random() < .5 ? [nz(6), nz(4)] : [nz(5), 0, nz(3)];
+  const up = der(u), vp = der(v), D = add(mul(up, v), mul(u, vp));
+  const fx = `${par(poly(u))}${par(poly(v))}`;
+  return build(`Dérivée de <b>f(x) = ${fx}</b> ?`, poly(D),
+    [poly(mul(up, vp)), poly(add(mul(up, v), sc(-1, mul(u, vp)))), poly(mul(up, v)), poly(add(D, [1])), poly(add(D, [0, 1])), poly(sc(-1, D))],
+    `u = ${poly(u)}, u′ = ${poly(up)} ; v = ${poly(v)}, v′ = ${poly(vp)}.<br>f′(x) = u′v + uv′ = ${pp(up)} × ${pp(v)} + ${pp(u)} × ${pp(vp)} = <b>${poly(D)}</b>.`);
+}
+function genInv(){
+  const v = Math.random() < .5 ? [nz(6), nz(5)] : [rnd(-4, 4), nz(5), nz(3)];
+  const vp = der(v), den = `(${poly(v)})²`;
+  const ans = F(poly(sc(-1, vp)), den);
+  return build(`Dérivée de <b>f(x) = ${F('1', poly(v))}</b> ?`, ans,
+    [F(poly(vp), den), F('1', poly(vp)), F('−1', den), F(poly(sc(-1, vp)), poly(v)), F('1', den)],
+    `v = ${poly(v)}, v′ = ${poly(vp)}. f′(x) = −${F('v′', 'v²')} = <b>${ans}</b>.`);
+}
+function genQuot(){
+  let a, b, c, d;
+  do { a = nz(5); b = nz(6); c = nz(4); d = nz(6); } while (a * d - b * c === 0);
+  const u = [b, a], v = [d, c], N = a * d - b * c, den = `(${poly(v)})²`;
+  return build(`Dérivée de <b>f(x) = ${F(poly(u), poly(v))}</b> ?`, F(num(N), den),
+    [F(num(-N), den), F(num(a * d + b * c), den), F(num(a), num(c)), F(num(N), poly(v)), F(poly([N, 2 * a * c]), den)],
+    `u = ${poly(u)}, u′ = ${num(a)} ; v = ${poly(v)}, v′ = ${num(c)}.<br>u′v − uv′ = ${a === 1 ? '' : a === -1 ? '−' : num(a)}${par(poly(v))} − ${par(poly(u))} × ${c < 0 ? par(num(c)) : num(c)} = ${poly([a * d, a * c])} − ${par(poly([b * c, a * c]))} = ${num(N)}.<br>f′(x) = <b>${F(num(N), den)}</b>.`);
+}
+function genApprox(){
+  const t = rnd(0, 3), h = pick([0.01, 0.02, 0.03, -0.01, -0.02, 0.05, 0.001]);
+  let f, a, fa, fp, lab, val, fpTxt;
+  if (t === 0) { a = rnd(1, 6); f = 'x²'; fa = a * a; fp = 2 * a; fpTxt = '2x'; lab = `${num(a + h)}²`; }
+  if (t === 1) { a = pick([1, 2]); f = 'x³'; fa = a ** 3; fp = 3 * a * a; fpTxt = '3x²'; lab = `${num(a + h)}³`; }
+  if (t === 2) { a = pick([1, 4, 16, 25, 100]); f = '√x'; fa = Math.sqrt(a); fp = 1 / (2 * fa); fpTxt = F('1', '2√x'); lab = `√${num(a + h)}`; }
+  if (t === 3) { a = pick([1, 2, 4, 5, 10]); f = F('1', 'x'); fa = 1 / a; fp = -1 / (a * a); fpTxt = '−' + F('1', 'x²'); lab = F('1', num(a + h)); }
+  val = fa + fp * h;
+  return build(`À l'aide d'une approximation affine, donner une valeur approchée de <b>${lab}</b>.`, num(val),
+    [num(fa), num(fa + h), num(fa - fp * h), num(fa + fp), num(fa * (1 + h))],
+    `f(x) = ${f}, a = ${num(a)}, h = ${num(h)}. f′(x) = ${fpTxt}, donc f(a) = ${num(fa)} et f′(a) = ${num(fp)}.<br>f(a + h) ≈ ${num(fa)} + ${num(fp)} × ${h < 0 ? par(num(h)) : num(h)} = <b>${num(val)}</b>.`);
+}
+const GENS = { usu: ['Fonctions usuelles', genUsu], sum: ['Sommes', genSum], prod: ['Produit', genProd], inv: ['Inverse', genInv], quot: ['Quotient', genQuot], app: ['Approximation', genApprox], mix: ['Tout mélangé', null] };
+let tr = { type: store.get('type', 'mix'), ex: null, answered: false, ok: store.get('ok', 0), tot: store.get('tot', 0) };
+function newEx(){
+  const key = tr.type === 'mix' ? pick(['usu', 'sum', 'sum', 'prod', 'prod', 'inv', 'quot', 'quot', 'app']) : tr.type;
+  tr.ex = GENS[key][1](); tr.ex.kind = GENS[key][0]; tr.answered = false;
+}
+function renderTrain(){
+  if (!tr.ex) newEx();
+  const it = tr.ex;
+  $('#view').innerHTML = `
+    <div class="row" style="margin-bottom:12px"><div class="seg">${Object.entries(GENS).map(([k, [l]]) => `<button data-k="${k}" aria-pressed="${tr.type === k}">${l}</button>`).join('')}</div></div>
+    <div class="progress">${it.kind} · Réussis : ${tr.ok} / ${tr.tot} <button class="btn ghost small" id="rz" style="margin-left:8px;padding:2px 10px;font-size:12px">remettre à 0</button></div>
+    <div class="card">
+      <div class="qtxt">${it.q}</div>
+      <div>${it.o.map((o, i) => `<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>
+      <div id="tfb"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" id="tn" ${tr.answered ? '' : 'disabled'}>Exercice suivant</button></div>
+    </div>
+    <p class="muted center" style="font-size:14px">Les exercices sont tirés au hasard : il y en a à l'infini. Cherche sur un brouillon avant de cliquer !</p>`;
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { tr.type = b.dataset.k; store.set('type', tr.type); newEx(); renderTrain(); });
+  $('#rz').onclick = () => { tr.ok = 0; tr.tot = 0; store.set('ok', 0); store.set('tot', 0); renderTrain(); };
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    if (tr.answered) return;
+    tr.answered = true;
+    const i = +b.dataset.i, ok = i === it.c;
+    tr.tot++; if (ok) tr.ok++;
+    store.set('ok', tr.ok); store.set('tot', tr.tot);
+    document.querySelectorAll('.opt').forEach((x, j) => { x.disabled = true; if (j === it.c) x.classList.add('good'); else if (j === i) x.classList.add('bad'); });
+    $('#tfb').innerHTML = `<div class="fb ${ok ? 'good' : 'bad'}"><b class="t">${ok ? 'Exact !' : 'Pas tout à fait.'}</b>${it.e}</div>`;
+    $('#tn').disabled = false;
+    document.querySelector('.progress').firstChild.textContent = `${it.kind} · Réussis : ${tr.ok} / ${tr.tot} `;
+  });
+  $('#tn').onclick = () => { newEx(); renderTrain(); };
+}
+
+/* ---------- onglets ---------- */
+const VIEWS = { fiche: renderFiche, form: renderForm, approx: renderApprox, flash: renderFlash, quiz: renderQuiz, train: renderTrain };
+function show(tab){
+  if (!VIEWS[tab]) tab = 'fiche';
+  document.querySelectorAll('.tab[data-tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tab));
+  store.set('tab', tab);
+  VIEWS[tab]();
+}
+document.querySelectorAll('.tab[data-tab]').forEach(t => t.onclick = () => show(t.dataset.tab));
+show(store.get('tab', 'fiche'));
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return; // non disponible (ex. iPhone) : on laisse le bouton caché
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = b.ariaLabel = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>
