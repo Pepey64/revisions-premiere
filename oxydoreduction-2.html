@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oxydoréduction 2 : réactions et équations — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+:root{
+  --bg:#0F2A2E; --bg2:#163A3F; --ink:#14201F; --paper:#F3F1EA; --paper2:#E4E1D6;
+  --accent:#E8A33D; --accent2:#F2C26B; --ok:#3F7D4E; --okbg:#E3F0E5; --ko:#A8443B; --kobg:#F6E2DF;
+  --muted:#B9C9C6; --shadow:rgba(0,0,0,.35); --brown:#7A5418;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1D4A50 0%,var(--bg) 60%);font-family:'Work Sans',sans-serif;color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:28px 14px 56px}
+.back{align-self:flex-start;color:var(--muted);font-size:13px;text-decoration:none;margin:-10px 0 12px}
+.header{text-align:center;max-width:640px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--accent2);margin-bottom:6px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,5vw,38px);margin:0 0 6px;line-height:1.1}
+.subtitle{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.28);padding:4px;border-radius:22px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.tab{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.active{background:var(--accent);color:var(--ink)}
+.stage{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
+.progress{font-size:13px;color:var(--accent2);margin-bottom:14px;text-align:center}
+.card{width:100%;background:var(--paper);color:var(--ink);border-radius:14px;padding:24px 22px;box-shadow:0 18px 40px var(--shadow);margin-bottom:16px}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 12px;color:var(--ink)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:16px 0 6px;color:#9A6A1E}
+.card p,.card li{font-size:15px;line-height:1.55}
+.card ul{padding-left:20px;margin:6px 0}
+.formula{background:var(--bg);color:var(--accent2);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;border-radius:10px;padding:12px;margin:10px 0}
+.eq{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;margin:10px 0;line-height:1.5}
+.note{background:var(--paper2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.warn{background:var(--kobg);border-left:4px solid var(--ko);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0;color:#5E231E}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.chip{border:1px solid rgba(232,163,61,.6);background:transparent;color:var(--paper);border-radius:999px;padding:8px 13px;font-family:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+table.av{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+table.av th,table.av td{border:1px solid #C9C4B5;padding:7px 5px;text-align:center;vertical-align:middle}
+table.av th{background:var(--paper2);font-family:'Space Grotesk',sans-serif}
+table.av td.lab{font-weight:600;background:#FAF8F2;font-size:13px}
+.scroll{overflow-x:auto;width:100%}
+/* flashcards */
+.flash-wrap{perspective:1400px;width:100%;max-width:560px;aspect-ratio:16/11;max-height:360px}
+.flash-card{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1)}
+.flash-card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;box-shadow:0 18px 40px var(--shadow)}
+.face .label{position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:.06em;color:#9A6A1E;font-weight:600}
+.face p{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.35;margin:0;font-weight:500}
+.face.back{transform:rotateY(180deg);background:var(--bg2);color:var(--paper);border:1px solid rgba(232,163,61,.5)}
+.face.back .label{color:var(--accent2)}
+.face.back p{font-weight:600}
+.face.back .explain{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;min-height:16px;text-align:center}
+.nav-row{display:flex;gap:16px;margin-top:20px;align-items:center}
+.nav-btn{background:none;border:1px solid var(--accent);color:var(--accent2);width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.shuffle{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+/* quiz */
+.prompt{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 18px;line-height:1.35}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid rgba(0,0,0,.14);border-radius:10px;padding:13px 15px;margin-bottom:10px;font-family:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.option:hover:not(:disabled){border-color:var(--accent)}
+.option.correct{background:var(--okbg);border-color:var(--ok);color:#22482B;font-weight:600}
+.option.incorrect{background:var(--kobg);border-color:var(--ko);color:#5E231E;font-weight:600}
+.option:disabled{cursor:default}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:14px;line-height:1.55}
+.feedback.correct{background:var(--okbg);color:#22482B}
+.feedback.incorrect{background:var(--kobg);color:#5E231E}
+.feedback.info{background:var(--paper2);color:var(--ink)}
+.feedback strong{display:block;margin-bottom:4px}
+.footer-row{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.primary{background:var(--bg);color:var(--paper);border:none;padding:12px 22px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.primary:disabled{opacity:.35;cursor:default}
+.secondary{background:transparent;color:var(--bg);border:1.5px solid var(--bg);padding:11px 20px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.score{text-align:center;padding:40px 28px}
+.score .big{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#9A6A1E;margin:6px 0}
+.restart{margin-top:20px;background:var(--accent);color:var(--ink);border:none;padding:12px 26px;border-radius:999px;font-weight:600;font-family:inherit;cursor:pointer}
+/* exercices */
+.data{background:var(--paper2);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0;line-height:1.6}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:15px}
+.q label{flex:1 1 260px}
+.q input,.q select{font-family:inherit;font-size:16px;padding:9px 10px;border:1.5px solid rgba(0,0,0,.2);border-radius:8px;width:150px;background:#fff;color:var(--ink)}
+.q .unit{font-size:14px;color:#55615F;min-width:70px}
+input.good,select.good{border-color:var(--ok)!important;background:var(--okbg)!important}
+input.bad,select.bad{border-color:var(--ko)!important;background:var(--kobg)!important}
+table.av input{width:72px;font-family:inherit;font-size:15px;padding:6px;border:1.5px solid rgba(0,0,0,.2);border-radius:6px;text-align:center}
+.coef{width:60px!important}
+.small{font-size:13px;color:#55615F}
+.streak{font-size:13px;color:var(--accent2);margin-bottom:12px;text-align:center}
+.corr{margin-top:14px;background:#fff;border:1px dashed #9A6A1E;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+.corr ol{padding-left:20px;margin:4px 0}
+footer{margin-top:28px;font-size:12px;color:rgba(243,241,234,.45);text-align:center}
+
+.term{white-space:nowrap}.arrow{padding:0 4px}
+input.ci{width:48px;height:44px;font-family:inherit;font-size:17px;padding:4px;margin:3px 0;border:1.5px solid rgba(0,0,0,.3);border-radius:6px;text-align:center;background:#fff;color:var(--ink)}
+input:disabled,select:disabled{opacity:1;color:var(--ink)}
+.q select{width:auto;max-width:100%;min-width:150px;min-height:44px}.q input{min-height:44px}
+.step{border-top:1px solid #CFCABB;margin-top:18px;padding-top:4px}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);align-items:center;justify-content:center;font-size:14px;margin-right:8px}
+.ox{color:#A63A1E;font-weight:700}.re{color:#1F5A96;font-weight:700}.el{color:#7A5418;font-weight:700}
+.card ol{padding-left:22px}.card ol li{margin:7px 0}
+.formula,.eq{overflow-x:auto;overflow-y:hidden}
+sub,sup{line-height:0;font-size:.72em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.vs>div{border-radius:10px;padding:12px;font-size:14.5px;line-height:1.5}
+.vs .o{background:#F8E4DC;border:1.5px solid #A63A1E}.vs .r{background:#DEE9F5;border:1.5px solid #1F5A96}
+button:focus-visible,input:focus-visible,select:focus-visible,.flash-card:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.fig{display:block;width:100%;max-width:440px;margin:10px auto}
+.secondary{color:var(--ink);border-color:var(--ink)}
+footer{color:rgba(243,241,234,.7)}
+.labo{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:14px;align-items:center}
+.lect{background:var(--paper2);border-radius:10px;padding:10px 14px;margin-bottom:10px;line-height:1.5}.lect b{font-size:24px;font-family:'Space Grotesk',sans-serif}
+.cmd{display:flex;flex-wrap:wrap;gap:8px}.cmd button{padding:10px 14px}.cmd button:disabled{opacity:.35}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.leg span{color:var(--c);font-weight:600}
+@media(max-width:560px){.labo{grid-template-columns:130px 1fr;gap:8px;align-items:start}.labo>div:last-child{display:contents}.labo>div:first-child{grid-row:1/3}.lect{margin:0}.cmd{align-content:start}.gr{grid-column:1/-1}.cmd button{padding:9px 10px;font-size:13px}.lect b{font-size:20px}}
+[hidden]{display:none!important}
+@media(max-width:480px){.vs{grid-template-columns:1fr}.card{padding:20px 15px}.eq{font-size:16.5px}.q label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#33190F;--bg2:#4A2618;--top:#74402A}
+body{background:radial-gradient(ellipse at top,var(--top) 0%,var(--bg) 60%) fixed var(--bg)}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Toutes les révisions</a>
+<div class="header">
+  <div class="eyebrow">PHYSIQUE-CHIMIE · PREMIÈRE SPÉCIALITÉ</div>
+  <h1>Oxydoréduction 2</h1>
+  <div class="subtitle">Écrire l'équation d'une réaction · interpréter une expérience · avancement</div>
+</div>
+<div class="tabs">
+  <button class="tab active" data-mode="cours">Cours</button>
+  <button class="tab" data-mode="pas">Pas à pas</button>
+  <button class="tab" data-mode="labo">Labo</button>
+  <button class="tab" data-mode="exo">Exercices</button>
+  <button class="tab" data-mode="flash">Flashcards</button>
+  <button class="tab" data-mode="quiz">Quiz noté</button>
+</div>
+<div class="stage" id="stage"></div>
+<footer>Conforme au programme de spécialité (BO spécial n° 1 du 22 janvier 2019). Scores enregistrés sur cet appareil.</footer>
+
+<script>
+const KEY='oxydoreduction-2-stats';
+const TAVEX=`<div class="scroll"><table class="av"><tr><th>État (mmol)</th><th>x</th><th>Cu</th><th>Ag⁺</th><th>Cu²⁺</th><th>Ag</th></tr>
+<tr><td class="lab">Initial</td><td>0</td><td>5,0</td><td>4,0</td><td>0</td><td>0</td></tr>
+<tr><td class="lab">En cours</td><td>x</td><td>5,0 − x</td><td>4,0 − 2x</td><td>x</td><td>2x</td></tr>
+<tr><td class="lab">Final</td><td>x<sub>max</sub> = 2,0</td><td>3,0</td><td>0</td><td>2,0</td><td>4,0</td></tr></table></div>`;
+const COURS=[
+{t:"1. Le principe",h:`<h2>1. Une réaction, deux couples</h2>
+<p>Une réaction d'oxydoréduction est un <b>transfert d'électrons</b> entre :</p>
+<ul><li>l'<b class="ox">oxydant</b> d'un couple, qui capte les électrons ;</li><li>le <b class="re">réducteur</b> d'un <b>autre</b> couple, qui les cède.</li></ul>
+<div class="formula">Ox₁ + Red₂ → Red₁ + Ox₂</div>
+<p>Les électrons passent directement de l'un à l'autre. Ils ne restent pas libres dans la solution, donc :</p>
+<div class="note"><b>Règle d'or</b> : nombre d'électrons cédés = nombre d'électrons captés. Il n'y a <b>jamais d'électrons</b> dans l'équation finale.</div>
+<div class="note">Besoin de revoir les demi-équations ? Va dans l'appli <a href="oxydoreduction-1.html">Oxydoréduction 1</a>.</div>`},
+{t:"2. La méthode",h:`<h2>2. Écrire l'équation : 4 étapes</h2>
+<p><b>Exemple modèle</b> : on plonge du cuivre Cu dans une solution d'ions argent Ag⁺. Couples : Ag⁺/Ag et Cu²⁺/Cu.</p>
+<ol><li><b>Je repère les réactifs.</b> Ils sont dans l'énoncé : <span class="ox">Ag⁺</span> (oxydant de Ag⁺/Ag) et <span class="re">Cu</span> (réducteur de Cu²⁺/Cu).</li>
+<li><b>J'écris chaque demi-équation avec le réactif à gauche.</b><div class="eq">Ag⁺ + e⁻ → Ag<br>Cu → Cu²⁺ + 2 e⁻</div></li>
+<li><b>J'égalise les électrons.</b> Ag⁺ en capte 1, Cu en cède 2 : je multiplie la première par 2.<div class="eq">(Ag⁺ + e⁻ → Ag) <b>× 2</b><br>(Cu → Cu²⁺ + 2 e⁻) <b>× 1</b></div></li>
+<li><b>J'additionne et je simplifie.</b> Les électrons disparaissent.<div class="eq">2 Ag⁺ + Cu → 2 Ag + Cu²⁺</div></li></ol>
+<div class="note"><b>Je vérifie</b> : Ag 2 = 2 ; Cu 1 = 1 ; charges +2 = +2. ✔</div>
+<div class="warn">Écrire « Ag⁺ + Cu → Ag + Cu²⁺ » est faux : les éléments sont équilibrés, mais pas les charges (+1 et +2).</div>`},
+{t:"3. Exemple avec H⁺",h:`<h2>3. Permanganate et ions fer (II)</h2>
+<p>On mélange MnO₄⁻ et Fe²⁺ en milieu acide. Couples : MnO₄⁻/Mn²⁺ et Fe³⁺/Fe²⁺.</p>
+<ol><li>Réactifs : <span class="ox">MnO₄⁻</span> (oxydant) et <span class="re">Fe²⁺</span> (ici réducteur).</li>
+<li><div class="eq">MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O<br>Fe²⁺ → Fe³⁺ + e⁻</div></li>
+<li>5 électrons captés, 1 seul cédé : la deuxième est multipliée par 5.</li>
+<li><div class="eq">MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺</div></li></ol>
+<div class="note"><b>Je vérifie les charges</b> : −1 + 8 + 5 × 2 = +17 et 2 + 5 × 3 = +17. ✔</div>
+<p>Cette réaction est la plus utilisée dans les <a href="titrage.html">titrages</a>.</p>`},
+{t:"4. Simplifier H⁺",h:`<h2>4. Quand H⁺ ou H₂O est des deux côtés</h2>
+<p>MnO₄⁻ réagit avec l'eau oxygénée H₂O₂. Couples : MnO₄⁻/Mn²⁺ et O₂/H₂O₂.</p>
+<div class="eq">(MnO₄⁻ + 8 H⁺ + 5 e⁻ → Mn²⁺ + 4 H₂O) × 2<br>(H₂O₂ → O₂ + 2 H⁺ + 2 e⁻) × 5</div>
+<p>On additionne : 10 e⁻ de chaque côté s'éliminent, mais il reste H⁺ à gauche <b>et</b> à droite.</p>
+<div class="eq">2 MnO₄⁻ + <u>16 H⁺</u> + 5 H₂O₂ → 2 Mn²⁺ + 8 H₂O + 5 O₂ + <u>10 H⁺</u></div>
+<p>On enlève 10 H⁺ des deux côtés : 16 − 10 = 6.</p>
+<div class="eq">2 MnO₄⁻ + 6 H⁺ + 5 H₂O₂ → 2 Mn²⁺ + 8 H₂O + 5 O₂</div>
+<div class="warn"><b>À retenir</b> : une même espèce ne doit pas apparaître des deux côtés de l'équation finale.</div>`},
+{t:"5. Lire une expérience",h:`<h2>5. Des observations aux électrons</h2>
+<p>En DS et en TP, on part souvent de ce qu'on voit. Je me pose deux questions : <b>qu'est-ce qui disparaît ? qu'est-ce qui apparaît ?</b></p>
+<div class="scroll"><table class="av"><tr><th>Ce que je vois</th><th>Ce que j'en déduis</th></tr>
+<tr><td>Le bleu de la solution pâlit</td><td>Cu²⁺ est consommé</td></tr>
+<tr><td>Un dépôt rouge se forme</td><td>Cu est formé</td></tr>
+<tr><td>Un gaz détone à la flamme</td><td>H₂ est formé</td></tr>
+<tr><td>Soude → précipité <b>vert</b></td><td>présence de Fe²⁺</td></tr>
+<tr><td>Soude → précipité <b>rouille</b></td><td>présence de Fe³⁺</td></tr>
+<tr><td>Soude → précipité <b>bleu</b></td><td>présence de Cu²⁺</td></tr>
+<tr><td>Le violet disparaît</td><td>MnO₄⁻ est consommé</td></tr>
+<tr><td>Le jaune-brun disparaît</td><td>I₂ est consommé</td></tr></table></div>
+<div class="note"><b>Exemple rédigé</b> : « La solution devient bleue : des ions Cu²⁺ se sont formés à partir du métal Cu. Donc Cu a cédé des électrons : Cu → Cu²⁺ + 2 e⁻. Le cuivre a été oxydé, il est le réducteur. »</div>
+<p>Entraîne-toi dans l'onglet <b>Labo</b>.</p>`},
+{t:"6. Avancement et DS",h:`<h2>6. Le bilan de matière</h2>
+<p>Une fois l'équation écrite, on utilise le tableau d'avancement comme d'habitude.</p>
+<p><b>Exemple</b> : 5,0 mmol de Cu et 4,0 mmol de Ag⁺. Réaction totale : Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag.</p>${TAVEX}
+<ul><li>Cu disparaîtrait pour x = 5,0 / 1 = 5,0 mmol.</li><li>Ag⁺ disparaîtrait pour x = 4,0 / 2 = 2,0 mmol.</li><li>La plus petite valeur l'emporte : x<sub>max</sub> = 2,0 mmol, <b>Ag⁺ est limitant</b>.</li></ul>
+<div class="warn">On divise par le coefficient avant de comparer. Avec 5,0 mmol de Ag⁺ et 4,0 mmol de Cu, Ag⁺ serait encore limitant, même s'il y en a plus (5,0 / 2 = 2,5 et 4,0 / 1 = 4,0).</div>
+<h3>Le plan type d'un exercice de DS</h3>
+<ol><li>Identifier les réactifs et les deux couples.</li><li>Écrire les deux demi-équations.</li><li>Écrire l'équation de la réaction et la vérifier.</li><li>Calculer les quantités initiales : n = m / M ou n = C × V (V en L).</li><li>Trouver x<sub>max</sub>, puis la composition finale.</li></ol>`}
+];
+const CARDS=[
+{q:"Entre quelles espèces a lieu une réaction d'oxydoréduction ?",a:"L'oxydant d'un couple et le réducteur d'un autre couple",e:"Ox₁ + Red₂ → Red₁ + Ox₂."},
+{q:"Y a-t-il des électrons dans l'équation finale ?",a:"Jamais",e:"Les électrons cédés sont tous captés."},
+{q:"Quelles sont les 4 étapes pour écrire l'équation ?",a:"Réactifs → demi-équations → égaliser les e⁻ → additionner et simplifier",e:"Puis vérifier les éléments et les charges."},
+{q:"Dans quel sens écrit-on chaque demi-équation ?",a:"Le réactif à gauche de la flèche",e:"Le sens dépend de ce qu'on mélange."},
+{q:"Une demi-équation a 2 e⁻, l'autre 3 e⁻. Par quoi multiplier ?",a:"La première par 3, la deuxième par 2",e:"On obtient 6 e⁻ de chaque côté."},
+{q:"H⁺ apparaît des deux côtés. Que fait-on ?",a:"On simplifie",e:"16 H⁺ à gauche et 10 H⁺ à droite : il reste 6 H⁺ à gauche."},
+{q:"Équation entre Cu et Ag⁺ ?",a:"Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag",e:"Charges : +2 = +2."},
+{q:"Équation entre I₂ et S₂O₃²⁻ ?",a:"I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻",e:"Charges : −4 = −4."},
+{q:"Équation entre MnO₄⁻ et Fe²⁺ ?",a:"MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺",e:"Charges : +17 = +17."},
+{q:"Soude et précipité vert : quel ion ?",a:"Fe²⁺",e:"Rouille : Fe³⁺. Bleu : Cu²⁺."},
+{q:"Un gaz détone à l'approche d'une flamme. Lequel ?",a:"Le dihydrogène H₂",e:"Il vient de la réduction des ions H⁺ : 2 H⁺ + 2 e⁻ → H₂."},
+{q:"Comment trouver le réactif limitant ?",a:"C'est celui dont n / coefficient est le plus petit",e:"Cette valeur est x<sub>max</sub>."},
+{q:"Une solution incolore devient bleue au contact du cuivre. Pourquoi ?",a:"Des ions Cu²⁺ se forment",e:"Le cuivre est oxydé : Cu → Cu²⁺ + 2 e⁻."}
+];
+const QUIZ=[
+{q:"Dans l'équation d'une réaction d'oxydoréduction, les électrons :",o:["n'apparaissent pas","sont à gauche","sont à droite","sont des deux côtés"],e:"Tous les électrons cédés sont captés : ils s'éliminent."},
+{q:"On mélange Zn et Cu²⁺ (couples Zn²⁺/Zn et Cu²⁺/Cu). L'équation est :",o:["Zn + Cu²⁺ → Zn²⁺ + Cu","Zn²⁺ + Cu → Zn + Cu²⁺","Zn + Cu → Zn²⁺ + Cu²⁺","Zn + 2 Cu²⁺ → Zn²⁺ + 2 Cu"],e:"Les réactifs sont à gauche. 2 électrons échangés dans les deux cas."},
+{q:"Zn + 2 H⁺ → Zn²⁺ + H₂. L'oxydant est :",o:["H⁺","Zn","Zn²⁺","H₂"],e:"H⁺ capte les électrons cédés par le zinc."},
+{q:"Fe³⁺ réagit avec I⁻ (couples Fe³⁺/Fe²⁺ et I₂/I⁻). L'équation est :",o:["2 Fe³⁺ + 2 I⁻ → 2 Fe²⁺ + I₂","Fe³⁺ + 2 I⁻ → Fe²⁺ + I₂","Fe³⁺ + I⁻ → Fe²⁺ + I₂","2 Fe³⁺ + I⁻ → 2 Fe²⁺ + I₂"],e:"Fe³⁺ capte 1 e⁻, deux I⁻ en cèdent 2 : on multiplie la première demi-équation par 2. Charges : +4 = +4."},
+{q:"Al → Al³⁺ + 3 e⁻ et 2 H⁺ + 2 e⁻ → H₂. Par quoi faut-il multiplier ?",o:["Al par 2 et H⁺ par 3","Al par 3 et H⁺ par 2","les deux par 6","Al par 1 et H⁺ par 1"],e:"2 × 3 = 6 e⁻ cédés et 3 × 2 = 6 e⁻ captés."},
+{q:"L'équation « Ag⁺ + Cu → Ag + Cu²⁺ » est :",o:["fausse : les charges ne sont pas équilibrées","juste","fausse : les éléments ne sont pas équilibrés","fausse : il manque des électrons"],e:"Charge +1 à gauche, +2 à droite. Il faut 2 Ag⁺."},
+{q:"Un clou en fer dans une solution de Cu²⁺ se couvre d'un dépôt rouge. L'espèce oxydée est :",o:["Fe","Cu²⁺","Cu","Fe²⁺"],e:"Fe cède des électrons à Cu²⁺, donc Fe est oxydé en Fe²⁺."},
+{q:"Après réaction, la soude donne un précipité vert. La solution contient :",o:["des ions Fe²⁺","des ions Fe³⁺","des ions Cu²⁺","des ions Ag⁺"],e:"Vert : Fe²⁺. Rouille : Fe³⁺. Bleu : Cu²⁺."},
+{q:"Après addition, on lit 16 H⁺ à gauche et 10 H⁺ à droite. On écrit :",o:["6 H⁺ à gauche","6 H⁺ à droite","26 H⁺ à gauche","16 H⁺ à gauche et 10 H⁺ à droite"],e:"On retire 10 H⁺ de chaque côté."},
+{q:"Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag avec 3,0 mmol de Cu et 4,0 mmol de Ag⁺. Le réactif limitant est :",o:["Ag⁺","Cu","les deux","Cu²⁺"],e:"3,0 / 1 = 3,0 et 4,0 / 2 = 2,0. La plus petite valeur est celle de Ag⁺."},
+{q:"Avec les mêmes données, combien de Cu reste-t-il ?",o:["1,0 mmol","2,0 mmol","0 mmol","3,0 mmol"],e:"x<sub>max</sub> = 2,0 mmol, donc 3,0 − 2,0 = 1,0 mmol."},
+{q:"MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺. Combien d'électrons un ion MnO₄⁻ capte-t-il ?",o:["5","1","8","4"],e:"Chacun des 5 Fe²⁺ cède 1 électron."}
+];
+
+/* ================= OUTILS ================= */
+/* On écrit les formules en Unicode (MnO₄⁻) : F() les transforme en vrais indices et exposants. */
+const SUBS='₀₁₂₃₄₅₆₇₈₉', SUPS={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−'};
+function F(s){return String(s).replace(/(\d) (?=[A-Z][A-Za-z]?[A-Z₀-₉⁰¹²³⁴-⁹⁺⁻a-z]*|e⁻)/g,'$1\u00a0').replace(/[₀-₉]+/g,m=>'<sub>'+[...m].map(c=>SUBS.indexOf(c)).join('')+'</sub>').replace(/[⁰¹²³⁴-⁹⁺⁻]+/g,m=>'<sup>'+[...m].map(c=>SUPS[c]).join('')+'</sup>');}
+const stage=document.getElementById('stage');
+let mode='cours';
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=F(html);return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a,not){let x;do{x=a[Math.floor(Math.random()*a.length)];}while(a.length>1&&x===not);return x;}
+function fr(x){return String(x).replace('.',',');}
+function sci(x,p=3){
+  if(x===0) return '0';
+  let e=Math.floor(Math.log10(Math.abs(x))+1e-12);
+  if(e>=-1&&e<=2) return fr(Number(x.toPrecision(p)).toFixed(Math.max(0,p-1-e)));
+  let m=Number((x/Math.pow(10,e)).toPrecision(p)); if(Math.abs(m)>=10){m/=10;e++;}
+  return fr(m.toFixed(p-1))+'×10<sup>'+(e<0?'−'+(-e):e)+'</sup>';
+}
+function parseNum(s){s=String(s??'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/[×x*]10\^?/i,'e');return s===''?NaN:Number(s);}
+function close(v,exp,ref){return !isNaN(v)&&Math.abs(v-exp)<=Math.max(Math.abs(exp)*0.02,(ref||0)*0.005,1e-12);}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+const co=a=>a===1?'':a+' ';
+let ST={best:0};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function stat(k){return ST[k]||(ST[k]={g:0,t:0});}
+function streakTxt(k){return `Exercices réussis du premier coup : ${stat(k).g} / ${stat(k).t}`;}
+let timer=null;
+function render(){clearInterval(timer);timer=null;stage.innerHTML='';VUES[mode]();}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-current');});
+  t.classList.add('active');t.setAttribute('aria-current','page');mode=t.dataset.mode;render();window.scrollTo(0,0);
+}));
+
+/* ================= COURS ================= */
+let coursI=0;
+function renderCours(){
+  const toc=el('div','toc');
+  COURS.forEach((c,i)=>{const b=el('button','chip'+(i===coursI?' active':''),c.t);b.onclick=()=>{coursI=i;render();};toc.appendChild(b);});
+  stage.append(toc,el('div','card',COURS[coursI].h));
+  const nav=el('div','nav-row');
+  [['‹',-1,'Partie précédente'],['›',1,'Partie suivante']].forEach(([t,d,l])=>{const b=el('button','nav-btn',t);b.setAttribute('aria-label',l);b.disabled=!COURS[coursI+d];b.onclick=()=>{coursI+=d;render();window.scrollTo(0,0);};nav.appendChild(b);});
+  stage.appendChild(nav);
+}
+/* ================= FLASHCARDS ================= */
+let fOrder=CARDS.map((_,i)=>i),fi=0,flipped=false;
+function renderFlash(){
+  const c=CARDS[fOrder[fi]],H='Touche la carte pour voir la réponse';
+  stage.appendChild(el('div','progress',`Carte ${fi+1} / ${CARDS.length}`));
+  const wrap=el('div','flash-wrap'),card=el('div','flash-card'),hint=el('div','hint',H);
+  card.tabIndex=0;card.setAttribute('role','button');flipped=false;
+  const flip=()=>{flipped=!flipped;card.classList.toggle('flipped',flipped);hint.textContent=flipped?'':H;};
+  card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
+  card.append(el('div','face front',`<div class="label">QUESTION</div><p>${c.q}</p>`),el('div','face back',`<div class="label">RÉPONSE</div><p>${c.a}</p><div class="explain">${c.e}</div>`));
+  wrap.appendChild(card);stage.append(wrap,hint);
+  const nav=el('div','nav-row'),p=el('button','nav-btn','‹'),s=el('button','shuffle','Mélanger'),n=el('button','nav-btn','›');
+  p.setAttribute('aria-label','Carte précédente');n.setAttribute('aria-label','Carte suivante');
+  p.disabled=fi===0;n.disabled=fi===CARDS.length-1;
+  p.onclick=()=>{fi--;render();};n.onclick=()=>{fi++;render();};s.onclick=()=>{fOrder=shuffle(fOrder);fi=0;render();};
+  nav.append(p,s,n);stage.appendChild(nav);
+}
+/* ================= QUIZ (dans QUIZ, la bonne réponse est toujours la première : l'ordre est mélangé à l'affichage) ================= */
+let qOrder=shuffle(QUIZ.map((_,i)=>i)),qi=0,qs=0,qDone=false;
+function renderQuiz(){
+  if(qDone){
+    if(qs>ST.best){ST.best=qs;save();}
+    const pct=Math.round(qs/QUIZ.length*100);
+    const msg=pct>=80?'Très bien, le chapitre est maîtrisé.':pct>=50?'Pas mal : revois le cours sur les points ratés, puis refais des exercices.':'Repasse par le cours et le pas à pas avant de recommencer.';
+    const box=el('div','card score',`<div style="font-size:14px;color:#55615F">Score final</div><div class="big">${qs} / ${QUIZ.length}</div><p>${pct} % · meilleur score : ${ST.best} / ${QUIZ.length}</p><p>${msg}</p>`);
+    const r=el('button','restart','Recommencer');r.onclick=()=>{qOrder=shuffle(qOrder);qi=0;qs=0;qDone=false;render();};
+    box.appendChild(r);stage.appendChild(box);return;
+  }
+  const it=QUIZ[qOrder[qi]],T=()=>`Question ${qi+1} / ${QUIZ.length} · Score : ${qs}`;
+  const prog=el('div','progress',T()),card=el('div','card'),fb=el('div');fb.setAttribute('aria-live','polite');
+  card.appendChild(el('p','prompt',it.q));
+  const next=el('button','primary',qi===QUIZ.length-1?'Voir le score':'Question suivante');next.disabled=true;
+  const btns=shuffle(it.o.map((o,i)=>[o,i])).map(([o,i])=>{
+    const b=el('button','option',o);b.dataset.ok=i===0?1:0;
+    b.onclick=()=>{const ok=i===0;if(ok)qs++;
+      btns.forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('correct');else if(x===b)x.classList.add('incorrect');});
+      fb.appendChild(el('div','feedback '+(ok?'correct':'incorrect'),`<strong>${ok?'Exact !':'Pas tout à fait.'}</strong>${it.e}`));
+      next.disabled=false;prog.textContent=T();};
+    card.appendChild(b);return b;});
+  next.onclick=()=>{if(qi===QUIZ.length-1)qDone=true;else qi++;render();window.scrollTo(0,0);};
+  const row=el('div','footer-row');row.appendChild(next);card.append(fb,row);stage.append(prog,card);
+}
+/* ================= CHAMPS DE RÉPONSE =================
+   champ : {label, exp, unit, ref, int, opts}      équation : {eq:[[coef,espèce]…gauche],[…droite]} */
+function addField(box,f,list){
+  if(f.eq){
+    const d=el('div','eq');
+    f.eq.forEach((side,k)=>{ if(k)d.appendChild(el('span','arrow',' → '));
+      side.forEach(([a,sp],j)=>{ if(j)d.append(' + ');
+        const g=el('span','term'),i=el('input','ci');i.inputMode='numeric';i.setAttribute('aria-label','Coefficient de '+sp);
+        g.append(i,el('span','',' '+sp));d.appendChild(g);list.push({inp:i,exp:a,int:true});});});
+    box.appendChild(d);return;
+  }
+  const q=el('div','q'),lab=el('label','',f.label);q.appendChild(lab);
+  let i;
+  if(f.opts){i=el('select');i.appendChild(new Option('— choisir —',''));f.opts.forEach(o=>i.appendChild(new Option(o,o)));}
+  else{i=el('input');i.inputMode=f.int?'numeric':'decimal';}
+  i.id='f'+Math.random().toString(36).slice(2);lab.htmlFor=i.id;
+  q.appendChild(i);if(f.unit)q.appendChild(el('span','unit',f.unit));
+  box.appendChild(q);list.push(Object.assign({inp:i},f));
+}
+function checkFields(list){let all=true;list.forEach(o=>{const ok=o.opts?o.inp.value===o.exp:o.int?parseNum(o.inp.value)===o.exp:close(parseNum(o.inp.value),o.exp,o.ref);
+  o.inp.classList.remove('good','bad');o.inp.classList.add(ok?'good':'bad');if(!ok)all=false;});return all;}
+function fillFields(list){list.forEach(o=>{o.inp.value=o.opts?o.exp:o.int?o.exp:fr(Number(o.exp.toPrecision(3)));o.inp.classList.remove('bad');o.inp.classList.add('good');});}
+/* ================= PAS À PAS : une étape validée ouvre la suivante ================= */
+function guided(box,steps,endHtml,again){
+  let i=0;
+  const go=()=>{
+    if(i===steps.length){box.appendChild(el('div','feedback correct',endHtml));if(again){const r=el('div','footer-row'),b=el('button','primary','Un autre exemple');b.onclick=again;r.appendChild(b);box.appendChild(r);}return;}
+    const s=steps[i],d=el('div','step'),list=[];let tries=0;
+    d.appendChild(el('h3','',`<span class="num">${i+1}</span>${s.t}`));if(s.h)d.appendChild(el('p','',s.h));
+    s.f.forEach(f=>addField(d,f,list));
+    const fb=el('div');fb.setAttribute('aria-live','polite');const row=el('div','footer-row');
+    const bA=el('button','secondary','Voir la réponse'),bV=el('button','primary','Valider');bA.hidden=true;
+    const done=()=>{list.forEach(o=>o.inp.disabled=true);row.remove();fb.innerHTML='';fb.appendChild(el('div','feedback correct','<strong>Étape validée.</strong>'+s.ok));i++;go();};
+    bV.onclick=()=>{if(checkFields(list)){done();return;}tries++;fb.innerHTML='';fb.appendChild(el('div','feedback incorrect','<strong>Regarde les cases rouges.</strong>'+s.aide));if(tries>=2)bA.hidden=false;};
+    bA.onclick=()=>{fillFields(list);done();};
+    row.append(bA,bV);d.append(fb,row);box.appendChild(d);
+  };
+  go();
+}
+/* ================= EXERCICE EN AUTONOMIE ================= */
+function exercice(card,key,fields,corr,aide,again,small){
+  const list=[];let done=false;fields.forEach(f=>typeof f==='string'?card.appendChild(el('h3','',f)):addField(card,f,list));
+  if(small)card.appendChild(el('p','small',small));
+  const fb=el('div'),cz=el('div'),row=el('div','footer-row');fb.setAttribute('aria-live','polite');
+  const bN=el('button','secondary','Nouvel exercice'),bS=el('button','secondary','Voir la correction'),bC=el('button','primary','Vérifier');
+  bC.onclick=()=>{const ok=checkFields(list);
+    if(!done){done=true;const s=stat(key);s.t++;if(ok)s.g++;save();const z=stage.querySelector('.streak');if(z)z.textContent=streakTxt(key);}
+    fb.innerHTML='';fb.appendChild(el('div','feedback '+(ok?'correct':'incorrect'),ok?'<strong>Tout est juste !</strong>Passe à un nouvel exercice.':'<strong>Il y a des erreurs (en rouge).</strong>'+aide));};
+  bS.onclick=()=>{done=true;cz.innerHTML='';cz.appendChild(el('div','corr','<b>Correction</b>'+corr));};
+  bN.onclick=again;
+  row.append(bN,bS,bC);card.append(fb,cz,row);
+}
+function chips(items,cur,set){const t=el('div','toc');items.forEach(([k,l])=>{const b=el('button','chip'+(k===cur?' active':''),l);b.onclick=()=>set(k);t.appendChild(b);});stage.appendChild(t);}
+const NUMAIDE='Tu peux écrire 0,0125 ou 1,25e-2 ou 1,25×10^-2. Tolérance : 2 %.';
+
+/* ================= COUPLES : a Ox + h H⁺ + n e⁻ = b Red + w H₂O ================= */
+const C={
+ Cu:{ox:'Cu²⁺',red:'Cu',a:1,b:1,h:0,w:0,n:2}, Zn:{ox:'Zn²⁺',red:'Zn',a:1,b:1,h:0,w:0,n:2}, Fe:{ox:'Fe²⁺',red:'Fe',a:1,b:1,h:0,w:0,n:2},
+ Ag:{ox:'Ag⁺',red:'Ag',a:1,b:1,h:0,w:0,n:1}, Al:{ox:'Al³⁺',red:'Al',a:1,b:1,h:0,w:0,n:3}, Fe3:{ox:'Fe³⁺',red:'Fe²⁺',a:1,b:1,h:0,w:0,n:1},
+ I:{ox:'I₂',red:'I⁻',a:1,b:2,h:0,w:0,n:2,el:'I'}, Cl:{ox:'Cl₂',red:'Cl⁻',a:1,b:2,h:0,w:0,n:2,el:'Cl'}, H:{ox:'H⁺',red:'H₂',a:2,b:1,h:0,w:0,n:2,el:'H'},
+ S:{ox:'S₄O₆²⁻',red:'S₂O₃²⁻',a:1,b:2,h:0,w:0,n:2,el:'S'},
+ Mn:{ox:'MnO₄⁻',red:'Mn²⁺',a:1,b:1,h:8,w:4,n:5,el:'Mn'}, Cr:{ox:'Cr₂O₇²⁻',red:'Cr³⁺',a:1,b:2,h:14,w:7,n:6,el:'Cr'},
+ N:{ox:'NO₃⁻',red:'NO',a:1,b:1,h:4,w:2,n:3,el:'N'}, ClO:{ox:'ClO⁻',red:'Cl⁻',a:1,b:1,h:2,w:1,n:2,el:'Cl'},
+ SO:{ox:'SO₄²⁻',red:'SO₂',a:1,b:1,h:4,w:2,n:2,el:'S'}, MnO:{ox:'MnO₂',red:'Mn²⁺',a:1,b:1,h:4,w:2,n:2,el:'Mn'},
+ Ox:{ox:'CO₂',red:'H₂C₂O₄',a:2,b:1,h:2,w:0,n:2,el:'C'}, Et:{ox:'C₂H₄O',red:'C₂H₆O',a:1,b:1,h:2,w:0,n:2,el:'C'},
+ Ac:{ox:'C₂H₄O₂',red:'C₂H₆O',a:1,b:1,h:4,w:1,n:4,el:'C'}, As:{ox:'C₆H₆O₆',red:'C₆H₈O₆',a:1,b:1,h:2,w:0,n:2,el:'C'},
+ O2:{ox:'O₂',red:'H₂O₂',a:1,b:1,h:2,w:0,n:2}, HO:{ox:'H₂O₂',red:'H₂O',a:1,b:2,h:2,w:0,n:2}
+};
+const terms=l=>l.filter(t=>t[0]>0).map(([k,s])=>co(k)+s).join(' + ');
+const gauche=(c,k=1)=>[[c.a*k,c.ox],[c.h*k,'H⁺'],[c.n*k,'e⁻']], droite=(c,k=1)=>[[c.b*k,c.red],[c.w*k,'H₂O']];
+const demi=(c,sens='=')=>terms(gauche(c))+' '+sens+' '+terms(droite(c));
+const demiOx=(c,k=1)=>terms([[c.b*k,c.red],[c.w*k,'H₂O']])+' → '+terms([[c.a*k,c.ox],[c.h*k,'H⁺'],[c.n*k,'e⁻']]);
+const demiRed=(c,k=1)=>terms(gauche(c,k))+' → '+terms(droite(c,k));
+/* composition et charge d'une espèce, pour les explications */
+function compo(s){const at={};let z=0;const m=s.match(/([²³]?)([⁺⁻])$/);if(m){z=(m[1]==='²'?2:m[1]==='³'?3:1)*(m[2]==='⁺'?1:-1);s=s.slice(0,-m[0].length);}
+  s.replace(/([A-Z][a-z]?)([₀-₉]*)/g,(_,e,n)=>{at[e]=(at[e]||0)+(n?Number([...n].map(c=>SUBS.indexOf(c)).join('')):1);});if(s==='e')z=-1;return{at,z};}
+const chg=z=>z===0?'0':(z>0?'+':'−')+Math.abs(z);
+/* réaction entre l'oxydant du couple c1 et le réducteur du couple c2 */
+function bilan(c1,c2){
+  const g=gcd(c1.n,c2.n),k1=c2.n/g,k2=c1.n/g,L={},R={};
+  const add=(M,s,k)=>{if(k)M[s]=(M[s]||0)+k;};
+  add(L,c1.ox,c1.a*k1);add(L,c2.red,c2.b*k2);add(L,'H⁺',c1.h*k1);add(L,'H₂O',c2.w*k2);
+  add(R,c1.red,c1.b*k1);add(R,c2.ox,c2.a*k2);add(R,'H⁺',c2.h*k2);add(R,'H₂O',c1.w*k1);
+  const av={L:Object.assign({},L),R:Object.assign({},R)};let simp=false;
+  for(const s in L)if(R[s]){const m=Math.min(L[s],R[s]);L[s]-=m;R[s]-=m;simp=true;}
+  const li=M=>Object.entries(M).filter(e=>e[1]>0).map(([s,k])=>[k,s]);
+  return{k1,k2,ne:c1.n*k1,L:li(L),R:li(R),simp,brut:terms(li(av.L))+' → '+terms(li(av.R))};
+}
+const eqB=b=>terms(b.L)+' → '+terms(b.R);
+
+
+const VUES={cours:renderCours,flash:renderFlash,quiz:renderQuiz,pas:renderPas,labo:renderLabo,exo:renderExo};
+const REAC=[['Cu','Zn'],['Ag','Cu'],['Cu','Fe'],['Ag','Zn'],['Ag','Fe'],['H','Zn'],['H','Fe'],['H','Al'],['Cu','Al'],['I','S'],['Fe3','I'],['Cl','I'],['Mn','Fe3'],['Cr','Fe3'],['HO','I'],['HO','Fe3'],['Mn','O2'],['Mn','I'],['Mn','Ox'],['Mn','SO'],['Cr','Et'],['N','Cu'],['ClO','I']].map(([a,b])=>({c1:C[a],c2:C[b],b:bilan(C[a],C[b])}));
+const nomc=c=>c.ox+' / '+c.red;
+let pr=null,ord=0;
+function renderPas(){
+  if(!pr)pr=REAC[1];const{c1,c2,b}=pr,cs=ord?[c1,c2]:[c2,c1],re=ord?[c2.red,c1.ox]:[c1.ox,c2.red];
+  const card=el('div','card',`<h2>${c1.ox} réagit avec ${c2.red}</h2><p>Couples : <b>${nomc(cs[0])}</b> et <b>${nomc(cs[1])}</b>.${b.L.concat(b.R).some(t=>t[1]==='H⁺')&&c1.ox!=='H⁺'?' Le milieu est acide.':''}</p>`);
+  const sens=c=>[demiRed(c),demiOx(c)];
+  guided(card,[
+    {t:'Je repère les réactifs',h:"Seules les espèces mélangées au départ comptent.",f:[{label:"L'oxydant est",opts:re,exp:c1.ox},{label:'Le réducteur est',opts:re,exp:c2.red}],aide:"Dans un couple Ox / Red, l'oxydant est écrit en premier.",ok:`${c1.ox} va capter les électrons cédés par ${c2.red}.`},
+    {t:"J'écris les demi-équations dans le bon sens",h:'Le réactif doit être à gauche de la flèche.',f:[{label:`Couple ${nomc(c1)}`,opts:ord?sens(c1):sens(c1).reverse(),exp:demiRed(c1)},{label:`Couple ${nomc(c2)}`,opts:ord?sens(c2):sens(c2).reverse(),exp:demiOx(c2)}],aide:`${c1.ox} et ${c2.red} sont consommés : ils doivent être à gauche.`,ok:`<span class="eq" style="display:block">${demiRed(c1)}<br>${demiOx(c2)}</span>`},
+    {t:"J'égalise les électrons",h:"Choisis les plus petits nombres entiers.",f:[{label:`Je multiplie la demi-équation de ${c1.ox} par`,exp:b.k1,int:true},{label:`Je multiplie la demi-équation de ${c2.red} par`,exp:b.k2,int:true}],aide:`${c1.n} e⁻ captés dans la première, ${c2.n} e⁻ cédé${c2.n>1?'s':''} dans la seconde : il faut le même nombre des deux côtés.`,ok:`${b.k1} × ${c1.n} = ${b.k2} × ${c2.n} = ${b.ne} électron${b.ne>1?'s':''} échangé${b.ne>1?'s':''}.`},
+    {t:"J'additionne et je simplifie",h:'Complète les coefficients (1 si besoin).',f:[{eq:[b.L,b.R]}],aide:b.simp?`Avant simplification, on obtient : ${b.brut}. Enlève ce qui est en double des deux côtés.`:'Multiplie chaque coefficient par le nombre trouvé à l\'étape 3.',ok:'Plus aucun électron dans l\'équation.'}
+  ],`<strong>Équation de la réaction</strong><span class="eq" style="display:block">${eqB(b)}</span>`,()=>{pr=pick(REAC,pr);ord=Math.random()<.5?1:0;render();window.scrollTo(0,0);});
+  stage.append(el('div','progress','Pratique guidée : chaque étape validée ouvre la suivante'),card);
+}
+/* ----- labo ----- */
+const LAB=[
+ {n:'Clou en fer + Cu²⁺',c1:C.Cu,c2:C.Fe,m:'#7C848C',d:'#B4532F',s:['#3F8FD6','#CFE3CF'],t:'On plonge un clou en fer Fe dans une solution bleue contenant des ions Cu²⁺.',o:['La solution bleue pâlit.','Un dépôt rouge de cuivre recouvre le clou.','À la fin, la soude donne un précipité <b>vert</b> dans la solution.']},
+ {n:'Cuivre + Ag⁺',c1:C.Ag,c2:C.Cu,m:'#B4622F',d:'#8E9399',s:['#EDF3F6','#8CC3EC'],t:'On plonge une lame de cuivre Cu dans une solution incolore contenant des ions Ag⁺.',o:['La solution incolore devient bleue.',"Un dépôt gris d'argent se forme sur la lame."]},
+ {n:'Zinc + acide',c1:C.H,c2:C.Zn,m:'#8E979F',d:null,g:1,s:['#EDF3F6','#EDF3F6'],t:"On plonge une lame de zinc Zn dans une solution d'acide chlorhydrique, qui contient des ions H⁺.",o:['Des bulles se forment sur le zinc.',"Le gaz détone à l'approche d'une flamme.",'Un test montre la présence d\'ions Zn²⁺ dans la solution.']},
+ {n:'Zinc + Cu²⁺',c1:C.Cu,c2:C.Zn,m:'#8E979F',d:'#B4532F',s:['#3F8FD6','#EDF3F6'],t:'On plonge une lame de zinc Zn dans une solution bleue contenant des ions Cu²⁺.',o:['La solution bleue devient incolore.','Un dépôt rouge de cuivre se forme sur la lame.','Un test montre la présence d\'ions Zn²⁺ dans la solution.']},
+ {n:'MnO₄⁻ + Fe²⁺',c1:C.Mn,c2:C.Fe3,s:['#8A2C8F','#F3EBCB'],t:"On ajoute des ions Fe²⁺ en excès dans une solution violette et acide d'ions MnO₄⁻.",o:['La couleur violette disparaît.','La soude donne un précipité <b>rouille</b>, en plus du vert dû aux ions Fe²⁺ en excès.']},
+ {n:'I₂ + S₂O₃²⁻',c1:C.I,c2:C.S,s:['#B8741A','#EDF3F6'],t:'On ajoute des ions thiosulfate S₂O₃²⁻ en excès dans une solution jaune-brun de diiode I₂.',o:['La solution se décolore complètement.','Des ions iodure I⁻ se sont formés.']}
+];
+let li=0;
+function bocal(x){return `<svg class="fig" viewBox="0 0 300 220" role="img" aria-label="Bécher de l'expérience"><style>.liq{transition:fill 3.5s}.dep{opacity:0;transition:opacity 3.5s}.on .dep{opacity:1}.bul{opacity:0}.on .bul{animation:mo 1.6s linear infinite}@keyframes mo{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-75px)}}</style>
+<path class="liq" d="M82 95H218V188Q218 200 206 200H94Q82 200 82 188Z" style="fill:${x.s[0]}"/>
+${x.m?`<rect x="136" y="25" width="28" height="150" rx="3" fill="${x.m}"/>`:''}${x.d?`<path class="dep" d="M131 97q-5 12 0 24t-1 26 2 32q18 8 36 0 4-16 1-32t0-26 0-24Z" fill="${x.d}"/>`:''}
+${x.g?[128,172,125,175,130,170].map((X,i)=>`<circle class="bul" cx="${X}" cy="${178-i*6}" r="${3+i%3}" fill="#fff" stroke="#7f95a3" style="animation-delay:${i*.27}s"/>`).join(''):''}
+<path d="M72 55H80V188Q80 203 95 203H205Q220 203 220 188V55H228" fill="none" stroke="#3B4A54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+function renderLabo(){
+  chips(LAB.map((x,i)=>[i,x.n]),li,k=>{li=k;render();});
+  const x=LAB[li],{c1,c2}=x,b=bilan(c1,c2);
+  const card=el('div','card',`<h2>${x.n}</h2><p>${x.t}</p><p>Couples : <b>${nomc(c1)}</b> et <b>${nomc(c2)}</b>.</p>`),v=el('div');v.innerHTML=bocal(x);
+  const row=el('div','footer-row'),go=el('button','primary',"Lancer l'expérience");row.style.justifyContent='center';row.appendChild(go);card.append(v,row);
+  go.onclick=()=>{row.remove();const s=v.firstChild;s.classList.add('on');s.querySelector('.liq').style.fill=x.s[1];
+    card.appendChild(el('div','data','<b>Observations</b><ul>'+x.o.map(o=>`<li>${o}</li>`).join('')+'</ul>'));
+    const esp=[c1.ox,c2.red];
+    guided(card,[
+      {t:"J'interprète les observations",f:[{label:`${c1.ox} se transforme en`,opts:[c1.red,c2.ox],exp:c1.red},{label:`${c2.red} se transforme en`,opts:[c1.red,c2.ox],exp:c2.ox}],aide:"Une espèce se transforme en l'autre espèce de son couple.",ok:`${c1.ox} → ${c1.red} et ${c2.red} → ${c2.ox}.`},
+      {t:'Je trouve le sens du transfert',f:[{label:'Quelle espèce cède des électrons ?',opts:esp,exp:c2.red},{label:'Quelle espèce est réduite ?',opts:esp,exp:c1.ox}],aide:`Écris les demi-équations : ${demiOx(c2)}. Où sont les électrons ? Rappel : réduction = gain d'électrons.`,ok:`${c2.red} est le réducteur (il est oxydé), ${c1.ox} est l'oxydant (il est réduit).`},
+      {t:"Je modélise par l'équation",f:[{eq:[b.L,b.R]}],aide:`Demi-équations : ${demiRed(c1)} et ${demiOx(c2)}. Égalise les électrons.`,ok:'Éléments et charges sont équilibrés.'}
+    ],`<strong>Conclusion</strong>${c2.red} cède des électrons à ${c1.ox}. C'est bien une réaction d'oxydoréduction :<span class="eq" style="display:block">${eqB(b)}</span>`);
+  };
+  stage.appendChild(card);
+}
+/* ----- exercices ----- */
+let et='eq',ex=null;
+function renderExo(){
+  stage.appendChild(el('div','streak',streakTxt(et)));
+  chips([['qui','① Qui est oxydé ?'],['eq',"② Écrire l'équation"],['av','③ Avancement']],et,k=>{et=k;ex=null;render();});
+  if(!ex){const r=pick(REAC,renderExo.last);renderExo.last=r;ex={r,o:Math.random()<.5};
+    if(et==='av'){const a=r.b.L.find(t=>t[1]===r.c1.ox)[0],d=r.b.L.find(t=>t[1]===r.c2.red)[0];const x=()=>(2+Math.floor(Math.random()*9))/2;let x1=x(),x2=x();if(Math.random()<.15)x2=x1;ex.n1=a*x1;ex.n2=d*x2;ex.a=a;ex.d=d;}}
+  const{r,o}=ex,{c1,c2,b}=r,card=el('div','card'),again=()=>{ex=null;render();};
+  const demis=`<li>${demiRed(c1)}${b.k1>1?' &nbsp;<b>× '+b.k1+'</b>':''}</li><li>${demiOx(c2)}${b.k2>1?' &nbsp;<b>× '+b.k2+'</b>':''}</li>`;
+  if(et==='qui'){
+    const re=shuffle([c1.ox,c2.red]);
+    card.append(el('h2','','Analyse cette équation'),el('div','eq',eqB(b)),el('p','',`Couples : ${o?nomc(c1)+' et '+nomc(c2):nomc(c2)+' et '+nomc(c1)}.`));
+    exercice(card,'qui',[{label:"L'oxydant est",opts:re,exp:c1.ox},{label:"L'espèce oxydée est",opts:re,exp:c2.red},{label:"L'espèce qui cède des électrons est",opts:re,exp:c2.red},{label:"Nombre d'électrons échangés dans cette équation",exp:b.ne,int:true}],
+      `<ol>${demis}<li>${c1.ox} capte des électrons : c'est l'<b>oxydant</b>, il est réduit.</li><li>${c2.red} cède des électrons : c'est le <b>réducteur</b>, il est <b>oxydé</b>.</li><li>Électrons échangés : <b>${b.ne}</b>.</li></ol>`,"Attention : l'oxydant est réduit et le réducteur est oxydé. Pour les électrons, écris les deux demi-équations.",again);
+  }else if(et==='eq'){
+    card.append(el('h2','',`${c1.ox} et ${c2.red}`),el('p','',`On fait réagir ${o?c1.ox+' avec '+c2.red:c2.red+' avec '+c1.ox}. Couples : <b>${nomc(o?c1:c2)}</b> et <b>${nomc(o?c2:c1)}</b>.`),el('p','','Écris les deux demi-équations sur ton brouillon, puis complète les coefficients (1 si besoin).'));
+    exercice(card,'eq',[{eq:[b.L,b.R]}],`<ol>${demis}<li>${b.ne} électron${b.ne>1?'s':''} échangé${b.ne>1?'s':''}. On additionne${b.simp?' : '+b.brut+', puis on simplifie':''}.</li></ol><div class="eq">${eqB(b)}</div>`,'As-tu égalisé les électrons ? Vérifie aussi que les charges sont égales des deux côtés.',again);
+  }else{
+    const{n1,n2,a,d}=ex,x1=n1/a,x2=n2/d,xm=Math.min(x1,x2),st=x1===x2,ref=Math.max(n1,n2),u='mmol',nb=v=>fr(v.toFixed(1));
+    const p=c1.red==='H₂O'?c2.ox:c1.red,kp=b.R.find(t=>t[1]===p)[0],hp=c1.ox!=='H⁺'&&b.L.some(t=>t[1]==='H⁺');
+    card.append(el('h2','','Bilan de matière'),el('div','eq',eqB(b)),el('p','',`On mélange <b>${nb(n1)} mmol</b> de ${c1.ox} et <b>${nb(n2)} mmol</b> de ${c2.red}${hp?' (les ions H⁺ sont en excès)':''}. Aucun produit au départ. La réaction est totale.`));
+    exercice(card,'av',[{label:'1. Avancement maximal x<sub>max</sub>',unit:u,exp:xm,ref:xm},{label:'2. Réactif limitant',opts:[c1.ox,c2.red,'mélange stœchiométrique'],exp:st?'mélange stœchiométrique':x1<x2?c1.ox:c2.red},{label:`3. Quantité finale de ${c1.ox}`,unit:u,exp:n1-a*xm,ref},{label:`4. Quantité finale de ${c2.red}`,unit:u,exp:n2-d*xm,ref},{label:`5. Quantité finale de ${p}`,unit:u,exp:kp*xm,ref}],
+      `<ol><li>${c1.ox} : ${nb(n1)}${a>1?' / '+a:' / 1'} = ${fr(+x1.toFixed(2))} mmol ; ${c2.red} : ${nb(n2)} / ${d} = ${fr(+x2.toFixed(2))} mmol. La plus petite valeur donne <b>x<sub>max</sub> = ${fr(+xm.toFixed(2))} mmol</b>.</li><li>${st?'Les deux valeurs sont égales : <b>mélange stœchiométrique</b>.':`Réactif limitant : <b>${x1<x2?c1.ox:c2.red}</b>.`}</li><li>n(${c1.ox}) = ${nb(n1)} − ${a>1?a+' × ':''}${fr(xm)} = <b>${nb(n1-a*xm)} mmol</b></li><li>n(${c2.red}) = ${nb(n2)} − ${d>1?d+' × ':''}${fr(xm)} = <b>${nb(n2-d*xm)} mmol</b></li><li>n(${p}) = ${kp>1?kp+' × ':''}${fr(xm)} = <b>${nb(kp*xm)} mmol</b></li></ol>`,'x<sub>max</sub> est la plus petite valeur de n / coefficient. Une quantité finale n\'est jamais négative.',again);
+  }
+  stage.appendChild(card);
+}
+
+render();
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return; // non disponible (ex. iPhone) : on laisse le bouton caché
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = b.ariaLabel = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le titrage colorimétrique — Révisions</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+:root{
+  --bg:#0F2A2E; --bg2:#163A3F; --ink:#14201F; --paper:#F3F1EA; --paper2:#E4E1D6;
+  --accent:#E8A33D; --accent2:#F2C26B; --ok:#3F7D4E; --okbg:#E3F0E5; --ko:#A8443B; --kobg:#F6E2DF;
+  --muted:#B9C9C6; --shadow:rgba(0,0,0,.35); --brown:#7A5418;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1D4A50 0%,var(--bg) 60%);font-family:'Work Sans',sans-serif;color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:28px 14px 56px}
+.back{align-self:flex-start;color:var(--muted);font-size:13px;text-decoration:none;margin:-10px 0 12px}
+.header{text-align:center;max-width:640px;margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--accent2);margin-bottom:6px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(26px,5vw,38px);margin:0 0 6px;line-height:1.1}
+.subtitle{font-size:14px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.28);padding:4px;border-radius:22px;margin-bottom:24px;flex-wrap:wrap;justify-content:center}
+.tab{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:42px}
+.tab.active{background:var(--accent);color:var(--ink)}
+.stage{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center}
+.progress{font-size:13px;color:var(--accent2);margin-bottom:14px;text-align:center}
+.card{width:100%;background:var(--paper);color:var(--ink);border-radius:14px;padding:24px 22px;box-shadow:0 18px 40px var(--shadow);margin-bottom:16px}
+.card h2{font-family:'Space Grotesk',sans-serif;font-size:20px;margin:0 0 12px;color:var(--ink)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:16px 0 6px;color:#9A6A1E}
+.card p,.card li{font-size:15px;line-height:1.55}
+.card ul{padding-left:20px;margin:6px 0}
+.formula{background:var(--bg);color:var(--accent2);font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;border-radius:10px;padding:12px;margin:10px 0}
+.eq{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:center;margin:10px 0;line-height:1.5}
+.note{background:var(--paper2);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0}
+.warn{background:var(--kobg);border-left:4px solid var(--ko);border-radius:8px;padding:10px 12px;font-size:14px;margin:10px 0;color:#5E231E}
+.toc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:16px}
+.chip{border:1px solid rgba(232,163,61,.6);background:transparent;color:var(--paper);border-radius:999px;padding:8px 13px;font-family:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.chip.active{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+table.av{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;background:#fff}
+table.av th,table.av td{border:1px solid #C9C4B5;padding:7px 5px;text-align:center;vertical-align:middle}
+table.av th{background:var(--paper2);font-family:'Space Grotesk',sans-serif}
+table.av td.lab{font-weight:600;background:#FAF8F2;font-size:13px}
+.scroll{overflow-x:auto;width:100%}
+/* flashcards */
+.flash-wrap{perspective:1400px;width:100%;max-width:560px;aspect-ratio:16/11;max-height:360px}
+.flash-card{position:relative;width:100%;height:100%;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1)}
+.flash-card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 24px;box-shadow:0 18px 40px var(--shadow)}
+.face .label{position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:.06em;color:#9A6A1E;font-weight:600}
+.face p{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.35;margin:0;font-weight:500}
+.face.back{transform:rotateY(180deg);background:var(--bg2);color:var(--paper);border:1px solid rgba(232,163,61,.5)}
+.face.back .label{color:var(--accent2)}
+.face.back p{font-weight:600}
+.face.back .explain{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.5}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;min-height:16px;text-align:center}
+.nav-row{display:flex;gap:16px;margin-top:20px;align-items:center}
+.nav-btn{background:none;border:1px solid var(--accent);color:var(--accent2);width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.shuffle{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+/* quiz */
+.prompt{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:600;margin:0 0 18px;line-height:1.35}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid rgba(0,0,0,.14);border-radius:10px;padding:13px 15px;margin-bottom:10px;font-family:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.option:hover:not(:disabled){border-color:var(--accent)}
+.option.correct{background:var(--okbg);border-color:var(--ok);color:#22482B;font-weight:600}
+.option.incorrect{background:var(--kobg);border-color:var(--ko);color:#5E231E;font-weight:600}
+.option:disabled{cursor:default}
+.feedback{margin-top:14px;padding:13px 15px;border-radius:10px;font-size:14px;line-height:1.55}
+.feedback.correct{background:var(--okbg);color:#22482B}
+.feedback.incorrect{background:var(--kobg);color:#5E231E}
+.feedback.info{background:var(--paper2);color:var(--ink)}
+.feedback strong{display:block;margin-bottom:4px}
+.footer-row{margin-top:18px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.primary{background:var(--bg);color:var(--paper);border:none;padding:12px 22px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.primary:disabled{opacity:.35;cursor:default}
+.secondary{background:transparent;color:var(--bg);border:1.5px solid var(--bg);padding:11px 20px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.score{text-align:center;padding:40px 28px}
+.score .big{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:#9A6A1E;margin:6px 0}
+.restart{margin-top:20px;background:var(--accent);color:var(--ink);border:none;padding:12px 26px;border-radius:999px;font-weight:600;font-family:inherit;cursor:pointer}
+/* exercices */
+.data{background:var(--paper2);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0;line-height:1.6}
+.q{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;font-size:15px}
+.q label{flex:1 1 260px}
+.q input,.q select{font-family:inherit;font-size:16px;padding:9px 10px;border:1.5px solid rgba(0,0,0,.2);border-radius:8px;width:150px;background:#fff;color:var(--ink)}
+.q .unit{font-size:14px;color:#55615F;min-width:70px}
+input.good,select.good{border-color:var(--ok)!important;background:var(--okbg)!important}
+input.bad,select.bad{border-color:var(--ko)!important;background:var(--kobg)!important}
+table.av input{width:72px;font-family:inherit;font-size:15px;padding:6px;border:1.5px solid rgba(0,0,0,.2);border-radius:6px;text-align:center}
+.coef{width:60px!important}
+.small{font-size:13px;color:#55615F}
+.streak{font-size:13px;color:var(--accent2);margin-bottom:12px;text-align:center}
+.corr{margin-top:14px;background:#fff;border:1px dashed #9A6A1E;border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.6}
+.corr ol{padding-left:20px;margin:4px 0}
+footer{margin-top:28px;font-size:12px;color:rgba(243,241,234,.45);text-align:center}
+
+.term{white-space:nowrap}.arrow{padding:0 4px}
+input.ci{width:48px;height:44px;font-family:inherit;font-size:17px;padding:4px;margin:3px 0;border:1.5px solid rgba(0,0,0,.3);border-radius:6px;text-align:center;background:#fff;color:var(--ink)}
+input:disabled,select:disabled{opacity:1;color:var(--ink)}
+.q select{width:auto;max-width:100%;min-width:150px;min-height:44px}.q input{min-height:44px}
+.step{border-top:1px solid #CFCABB;margin-top:18px;padding-top:4px}
+.num{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--ink);align-items:center;justify-content:center;font-size:14px;margin-right:8px}
+.ox{color:#A63A1E;font-weight:700}.re{color:#1F5A96;font-weight:700}.el{color:#7A5418;font-weight:700}
+.card ol{padding-left:22px}.card ol li{margin:7px 0}
+.formula,.eq{overflow-x:auto;overflow-y:hidden}
+sub,sup{line-height:0;font-size:.72em}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.vs>div{border-radius:10px;padding:12px;font-size:14.5px;line-height:1.5}
+.vs .o{background:#F8E4DC;border:1.5px solid #A63A1E}.vs .r{background:#DEE9F5;border:1.5px solid #1F5A96}
+button:focus-visible,input:focus-visible,select:focus-visible,.flash-card:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+.fig{display:block;width:100%;max-width:440px;margin:10px auto}
+.secondary{color:var(--ink);border-color:var(--ink)}
+footer{color:rgba(243,241,234,.7)}
+.labo{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:14px;align-items:center}
+.lect{background:var(--paper2);border-radius:10px;padding:10px 14px;margin-bottom:10px;line-height:1.5}.lect b{font-size:24px;font-family:'Space Grotesk',sans-serif}
+.cmd{display:flex;flex-wrap:wrap;gap:8px}.cmd button{padding:10px 14px}.cmd button:disabled{opacity:.35}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.leg span{color:var(--c);font-weight:600}
+@media(max-width:560px){.labo{grid-template-columns:130px 1fr;gap:8px;align-items:start}.labo>div:last-child{display:contents}.labo>div:first-child{grid-row:1/3}.lect{margin:0}.cmd{align-content:start}.gr{grid-column:1/-1}.cmd button{padding:9px 10px;font-size:13px}.lect b{font-size:20px}}
+[hidden]{display:none!important}
+@media(max-width:480px){.vs{grid-template-columns:1fr}.card{padding:20px 15px}.eq{font-size:16.5px}.q label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#2B1438;--bg2:#3F2150;--top:#64357E}
+body{background:radial-gradient(ellipse at top,var(--top) 0%,var(--bg) 60%) fixed var(--bg)}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← Toutes les révisions</a>
+<div class="header">
+  <div class="eyebrow">PHYSIQUE-CHIMIE · PREMIÈRE SPÉCIALITÉ</div>
+  <h1>Le titrage colorimétrique</h1>
+  <div class="subtitle">Titrer une solution · repérer l'équivalence · calculer une concentration</div>
+</div>
+<div class="tabs">
+  <button class="tab active" data-mode="cours">Cours</button>
+  <button class="tab" data-mode="labo">Labo virtuel</button>
+  <button class="tab" data-mode="exo">Exercices</button>
+  <button class="tab" data-mode="flash">Flashcards</button>
+  <button class="tab" data-mode="quiz">Quiz noté</button>
+</div>
+<div class="stage" id="stage"></div>
+<footer>Conforme au programme de spécialité (BO spécial n° 1 du 22 janvier 2019). Scores enregistrés sur cet appareil.</footer>
+
+<script>
+const KEY='titrage-stats';
+const COURS=[
+{t:"1. Le principe",h:`<h2>1. À quoi sert un titrage ?</h2>
+<p>Titrer (ou doser), c'est <b>déterminer la quantité de matière d'une espèce dans un échantillon</b> en la faisant réagir avec une autre espèce, dont on connaît la concentration.</p>
+<div class="vs"><div class="o"><b class="ox">Espèce TITRÉE</b><br>Celle qu'on <b>cherche</b>.<br>Dans l'<b>erlenmeyer</b>.<br>Volume V₀ connu, concentration C₀ <b>inconnue</b>.</div><div class="r"><b class="re">Espèce TITRANTE</b><br>Celle qu'on <b>verse</b>.<br>Dans la <b>burette</b>.<br>Concentration C <b>connue</b>.</div></div>
+<p>En première, la réaction utilisée est une réaction d'<b>oxydoréduction</b>. Pour servir à un titrage, elle doit être :</p>
+<ul><li><b>totale</b> : le réactif limitant disparaît complètement ;</li><li><b>rapide</b> : on voit tout de suite l'effet de chaque goutte ;</li><li><b>unique</b> : l'espèce titrante ne réagit qu'avec l'espèce titrée.</li></ul>
+<div class="note"><b>Avant de commencer</b>, il faut savoir écrire une équation d'oxydoréduction : <a href="oxydoreduction-2.html">Oxydoréduction 2</a>.</div>`},
+{t:"2. Le montage",h:`<h2>2. Le montage à connaître par cœur</h2><div class="montage"></div>
+<h3>Le protocole</h3>
+<ol><li>Rincer puis remplir la burette avec la solution titrante, et <b>ajuster le zéro</b>.</li><li>Prélever le volume V₀ de solution titrée avec une <b>pipette jaugée</b> et le verser dans l'erlenmeyer.</li><li>Ajouter l'acide si la réaction consomme des H⁺, et mettre sous agitation.</li><li><b>Premier titrage rapide</b>, mL par mL, pour encadrer le volume équivalent.</li><li><b>Deuxième titrage précis</b> : on verse vite jusqu'à 1 ou 2 mL avant, puis <b>goutte à goutte</b>.</li></ol>
+<div class="note">Le volume se lit au <b>bas du ménisque</b>, l'œil à la bonne hauteur.</div>`},
+{t:"3. L'équivalence",h:`<h2>3. L'équivalence, le cœur du chapitre</h2>
+<div class="formula">Équivalence : les réactifs ont été introduits<br>en proportions stœchiométriques</div>
+<p>À l'équivalence, les deux réactifs sont <b>entièrement consommés</b>. C'est le moment où le <b>réactif limitant change</b>.</p>
+<div class="scroll"><table class="av"><tr><th></th><th>Avant</th><th>À l'équivalence</th><th>Après</th></tr>
+<tr><td class="lab">Réactif limitant</td><td>le <b>titrant</b></td><td>les deux</td><td>le <b>titré</b></td></tr>
+<tr><td class="lab">Espèce titrée</td><td>il en reste</td><td>0</td><td>0</td></tr>
+<tr><td class="lab">Espèce titrante</td><td>0 (elle réagit aussitôt)</td><td>0</td><td>elle s'accumule</td></tr>
+<tr><td class="lab">Produits</td><td>ils augmentent</td><td>maximum</td><td>constants</td></tr></table></div>
+<p>Le volume versé à cet instant est le <b>volume équivalent V<sub>E</sub></b>.</p>
+<div class="warn"><b>Le piège</b> : « équivalence » ne veut pas dire « quantités égales ». Cela dépend des coefficients de l'équation.</div>`},
+{t:"4. La relation",h:`<h2>4. La relation à l'équivalence</h2>
+<p>Si l'équation est <b>a</b> A (titré) + <b>b</b> B (titrant) → produits, alors à l'équivalence :</p>
+<div class="formula">n₀(A) / a = n<sub>E</sub>(B) / b</div>
+<p>On divise chaque quantité par <b>son propre coefficient</b>.</p>
+<h3>D'où vient cette relation ?</h3>
+<p>Du tableau d'avancement. À l'équivalence, les deux réactifs sont épuisés :</p>
+<ul><li>n₀(A) − a·x<sub>E</sub> = 0, donc x<sub>E</sub> = n₀(A) / a</li><li>n<sub>E</sub>(B) − b·x<sub>E</sub> = 0, donc x<sub>E</sub> = n<sub>E</sub>(B) / b</li></ul>
+<p>C'est le même x<sub>E</sub>, d'où l'égalité.</p>
+<h3>Exemple modèle</h3>
+<div class="eq">MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺</div>
+<div class="formula">n₀(Fe²⁺) / 5 = n<sub>E</sub>(MnO₄⁻) / 1</div>
+<p>donc n₀(Fe²⁺) = 5 × n<sub>E</sub>(MnO₄⁻).</p>
+<div class="warn"><b>L'erreur classique</b> : écrire 5 × n(Fe²⁺) = n(MnO₄⁻). Pour vérifier, pense qu'il faut 5 Fe²⁺ pour un seul MnO₄⁻ : il y a donc <b>plus</b> de Fe²⁺.</div>`},
+{t:"5. La couleur",h:`<h2>5. Repérer l'équivalence par la couleur</h2>
+<p>Il faut qu'un des réactifs soit coloré. On se demande : <b>quelle espèce colorée est présente avant ? et après ?</b></p>
+<h3>Cas A : le titrant est coloré</h3>
+<p>MnO₄⁻ (violet) versé sur Fe²⁺. <b>Avant</b>, chaque goutte est décolorée, car MnO₄⁻ est consommé. <b>Après</b>, MnO₄⁻ n'est plus consommé : la solution devient <b>rose-violet</b>.</p>
+<div class="note"><b>Phrase type</b> : « L'équivalence est repérée par l'apparition d'une couleur rose-violet <b>persistante</b>, due à la première goutte de MnO₄⁻ en excès. »</div>
+<h3>Cas B : le titré est coloré</h3>
+<p>S₂O₃²⁻ (incolore) versé sur I₂ (jaune-brun). <b>Avant</b>, il reste du I₂ : la solution est jaune, de plus en plus pâle. <b>À l'équivalence</b>, tout le I₂ a disparu : elle devient <b>incolore</b>.</p>
+<h3>L'empois d'amidon</h3>
+<p>Il colore en <b>bleu nuit</b> une solution qui contient du diiode I₂, même très peu. Il rend le changement plus net.</p>
+<div class="scroll"><table class="av"><tr><th>Espèce</th><th>Couleur en solution</th></tr><tr><td>MnO₄⁻</td><td>violet (rose si dilué)</td></tr><tr><td>I₂</td><td>jaune-brun, bleu nuit avec l'amidon</td></tr><tr><td>Mn²⁺, I⁻, S₂O₃²⁻, S₄O₆²⁻, H₂O₂</td><td>incolore</td></tr><tr><td>Fe²⁺, Fe³⁺ dilués</td><td>presque incolores</td></tr></table></div>`},
+{t:"6. Méthode DS",h:`<h2>6. Un exercice de titrage en 5 étapes</h2>
+<p><b>Énoncé</b> : on titre V₀ = 20,0 mL d'une solution d'ions Fe²⁺ par une solution de permanganate à C = 2,00×10⁻² mol·L⁻¹. On trouve V<sub>E</sub> = 12,0 mL. Quelle est la concentration C₀ en ions Fe²⁺ ?</p>
+<ol><li><b>L'équation</b> : MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺</li>
+<li><b>Je définis l'équivalence</b> : les réactifs ont été introduits dans les proportions stœchiométriques.</li>
+<li><b>La relation</b> : n₀(Fe²⁺) / 5 = n<sub>E</sub>(MnO₄⁻) / 1</li>
+<li><b>Les volumes</b> : C₀ × V₀ / 5 = C × V<sub>E</sub>, donc C₀ = 5 × C × V<sub>E</sub> / V₀</li>
+<li><b>Le calcul</b> : C₀ = 5 × 2,00×10⁻² × 12,0 / 20,0 = <b>6,00×10⁻² mol·L⁻¹</b></li></ol>
+<div class="note">Dans le rapport V<sub>E</sub> / V₀, on peut garder les mL aux deux endroits. Mais pour calculer n = C × V, <b>V doit être en L</b>.</div>
+<h3>Et après ?</h3>
+<ul><li><b>Solution diluée</b> F fois avant le titrage : la solution de départ est F fois plus concentrée. C<sub>départ</sub> = F × C₀.</li><li><b>Concentration en masse</b> : C<sub>m</sub> = C × M (en g·L⁻¹).</li><li><b>Comparer à l'étiquette</b> : écart relatif = |valeur trouvée − valeur de référence| / valeur de référence.</li></ul>
+<div class="warn">Les oublis les plus fréquents : le coefficient de l'équation, la conversion mL → L, et le facteur de dilution.</div>`}
+];
+const CARDS=[
+{q:"À quoi sert un titrage ?",a:"À déterminer une quantité de matière (ou une concentration) inconnue",e:"Grâce à une réaction chimique avec une espèce de concentration connue."},
+{q:"Où se trouve la solution titrante ?",a:"Dans la burette graduée",e:"Sa concentration est connue. La solution titrée est dans l'erlenmeyer."},
+{q:"Avec quoi prélève-t-on le volume V₀ ?",a:"Une pipette jaugée",e:"C'est un instrument précis, contrairement à l'éprouvette."},
+{q:"Définition de l'équivalence ?",a:"Les réactifs ont été introduits en proportions stœchiométriques",e:"Ils sont alors tous les deux entièrement consommés."},
+{q:"Quel est le réactif limitant avant l'équivalence ?",a:"L'espèce titrante",e:"Elle est consommée dès qu'on la verse."},
+{q:"Quel est le réactif limitant après l'équivalence ?",a:"L'espèce titrée",e:"Elle a disparu : le titrant s'accumule."},
+{q:"a A + b B → produits. Relation à l'équivalence ?",a:"n₀(A) / a = n<sub>E</sub>(B) / b",e:"Chaque quantité est divisée par son propre coefficient."},
+{q:"Quelles sont les 3 qualités de la réaction de titrage ?",a:"Totale, rapide, unique",e:"Sinon, le volume équivalent n'a pas de sens."},
+{q:"MnO₄⁻ versé sur Fe²⁺ : que voit-on à l'équivalence ?",a:"Une couleur rose-violet qui persiste",e:"MnO₄⁻ n'est plus consommé."},
+{q:"S₂O₃²⁻ versé sur I₂ : que voit-on à l'équivalence ?",a:"La solution jaune devient incolore",e:"Tout le I₂ a été consommé."},
+{q:"À quoi sert l'empois d'amidon ?",a:"À repérer I₂ : il donne une couleur bleu nuit",e:"Le changement de couleur est plus net."},
+{q:"Pourquoi faire un premier titrage rapide ?",a:"Pour encadrer le volume équivalent",e:"Le deuxième se fait goutte à goutte près de l'équivalence."},
+{q:"La solution a été diluée 10 fois avant le titrage. Que faire ?",a:"Multiplier la concentration trouvée par 10",e:"On revient ainsi à la solution commerciale."}
+];
+const QUIZ=[
+{q:"À l'équivalence d'un titrage :",o:["les réactifs ont été introduits en proportions stœchiométriques","les quantités des deux réactifs sont toujours égales","les volumes des deux solutions sont égaux","la réaction commence"],e:"Les quantités ne sont égales que si les coefficients sont égaux."},
+{q:"La solution de concentration connue se trouve :",o:["dans la burette","dans l'erlenmeyer","dans la pipette jaugée","dans la fiole jaugée"],e:"C'est la solution titrante."},
+{q:"Avant l'équivalence, le réactif limitant est :",o:["l'espèce titrante","l'espèce titrée","le produit formé","aucun des deux"],e:"Le titrant est consommé dès qu'il est versé, et il reste de l'espèce titrée."},
+{q:"MnO₄⁻ + 8 H⁺ + 5 Fe²⁺ → Mn²⁺ + 4 H₂O + 5 Fe³⁺. À l'équivalence :",o:["n(Fe²⁺) / 5 = n(MnO₄⁻)","5 × n(Fe²⁺) = n(MnO₄⁻)","n(Fe²⁺) = n(MnO₄⁻)","n(Fe²⁺) = n(MnO₄⁻) / 5"],e:"On divise chaque quantité par son coefficient. Il faut 5 fois plus de Fe²⁺ que de MnO₄⁻."},
+{q:"I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻. On a versé 4,0 mmol de S₂O₃²⁻ à l'équivalence. Il y avait :",o:["2,0 mmol de I₂","4,0 mmol de I₂","8,0 mmol de I₂","1,0 mmol de I₂"],e:"n(I₂) = n(S₂O₃²⁻) / 2 = 2,0 mmol."},
+{q:"On titre Fe²⁺ par MnO₄⁻. Avant l'équivalence, la solution est presque incolore parce que :",o:["MnO₄⁻ est consommé dès qu'il est versé","MnO₄⁻ est incolore","la solution titrante est trop diluée","la réaction n'a pas commencé"],e:"MnO₄⁻ est violet, mais il est le réactif limitant : il disparaît aussitôt."},
+{q:"On titre I₂ par S₂O₃²⁻ en présence d'empois d'amidon. À l'équivalence, la solution passe :",o:["du bleu nuit à l'incolore","de l'incolore au bleu nuit","de l'incolore au violet","du violet à l'incolore"],e:"L'amidon est bleu tant qu'il reste du I₂. À l'équivalence, il n'y en a plus."},
+{q:"C = 2,0×10⁻² mol·L⁻¹ et V_E = 10,0 mL. La quantité de titrant versée à l'équivalence est :".replace('V_E','V<sub>E</sub>'),o:["2,0×10⁻⁴ mol","2,0×10⁻¹ mol","2,0×10⁻³ mol","5,0×10⁻⁴ mol"],e:"n = C × V = 2,0×10⁻² × 10,0×10⁻³ = 2,0×10⁻⁴ mol. Il faut convertir les mL en L."},
+{q:"Pour prélever précisément 10,0 mL de solution à titrer, on utilise :",o:["une pipette jaugée","une éprouvette graduée","un bécher","un erlenmeyer"],e:"La pipette jaugée est la plus précise."},
+{q:"Après l'équivalence, la quantité de produit formé :",o:["reste constante","continue d'augmenter","diminue","devient nulle"],e:"L'espèce titrée a disparu : la réaction ne peut plus avancer."},
+{q:"Une réaction de titrage doit être :",o:["totale, rapide et unique","lente et totale","limitée et rapide","colorée et lente"],e:"Ce sont les trois conditions pour que V<sub>E</sub> ait un sens."},
+{q:"On a dilué 10 fois un produit, puis trouvé 0,090 mol·L⁻¹ par titrage. Le produit de départ est à :",o:["0,90 mol·L⁻¹","0,0090 mol·L⁻¹","0,090 mol·L⁻¹","9,0 mol·L⁻¹"],e:"Le produit de départ est 10 fois plus concentré que la solution titrée."}
+];
+
+/* ================= OUTILS ================= */
+/* On écrit les formules en Unicode (MnO₄⁻) : F() les transforme en vrais indices et exposants. */
+const SUBS='₀₁₂₃₄₅₆₇₈₉', SUPS={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−'};
+function F(s){return String(s).replace(/(\d) (?=[A-Z][A-Za-z]?[A-Z₀-₉⁰¹²³⁴-⁹⁺⁻a-z]*|e⁻)/g,'$1\u00a0').replace(/[₀-₉]+/g,m=>'<sub>'+[...m].map(c=>SUBS.indexOf(c)).join('')+'</sub>').replace(/[⁰¹²³⁴-⁹⁺⁻]+/g,m=>'<sup>'+[...m].map(c=>SUPS[c]).join('')+'</sup>');}
+const stage=document.getElementById('stage');
+let mode='cours';
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=F(html);return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a,not){let x;do{x=a[Math.floor(Math.random()*a.length)];}while(a.length>1&&x===not);return x;}
+function fr(x){return String(x).replace('.',',');}
+function sci(x,p=3){
+  if(x===0) return '0';
+  let e=Math.floor(Math.log10(Math.abs(x))+1e-12);
+  if(e>=-1&&e<=2) return fr(Number(x.toPrecision(p)).toFixed(Math.max(0,p-1-e)));
+  let m=Number((x/Math.pow(10,e)).toPrecision(p)); if(Math.abs(m)>=10){m/=10;e++;}
+  return fr(m.toFixed(p-1))+'×10<sup>'+(e<0?'−'+(-e):e)+'</sup>';
+}
+function parseNum(s){s=String(s??'').trim().replace(/\s/g,'').replace(/,/g,'.').replace(/−/g,'-').replace(/[×x*]10\^?/i,'e');return s===''?NaN:Number(s);}
+function close(v,exp,ref){return !isNaN(v)&&Math.abs(v-exp)<=Math.max(Math.abs(exp)*0.02,(ref||0)*0.005,1e-12);}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+const co=a=>a===1?'':a+' ';
+let ST={best:0};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+function stat(k){return ST[k]||(ST[k]={g:0,t:0});}
+function streakTxt(k){return `Exercices réussis du premier coup : ${stat(k).g} / ${stat(k).t}`;}
+let timer=null;
+function render(){clearInterval(timer);timer=null;stage.innerHTML='';VUES[mode]();}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-current');});
+  t.classList.add('active');t.setAttribute('aria-current','page');mode=t.dataset.mode;render();window.scrollTo(0,0);
+}));
+
+/* ================= COURS ================= */
+let coursI=0;
+function renderCours(){
+  const toc=el('div','toc');
+  COURS.forEach((c,i)=>{const b=el('button','chip'+(i===coursI?' active':''),c.t);b.onclick=()=>{coursI=i;render();};toc.appendChild(b);});
+  stage.append(toc,el('div','card',COURS[coursI].h));
+  const nav=el('div','nav-row');
+  [['‹',-1,'Partie précédente'],['›',1,'Partie suivante']].forEach(([t,d,l])=>{const b=el('button','nav-btn',t);b.setAttribute('aria-label',l);b.disabled=!COURS[coursI+d];b.onclick=()=>{coursI+=d;render();window.scrollTo(0,0);};nav.appendChild(b);});
+  stage.appendChild(nav);
+}
+/* ================= FLASHCARDS ================= */
+let fOrder=CARDS.map((_,i)=>i),fi=0,flipped=false;
+function renderFlash(){
+  const c=CARDS[fOrder[fi]],H='Touche la carte pour voir la réponse';
+  stage.appendChild(el('div','progress',`Carte ${fi+1} / ${CARDS.length}`));
+  const wrap=el('div','flash-wrap'),card=el('div','flash-card'),hint=el('div','hint',H);
+  card.tabIndex=0;card.setAttribute('role','button');flipped=false;
+  const flip=()=>{flipped=!flipped;card.classList.toggle('flipped',flipped);hint.textContent=flipped?'':H;};
+  card.onclick=flip;card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
+  card.append(el('div','face front',`<div class="label">QUESTION</div><p>${c.q}</p>`),el('div','face back',`<div class="label">RÉPONSE</div><p>${c.a}</p><div class="explain">${c.e}</div>`));
+  wrap.appendChild(card);stage.append(wrap,hint);
+  const nav=el('div','nav-row'),p=el('button','nav-btn','‹'),s=el('button','shuffle','Mélanger'),n=el('button','nav-btn','›');
+  p.setAttribute('aria-label','Carte précédente');n.setAttribute('aria-label','Carte suivante');
+  p.disabled=fi===0;n.disabled=fi===CARDS.length-1;
+  p.onclick=()=>{fi--;render();};n.onclick=()=>{fi++;render();};s.onclick=()=>{fOrder=shuffle(fOrder);fi=0;render();};
+  nav.append(p,s,n);stage.appendChild(nav);
+}
+/* ================= QUIZ (dans QUIZ, la bonne réponse est toujours la première : l'ordre est mélangé à l'affichage) ================= */
+let qOrder=shuffle(QUIZ.map((_,i)=>i)),qi=0,qs=0,qDone=false;
+function renderQuiz(){
+  if(qDone){
+    if(qs>ST.best){ST.best=qs;save();}
+    const pct=Math.round(qs/QUIZ.length*100);
+    const msg=pct>=80?'Très bien, le chapitre est maîtrisé.':pct>=50?'Pas mal : revois le cours sur les points ratés, puis refais des exercices.':'Repasse par le cours et le pas à pas avant de recommencer.';
+    const box=el('div','card score',`<div style="font-size:14px;color:#55615F">Score final</div><div class="big">${qs} / ${QUIZ.length}</div><p>${pct} % · meilleur score : ${ST.best} / ${QUIZ.length}</p><p>${msg}</p>`);
+    const r=el('button','restart','Recommencer');r.onclick=()=>{qOrder=shuffle(qOrder);qi=0;qs=0;qDone=false;render();};
+    box.appendChild(r);stage.appendChild(box);return;
+  }
+  const it=QUIZ[qOrder[qi]],T=()=>`Question ${qi+1} / ${QUIZ.length} · Score : ${qs}`;
+  const prog=el('div','progress',T()),card=el('div','card'),fb=el('div');fb.setAttribute('aria-live','polite');
+  card.appendChild(el('p','prompt',it.q));
+  const next=el('button','primary',qi===QUIZ.length-1?'Voir le score':'Question suivante');next.disabled=true;
+  const btns=shuffle(it.o.map((o,i)=>[o,i])).map(([o,i])=>{
+    const b=el('button','option',o);b.dataset.ok=i===0?1:0;
+    b.onclick=()=>{const ok=i===0;if(ok)qs++;
+      btns.forEach(x=>{x.disabled=true;if(x.dataset.ok==='1')x.classList.add('correct');else if(x===b)x.classList.add('incorrect');});
+      fb.appendChild(el('div','feedback '+(ok?'correct':'incorrect'),`<strong>${ok?'Exact !':'Pas tout à fait.'}</strong>${it.e}`));
+      next.disabled=false;prog.textContent=T();};
+    card.appendChild(b);return b;});
+  next.onclick=()=>{if(qi===QUIZ.length-1)qDone=true;else qi++;render();window.scrollTo(0,0);};
+  const row=el('div','footer-row');row.appendChild(next);card.append(fb,row);stage.append(prog,card);
+}
+/* ================= CHAMPS DE RÉPONSE =================
+   champ : {label, exp, unit, ref, int, opts}      équation : {eq:[[coef,espèce]…gauche],[…droite]} */
+function addField(box,f,list){
+  if(f.eq){
+    const d=el('div','eq');
+    f.eq.forEach((side,k)=>{ if(k)d.appendChild(el('span','arrow',' → '));
+      side.forEach(([a,sp],j)=>{ if(j)d.append(' + ');
+        const g=el('span','term'),i=el('input','ci');i.inputMode='numeric';i.setAttribute('aria-label','Coefficient de '+sp);
+        g.append(i,el('span','',' '+sp));d.appendChild(g);list.push({inp:i,exp:a,int:true});});});
+    box.appendChild(d);return;
+  }
+  const q=el('div','q'),lab=el('label','',f.label);q.appendChild(lab);
+  let i;
+  if(f.opts){i=el('select');i.appendChild(new Option('— choisir —',''));f.opts.forEach(o=>i.appendChild(new Option(o,o)));}
+  else{i=el('input');i.inputMode=f.int?'numeric':'decimal';}
+  i.id='f'+Math.random().toString(36).slice(2);lab.htmlFor=i.id;
+  q.appendChild(i);if(f.unit)q.appendChild(el('span','unit',f.unit));
+  box.appendChild(q);list.push(Object.assign({inp:i},f));
+}
+function checkFields(list){let all=true;list.forEach(o=>{const ok=o.opts?o.inp.value===o.exp:o.int?parseNum(o.inp.value)===o.exp:close(parseNum(o.inp.value),o.exp,o.ref);
+  o.inp.classList.remove('good','bad');o.inp.classList.add(ok?'good':'bad');if(!ok)all=false;});return all;}
+function fillFields(list){list.forEach(o=>{o.inp.value=o.opts?o.exp:o.int?o.exp:fr(Number(o.exp.toPrecision(3)));o.inp.classList.remove('bad');o.inp.classList.add('good');});}
+/* ================= PAS À PAS : une étape validée ouvre la suivante ================= */
+function guided(box,steps,endHtml,again){
+  let i=0;
+  const go=()=>{
+    if(i===steps.length){box.appendChild(el('div','feedback correct',endHtml));if(again){const r=el('div','footer-row'),b=el('button','primary','Un autre exemple');b.onclick=again;r.appendChild(b);box.appendChild(r);}return;}
+    const s=steps[i],d=el('div','step'),list=[];let tries=0;
+    d.appendChild(el('h3','',`<span class="num">${i+1}</span>${s.t}`));if(s.h)d.appendChild(el('p','',s.h));
+    s.f.forEach(f=>addField(d,f,list));
+    const fb=el('div');fb.setAttribute('aria-live','polite');const row=el('div','footer-row');
+    const bA=el('button','secondary','Voir la réponse'),bV=el('button','primary','Valider');bA.hidden=true;
+    const done=()=>{list.forEach(o=>o.inp.disabled=true);row.remove();fb.innerHTML='';fb.appendChild(el('div','feedback correct','<strong>Étape validée.</strong>'+s.ok));i++;go();};
+    bV.onclick=()=>{if(checkFields(list)){done();return;}tries++;fb.innerHTML='';fb.appendChild(el('div','feedback incorrect','<strong>Regarde les cases rouges.</strong>'+s.aide));if(tries>=2)bA.hidden=false;};
+    bA.onclick=()=>{fillFields(list);done();};
+    row.append(bA,bV);d.append(fb,row);box.appendChild(d);
+  };
+  go();
+}
+/* ================= EXERCICE EN AUTONOMIE ================= */
+function exercice(card,key,fields,corr,aide,again,small){
+  const list=[];let done=false;fields.forEach(f=>typeof f==='string'?card.appendChild(el('h3','',f)):addField(card,f,list));
+  if(small)card.appendChild(el('p','small',small));
+  const fb=el('div'),cz=el('div'),row=el('div','footer-row');fb.setAttribute('aria-live','polite');
+  const bN=el('button','secondary','Nouvel exercice'),bS=el('button','secondary','Voir la correction'),bC=el('button','primary','Vérifier');
+  bC.onclick=()=>{const ok=checkFields(list);
+    if(!done){done=true;const s=stat(key);s.t++;if(ok)s.g++;save();const z=stage.querySelector('.streak');if(z)z.textContent=streakTxt(key);}
+    fb.innerHTML='';fb.appendChild(el('div','feedback '+(ok?'correct':'incorrect'),ok?'<strong>Tout est juste !</strong>Passe à un nouvel exercice.':'<strong>Il y a des erreurs (en rouge).</strong>'+aide));};
+  bS.onclick=()=>{done=true;cz.innerHTML='';cz.appendChild(el('div','corr','<b>Correction</b>'+corr));};
+  bN.onclick=again;
+  row.append(bN,bS,bC);card.append(fb,cz,row);
+}
+function chips(items,cur,set){const t=el('div','toc');items.forEach(([k,l])=>{const b=el('button','chip'+(k===cur?' active':''),l);b.onclick=()=>set(k);t.appendChild(b);});stage.appendChild(t);}
+const NUMAIDE='Tu peux écrire 0,0125 ou 1,25e-2 ou 1,25×10^-2. Tolérance : 2 %.';
+
+/* ================= COUPLES : a Ox + h H⁺ + n e⁻ = b Red + w H₂O ================= */
+const C={
+ Cu:{ox:'Cu²⁺',red:'Cu',a:1,b:1,h:0,w:0,n:2}, Zn:{ox:'Zn²⁺',red:'Zn',a:1,b:1,h:0,w:0,n:2}, Fe:{ox:'Fe²⁺',red:'Fe',a:1,b:1,h:0,w:0,n:2},
+ Ag:{ox:'Ag⁺',red:'Ag',a:1,b:1,h:0,w:0,n:1}, Al:{ox:'Al³⁺',red:'Al',a:1,b:1,h:0,w:0,n:3}, Fe3:{ox:'Fe³⁺',red:'Fe²⁺',a:1,b:1,h:0,w:0,n:1},
+ I:{ox:'I₂',red:'I⁻',a:1,b:2,h:0,w:0,n:2,el:'I'}, Cl:{ox:'Cl₂',red:'Cl⁻',a:1,b:2,h:0,w:0,n:2,el:'Cl'}, H:{ox:'H⁺',red:'H₂',a:2,b:1,h:0,w:0,n:2,el:'H'},
+ S:{ox:'S₄O₆²⁻',red:'S₂O₃²⁻',a:1,b:2,h:0,w:0,n:2,el:'S'},
+ Mn:{ox:'MnO₄⁻',red:'Mn²⁺',a:1,b:1,h:8,w:4,n:5,el:'Mn'}, Cr:{ox:'Cr₂O₇²⁻',red:'Cr³⁺',a:1,b:2,h:14,w:7,n:6,el:'Cr'},
+ N:{ox:'NO₃⁻',red:'NO',a:1,b:1,h:4,w:2,n:3,el:'N'}, ClO:{ox:'ClO⁻',red:'Cl⁻',a:1,b:1,h:2,w:1,n:2,el:'Cl'},
+ SO:{ox:'SO₄²⁻',red:'SO₂',a:1,b:1,h:4,w:2,n:2,el:'S'}, MnO:{ox:'MnO₂',red:'Mn²⁺',a:1,b:1,h:4,w:2,n:2,el:'Mn'},
+ Ox:{ox:'CO₂',red:'H₂C₂O₄',a:2,b:1,h:2,w:0,n:2,el:'C'}, Et:{ox:'C₂H₄O',red:'C₂H₆O',a:1,b:1,h:2,w:0,n:2,el:'C'},
+ Ac:{ox:'C₂H₄O₂',red:'C₂H₆O',a:1,b:1,h:4,w:1,n:4,el:'C'}, As:{ox:'C₆H₆O₆',red:'C₆H₈O₆',a:1,b:1,h:2,w:0,n:2,el:'C'},
+ O2:{ox:'O₂',red:'H₂O₂',a:1,b:1,h:2,w:0,n:2}, HO:{ox:'H₂O₂',red:'H₂O',a:1,b:2,h:2,w:0,n:2}
+};
+const terms=l=>l.filter(t=>t[0]>0).map(([k,s])=>co(k)+s).join(' + ');
+const gauche=(c,k=1)=>[[c.a*k,c.ox],[c.h*k,'H⁺'],[c.n*k,'e⁻']], droite=(c,k=1)=>[[c.b*k,c.red],[c.w*k,'H₂O']];
+const demi=(c,sens='=')=>terms(gauche(c))+' '+sens+' '+terms(droite(c));
+const demiOx=(c,k=1)=>terms([[c.b*k,c.red],[c.w*k,'H₂O']])+' → '+terms([[c.a*k,c.ox],[c.h*k,'H⁺'],[c.n*k,'e⁻']]);
+const demiRed=(c,k=1)=>terms(gauche(c,k))+' → '+terms(droite(c,k));
+/* composition et charge d'une espèce, pour les explications */
+function compo(s){const at={};let z=0;const m=s.match(/([²³]?)([⁺⁻])$/);if(m){z=(m[1]==='²'?2:m[1]==='³'?3:1)*(m[2]==='⁺'?1:-1);s=s.slice(0,-m[0].length);}
+  s.replace(/([A-Z][a-z]?)([₀-₉]*)/g,(_,e,n)=>{at[e]=(at[e]||0)+(n?Number([...n].map(c=>SUBS.indexOf(c)).join('')):1);});if(s==='e')z=-1;return{at,z};}
+const chg=z=>z===0?'0':(z>0?'+':'−')+Math.abs(z);
+/* réaction entre l'oxydant du couple c1 et le réducteur du couple c2 */
+function bilan(c1,c2){
+  const g=gcd(c1.n,c2.n),k1=c2.n/g,k2=c1.n/g,L={},R={};
+  const add=(M,s,k)=>{if(k)M[s]=(M[s]||0)+k;};
+  add(L,c1.ox,c1.a*k1);add(L,c2.red,c2.b*k2);add(L,'H⁺',c1.h*k1);add(L,'H₂O',c2.w*k2);
+  add(R,c1.red,c1.b*k1);add(R,c2.ox,c2.a*k2);add(R,'H⁺',c2.h*k2);add(R,'H₂O',c1.w*k1);
+  const av={L:Object.assign({},L),R:Object.assign({},R)};let simp=false;
+  for(const s in L)if(R[s]){const m=Math.min(L[s],R[s]);L[s]-=m;R[s]-=m;simp=true;}
+  const li=M=>Object.entries(M).filter(e=>e[1]>0).map(([s,k])=>[k,s]);
+  return{k1,k2,ne:c1.n*k1,L:li(L),R:li(R),simp,brut:terms(li(av.L))+' → '+terms(li(av.R))};
+}
+const eqB=b=>terms(b.L)+' → '+terms(b.R);
+
+
+const VUES={cours:()=>{renderCours();const m=stage.querySelector('.montage');if(m)m.innerHTML=F(montage(true));},flash:renderFlash,quiz:renderQuiz,labo:renderLabo,exo:renderExo};
+const k=(b,s)=>b.L.find(t=>t[1]===s)[0];
+function titr(o,r,titre){const b=bilan(o,r),T=titre==='ox'?o.ox:r.red,B=titre==='ox'?r.red:o.ox;return{b,T,B,a:k(b,T),d:k(b,B),P:titre==='ox'?r.ox:r.ox};}
+const REL={Fe:titr(C.Mn,C.Fe3),H2O2:titr(C.Mn,C.O2),Ox:titr(C.Mn,C.Ox),Cr:titr(C.Cr,C.Fe3),I:titr(C.I,C.S,'ox'),As:titr(C.I,C.As),SO:titr(C.I,C.SO)};
+/* ----- dessin du montage ----- */
+function montage(lab){
+  const t=(x,y,s)=>`<text x="${x}" y="${y}" font-size="13" fill="#14201F" font-family="Work Sans,sans-serif">${s}</text>`,l=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#55615F" stroke-width="1.3"/>`;
+  return `<svg class="fig" viewBox="0 0 ${lab?400:240} 385" style="max-width:${lab?430:250}px" role="img" aria-label="Montage de titrage : burette au-dessus d'un erlenmeyer sur un agitateur magnétique">
+  <path d="M45 370V8M20 372H70M45 60H112M45 170H112" stroke="#6B7780" stroke-width="6" stroke-linecap="round"/>
+  <rect class="bl" x="114" y="22" width="22" height="188" fill="#7A1F7D"/>
+  <path d="M112 12V212H138V12" fill="none" stroke="#2F3C44" stroke-width="2.5"/>
+  ${[...Array(26)].map((_,i)=>`<path d="M${138-(i%5?6:11)} ${22+i*7.2}H138" stroke="${i%5?'#6d7a82':'#14201F'}" stroke-width="1.2"/>`).join('')}
+  ${lab?'':[0,5,10,15,20,25].map(i=>`<text x="143" y="${26+i*7.2}" font-size="11" fill="#14201F">${i}</text>`).join('')}
+  <path d="M121 212H129V240H121Z" fill="#DDE5E8" stroke="#2F3C44" stroke-width="2"/><rect x="108" y="220" width="34" height="8" rx="4" fill="#A63A1E"/>
+  <circle class="gt" cx="125" cy="250" r="3.6" fill="#7A1F7D" opacity="${lab?1:0}"/>
+  <path class="er" d="M98 300H152L176 346Q178 352 170 352H80Q72 352 74 346Z" style="fill:#EAF0E0;transition:fill .35s"/>
+  <path d="M108 258H142M112 258V284L73 345Q70 354 80 354H170Q180 354 177 345L138 284V258" fill="none" stroke="#2F3C44" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="114" y="344" width="22" height="5" rx="2.5" fill="#fff" stroke="#2F3C44"/>
+  <rect x="68" y="357" width="114" height="18" rx="4" fill="#3B4A54"/>
+  ${lab?l(140,90,205,70)+t(210,68,'<tspan font-weight="600">Burette graduée</tspan>')+t(210,85,'solution titrante, C connue')+l(144,224,205,214)+t(210,218,'Robinet')+l(160,320,205,290)+t(210,282,'<tspan font-weight="600">Erlenmeyer</tspan>')+t(210,299,'solution titrée, V₀ connu,')+t(210,316,'C₀ inconnue')+l(138,347,205,341)+t(210,345,'Barreau aimanté')+l(184,367,205,367)+t(210,371,'Agitateur magnétique'):''}</svg>`.replace(/<text[^>]*>[^<]*(<tspan[^>]*>)?[^]*?<\/text>/g,m=>m.replace(/₀/g,'<tspan font-size="9" dy="3">0</tspan><tspan dy="-3">\u200b</tspan>'));
+}
+/* ----- labo virtuel ----- */
+const SIM=[
+ {n:'Fe²⁺ par MnO₄⁻',r:REL.Fe,ct:.02,V0:20,cb:'#7A1F7D',t:'On cherche la concentration en ions Fe²⁺ d\'une solution, en milieu acide.',av:()=>'#EAF0E0',avT:'presque incolore',ap:x=>`rgba(190,50,160,${Math.min(.75,.3+x*.12)})`,apT:'rose-violet'},
+ {n:'I₂ par S₂O₃²⁻',r:REL.I,ct:.02,V0:20,cb:'#E3EAEE',t:'On cherche la concentration en diiode I₂ d\'une solution antiseptique.',av:q=>`rgba(190,110,10,${.13+.72*q})`,avT:'jaune-brun, de plus en plus pâle',ap:()=>'#EEF3F5',apT:'incolore'},
+ {n:'Vitamine C par I₂',r:REL.As,ct:.01,V0:10,cb:'#B8741A',t:"On cherche la concentration en vitamine C (C₆H₈O₆) d'une solution. On a ajouté de l'empois d'amidon dans l'erlenmeyer.",av:()=>'#EEF3F5',avT:'incolore',ap:x=>`rgba(25,30,95,${Math.min(.95,.6+x*.1)})`,apT:'bleu nuit'}
+];
+let si=0,sim=null;
+function newSim(){sim={VE:80+Math.floor(Math.random()*101),V:0};} /* volumes en dixièmes de mL */
+function renderLabo(){
+  if(!sim)newSim();
+  chips(SIM.map((s,i)=>[i,s.n]),si,i=>{si=i;newSim();render();});
+  const S=SIM[si],{r,ct,V0}=S,{T,B,a,d,P}=r,vE=sim.VE/10,nB=ct*vE,nT=nB*a/d,c0=nT/V0; /* nB et nT en mmol */
+  const card=el('div','card',`<h2>${S.n}</h2><p>${S.t}</p><div class="eq">${eqB(r.b)}</div><div class="data"><b>Dans l'erlenmeyer</b> : V₀ = ${fr(V0.toFixed(1))} mL de ${T}, concentration inconnue.<br><b>Dans la burette</b> : ${B} à C = ${sci(ct)} mol·L⁻¹.</div>`);
+  const g=el('div','labo'),v=el('div'),z=el('div');v.innerHTML=montage(false);z.innerHTML=`<div class="lect" aria-live="off"></div><div class="cmd"></div><div class="gr"></div>`;g.append(v,z);card.appendChild(g);
+  const info=el('div','note');card.appendChild(info);
+  const q=s=>v.querySelector(s),lect=z.querySelector('.lect'),cmd=z.querySelector('.cmd'),gr=z.querySelector('.gr');
+  q('.bl').style.fill=S.cb;q('.gt').style.fill=S.cb;
+  const X=x=>38+x/25*245,xsT=nT*1,Y=n=>150-n/(Math.max(xsT,ct*(25-vE))*1.08)*130;
+  function maj(){
+    const V=sim.V/10,ap=sim.V>=sim.VE,q0=Math.max(0,1-V/vE);
+    q('.bl').setAttribute('y',22+V*7.2);q('.bl').setAttribute('height',188-V*7.2);
+    q('.er').style.fill=ap?S.ap(V-vE):S.av(q0);
+    lect.innerHTML=F(`Volume versé<br><b>V = ${fr(V.toFixed(1))} mL</b><br><span class="small">Couleur : ${ap?S.apT:S.avT}</span>`);
+    const m=Math.min(V,vE),pl=(p,c,da)=>`<polyline points="${p.map(([x,y])=>X(x).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="3" ${da?`stroke-dasharray="${da}"`:''}/>`;
+    const nT1=[[0,nT],[m,nT*(1-m/vE)]],nP=[[0,0],[m,nT*m/vE]],nB1=[[0,0],[m,0]];if(V>vE){nT1.push([V,0]);nP.push([V,nT]);nB1.push([V,ct*(V-vE)]);}
+    gr.innerHTML=F(`<svg class="fig" viewBox="0 0 300 185" role="img" aria-label="Quantités de matière dans l'erlenmeyer selon le volume versé"><path d="M38 14V150H290" fill="none" stroke="#14201F" stroke-width="1.5"/>${[0,5,10,15,20,25].map(i=>`<text x="${X(i)}" y="165" font-size="11" text-anchor="middle" fill="#14201F">${i}</text>`).join('')}<text x="290" y="181" font-size="11" text-anchor="end" fill="#14201F">V versé (mL)</text><text x="42" y="12" font-size="11" fill="#14201F">n dans l'erlenmeyer</text>${pl(nP,'#3F7D4E','2 4')}${pl(nT1,'#A63A1E')}${pl(nB1,'#1F5A96','8 4')}</svg><div class="leg"><span style="--c:#A63A1E">${T} (titré)</span><span style="--c:#1F5A96">${B} (titrant)</span><span style="--c:#3F7D4E">${P} (produit)</span></div>`);
+    info.innerHTML=F(sim.V===0?`<b>À toi</b> : verse la solution titrante et arrête-toi <b>dès que la couleur change</b> pour de bon.`:
+      !ap?`<b>Avant l'équivalence.</b> ${B} est le réactif limitant : il est consommé dès qu'il est versé. Il reste de l'espèce titrée ${T}.`:
+      sim.V<=sim.VE+1?`<b>Changement de couleur !</b> C'est l'équivalence : ${T} et ${B} ont été introduits en proportions stœchiométriques. Note le volume V<sub>E</sub>.`:
+      `<b>Équivalence dépassée.</b> ${T} a disparu : c'est maintenant le réactif limitant, et ${B} s'accumule. Pour une mesure précise, vide et recommence en versant goutte à goutte vers la fin.`);
+    [...cmd.children].forEach(b=>{if(b.dataset.v)b.disabled=sim.V>=250;});
+  }
+  const verse=n=>{sim.V=Math.min(250,sim.V+n);const o=q('.gt');o.setAttribute('opacity',1);setTimeout(()=>o.setAttribute('opacity',0),150);maj();};
+  const stop=()=>{clearInterval(timer);timer=null;rob.textContent='Ouvrir le robinet';};
+  const bt=(t,f,v1,c)=>{const b=el('button',c||'secondary',t);b.onclick=f;if(v1)b.dataset.v=1;cmd.appendChild(b);return b;};
+  bt('+ 1 mL',()=>{stop();verse(10);},1);bt('+ 0,1 mL (goutte)',()=>{stop();verse(1);},1);
+  const rob=bt('Ouvrir le robinet',()=>{if(timer)return stop();rob.textContent='Fermer le robinet';timer=setInterval(()=>{verse(1);if(sim.V>=250)stop();},110);},1,'primary');
+  bt('Recommencer',()=>{stop();sim.V=0;maj();});
+  maj();
+  card.appendChild(el('h3','','Exploite ton titrage'));
+  guided(card,[
+    {t:'Je lis le volume équivalent',h:'À 0,1 mL près.',f:[{label:'V<sub>E</sub>',unit:'mL',exp:vE}],aide:'C\'est le premier volume pour lequel la couleur change. Recommence le titrage goutte à goutte si tu l\'as dépassé.',ok:`V<sub>E</sub> = ${fr(vE.toFixed(1))} mL.`},
+    {t:'Je calcule la quantité de titrant versée',f:[{label:`n<sub>E</sub>(${B})`,unit:'mol',exp:nB/1000}],aide:'n = C × V, avec V en litres : divise les mL par 1000.',ok:`n<sub>E</sub>(${B}) = ${sci(ct)} × ${sci(vE/1000)} = ${sci(nB/1000)} mol.`},
+    {t:"J'utilise la relation à l'équivalence",h:`n₀(${T}) / ${a} = n<sub>E</sub>(${B}) / ?`,f:[{label:`Le « ? » vaut`,exp:d,int:true},{label:`n₀(${T})`,unit:'mol',exp:nT/1000}],aide:`On divise chaque quantité par son coefficient dans l'équation : ${a} pour ${T}, ${d} pour ${B}.`,ok:`n₀(${T}) = ${a===d?'':a>1?a+' × ':''}n<sub>E</sub>(${B})${d>1?' / '+d:''} = ${sci(nT/1000)} mol.`},
+    {t:'Je calcule la concentration cherchée',f:[{label:'C₀',unit:'mol·L⁻¹',exp:c0}],aide:`C₀ = n₀ / V₀, avec V₀ = ${fr(V0.toFixed(1))} mL à convertir en litres.`,ok:`C₀ = ${sci(nT/1000)} / ${sci(V0/1000)} = ${sci(c0)} mol·L⁻¹.`}
+  ],`<strong>Titrage réussi !</strong>La solution contient ${T} à la concentration C₀ = ${sci(c0)} mol·L⁻¹.`,()=>{newSim();si=(si+1)%SIM.length;render();window.scrollTo(0,0);});
+  card.appendChild(el('p','small',NUMAIDE));
+  stage.appendChild(card);
+}
+/* ----- exercices ----- */
+const COUL=['incolore','rose-violet','jaune-brun','bleu nuit'];
+const CAS=[[REL.Fe,'incolore','rose-violet',''],[REL.H2O2,'incolore','rose-violet',''],[REL.Ox,'incolore','rose-violet',''],[REL.I,'jaune-brun','incolore',"sans empois d'amidon"],[REL.I,'bleu nuit','incolore',"avec empois d'amidon dans l'erlenmeyer"],[REL.SO,'incolore','jaune-brun',"sans empois d'amidon"],[REL.As,'incolore','bleu nuit',"avec empois d'amidon dans l'erlenmeyer"]];
+const PB=[
+ {n:"L'antimousse au fer",r:REL.Fe,ct:.02,V0:10,F:10,M:55.8,X:'fer',ve:[100,125],t:"Un produit antimousse pour pelouse contient des ions Fe²⁺. Trop concentré, il est <b>dilué 10 fois</b>. On titre V₀ = 10,0 mL de la solution <b>diluée</b> par du permanganate."},
+ {n:"L'eau oxygénée",r:REL.H2O2,ct:.02,V0:10,F:10,M:34,X:'H₂O₂',ve:[165,185],t:"Une eau oxygénée de pharmacie est <b>diluée 10 fois</b>. On titre V₀ = 10,0 mL de la solution <b>diluée</b>, en milieu acide, par du permanganate."},
+ {n:"L'antiseptique au diiode",r:REL.I,ct:.01,V0:20,F:10,M:253.8,X:'I₂',ve:[145,175],t:"Un antiseptique iodé est <b>dilué 10 fois</b>. On titre V₀ = 20,0 mL de la solution <b>diluée</b> par du thiosulfate."}
+];
+let et='rel',ex=null;
+function renderExo(){
+  stage.appendChild(el('div','streak',streakTxt(et)));
+  chips([['rel','① La relation'],['coul','② La couleur'],['conc','③ La concentration'],['ds','④ Problème type DS']],et,x=>{et=x;ex=null;render();});
+  const card=el('div','card'),again=()=>{ex=null;render();};
+  const L=Object.values(REL);
+  if(!ex){const l=et==='coul'?CAS:et==='ds'?PB:L;const o=pick(l,renderExo.last);renderExo.last=o;ex={o,VE:80+Math.floor(Math.random()*121),V0:pick([10,20,25]),ct:pick([.01,.02,.025,.05]),nd:pick([1,1.5,2,3,4])};if(et==='ds')ex.VE=o.ve[0]+Math.floor(Math.random()*(o.ve[1]-o.ve[0]+1));}
+  const o=ex.o,mult=(a,d)=>(a===d?'':a>1?a+' × ':'');
+  if(et==='rel'){
+    const{T,B,a,d,b}=o,nb=ex.nd*d,nt=ex.nd*a;
+    card.append(el('h2','',`Titrage de ${T} par ${B}`),el('div','eq',eqB(b)),el('p','',"Complète la relation à l'équivalence, puis utilise-la."),el('div','eq',`n₀(${T}) / <b>?</b> = n<sub>E</sub>(${B}) / <b>??</b>`));
+    exercice(card,'rel',[{label:'<b>?</b> vaut',exp:a,int:true},{label:'<b>??</b> vaut',exp:d,int:true},{label:`On a versé ${fr(nb.toFixed(1))} mmol de ${B} à l'équivalence. n₀(${T}) =`,unit:'mmol',exp:nt}],
+      `<ol><li>Coefficients dans l'équation : ${a} pour ${T}, ${d} pour ${B}.</li><li>À l'équivalence : <b>n₀(${T}) / ${a} = n<sub>E</sub>(${B}) / ${d}</b>.</li><li>n₀(${T}) = ${a} × ${fr(nb.toFixed(1))} / ${d} = <b>${fr(nt.toFixed(1))} mmol</b>.</li></ol>`,"Chaque quantité est divisée par son propre coefficient dans l'équation.",again);
+  }else if(et==='coul'){
+    const[r,av,ap,am]=o,{T,B,b}=r;
+    card.append(el('h2','',`${T} titré par ${B}`),el('div','eq',eqB(b)),el('div','data',`${am?`Titrage réalisé <b>${am}</b>.<br>`:''}<b>Couleurs</b> : MnO₄⁻ violet ; I₂ jaune-brun, bleu nuit avec l'empois d'amidon ; toutes les autres espèces sont considérées comme incolores.`));
+    exercice(card,'coul',[{label:"Réactif limitant <b>avant</b> l'équivalence",opts:[T,B],exp:B},{label:"Couleur de la solution <b>avant</b>",opts:COUL,exp:av},{label:"Réactif limitant <b>après</b> l'équivalence",opts:[T,B],exp:T},{label:"Couleur de la solution <b>après</b>",opts:COUL,exp:ap}],
+      `<ol><li>Avant : ${B} est consommé dès qu'il est versé, c'est le <b>réactif limitant</b>. Il reste ${T} : la solution est <b>${av}</b>.</li><li>Après : ${T} a disparu, c'est lui le <b>réactif limitant</b>. ${B} s'accumule : la solution est <b>${ap}</b>.</li><li>L'équivalence est donc repérée par le passage de <b>${av}</b> à <b>${ap}</b>.</li></ol>`,"Demande-toi quelle espèce est présente dans l'erlenmeyer avant, puis après. Est-elle colorée ?",again);
+  }else{
+    const ds=et==='ds',r=ds?o.r:o,{T,B,a,d,b}=r,ct=ds?o.ct:ex.ct,V0=ds?o.V0:ex.V0,vE=ex.VE/10,nB=ct*vE/1000,nT=nB*a/d,c0=nT/V0*1000;
+    card.append(el('h2','',ds?o.n:`Titrage de ${T} par ${B}`));
+    card.append(el('p','',ds?o.t:`On titre V₀ = <b>${fr(V0.toFixed(1))} mL</b> d'une solution de ${T}.`),el('div','eq',eqB(b)),el('div','data',`Solution titrante : ${B} à C = <b>${sci(ct)} mol·L⁻¹</b><br>Volume équivalent : V<sub>E</sub> = <b>${fr(vE.toFixed(1))} mL</b>${ds?`<br>M(${o.X==='fer'?'Fe':o.X}) = ${fr(o.M.toFixed(1))} g·mol⁻¹`:''}`));
+    const f=[{label:`1. n<sub>E</sub>(${B}) versé à l'équivalence`,unit:'mol',exp:nB},{label:`2. n₀(${T}) dans l'erlenmeyer`,unit:'mol',exp:nT},{label:`3. Concentration C₀ en ${T}${ds?' de la solution <b>diluée</b>':''}`,unit:'mol·L⁻¹',exp:c0}];
+    let co2=`<ol><li>n<sub>E</sub>(${B}) = C × V<sub>E</sub> = ${sci(ct)} × ${sci(vE/1000)} = <b>${sci(nB)} mol</b> (V<sub>E</sub> en L).</li><li>À l'équivalence, n₀(${T}) / ${a} = n<sub>E</sub>(${B}) / ${d}, donc n₀(${T}) = ${a} × ${sci(nB)} / ${d} = <b>${sci(nT)} mol</b>.</li><li>C₀ = n₀ / V₀ = ${sci(nT)} / ${sci(V0/1000)} = <b>${sci(c0)} mol·L⁻¹</b>.</li>`;
+    if(ds){f.push({label:`4. Concentration du produit <b>commercial</b> en ${T}`,unit:'mol·L⁻¹',exp:c0*o.F},{label:`5. Concentration en masse de ${o.X} du produit commercial`,unit:'g·L⁻¹',exp:c0*o.F*o.M});
+      co2+=`<li>Le produit a été dilué ${o.F} fois : C = ${o.F} × ${sci(c0)} = <b>${sci(c0*o.F)} mol·L⁻¹</b>.</li><li>C<sub>m</sub> = C × M = ${sci(c0*o.F)} × ${fr(o.M.toFixed(1))} = <b>${sci(c0*o.F*o.M)} g·L⁻¹</b>.</li>`;}
+    exercice(card,et,f,co2+'</ol>','Vérifie dans cet ordre : V<sub>E</sub> en litres, les coefficients de l\'équation, V₀ en litres'+(ds?', puis le facteur de dilution.':'.'),again,NUMAIDE);
+  }
+  stage.appendChild(card);
+}
+
+render();
+</script>
+<!-- bouton plein écran -->
+<style>
+#fsBtn{position:fixed;right:14px;bottom:14px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--accent,#2457A6);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;opacity:.85;transition:opacity .2s,transform .2s}
+#fsBtn:hover,#fsBtn:focus-visible{opacity:1;transform:scale(1.06);outline:none}
+#fsBtn svg{width:24px;height:24px}
+@media print{#fsBtn{display:none!important}}
+</style>
+<button id="fsBtn" type="button" aria-label="Plein écran" title="Plein écran" hidden></button>
+<script>
+(function(){
+  var b = document.getElementById('fsBtn'), d = document, el = d.documentElement;
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) return; // non disponible (ex. iPhone) : on laisse le bouton caché
+  var ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var isFs = function(){ return !!(d.fullscreenElement || d.webkitFullscreenElement); };
+  var upd = function(){ var f = isFs(); b.innerHTML = f ? OFF : ON; b.title = b.ariaLabel = f ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', b.title); };
+  b.onclick = function(){
+    try {
+      if (isFs()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else { var p = req.call(el); if (p && p.catch) p.catch(function(){}); }
+    } catch(e){}
+  };
+  d.addEventListener('fullscreenchange', upd); d.addEventListener('webkitfullscreenchange', upd);
+  upd(); b.hidden = false;
+})();
+</script>
+</body>
+</html>
