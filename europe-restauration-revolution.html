@@ -731,7 +731,7 @@ buildDateQuiz();
   function draw(msg){
     svg.querySelector('#pts').innerHTML=L.pts.map((p,k)=>{const [x,y]=MAP.o[p[0]];const on=sel===k;
       return `<circle cx="${x}" cy="${y}" r="${on?11:7.5}" fill="${on?'var(--fg)':col(p)}" stroke="var(--surface)" stroke-width="2"/>`;}).join('')+
-      (sel!==null&&(!quiz||done.includes(sel))?(()=>{const p=L.pts[sel],[x,y]=MAP.o[p[0]];return `<text x="${Math.max(95,Math.min(385,x))}" y="${y<40?y+32:y-17}" text-anchor="middle" class="ml">${p[1]}</text>`;})():'');
+      (sel!==null?(()=>{const p=L.pts[sel],[x,y]=MAP.o[p[0]];return `<text x="${Math.max(95,Math.min(385,x))}" y="${y<40?y+32:y-17}" text-anchor="middle" class="ml">${p[1]}</text>`;})():'');
     chips.style.display=quiz?'none':'';
     chips.innerHTML=L.pts.map((p,k)=>`<button class="chip" aria-pressed="${sel===k}" data-k="${k}">${p[1]}</button>`).join('');
     chips.querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;draw();});
@@ -746,8 +746,8 @@ buildDateQuiz();
     if(!quiz){sel=b;return draw();}
     if(!quiz.length) return;
     const g=quiz.shift(), ok=g===b; if(ok) done.push(g); sel=g;
-    const p=L.pts[g]; const keep=done; if(!ok) done=done.concat(g);
-    draw(`${ok?'✅ Oui.':'❌ Non, regarde le point foncé.'} ${p[1]} : ${p[2]}<br>`); done=keep;
+    const p=L.pts[g];
+    draw(`${ok?'✅ Oui.':'❌ Non, regarde le point foncé.'} ${p[1]} : ${p[2]}<br>`);
   };
   qb.onclick=()=>{if(quiz){quiz=null;sel=null;}else{quiz=shuffle(L.pts.map((_,k)=>k));done=[];sel=null;}draw();};
   draw();
